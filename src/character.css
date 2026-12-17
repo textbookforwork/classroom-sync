@@ -39,9 +39,17 @@
 .learning-stats b { display: block; font-size: 24px; }
 .learning-history { padding: 0; list-style: none; max-height: 220px; overflow: auto; }
 .learning-history li { padding: 12px 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; }
-.egg-demo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 12px 0; border-top: 1px solid var(--line-subtle); border-bottom: 1px solid var(--line-subtle); }
+.egg-demo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 0; border-top: 1px solid var(--line-subtle); border-bottom: 1px solid var(--line-subtle); }
 .egg-demo h3 { flex-basis: 100%; margin: 0; font-size: 13px; font-weight: 600; }
+/* 切換和按鈕固定同一行；按鈕寬度固定，換成「阿奇播放中」「再玩一次」也不跳行 */
+.egg-demo .seg button { padding: 6px 12px; }
+.egg-demo .egg-go { flex: none; width: 108px; justify-content: center; white-space: nowrap; padding: 6px 8px; }
 .egg-demo .mini-primary:disabled { opacity: .4; cursor: default; }
+/* 播放中：淺底深字、圓點呼吸，跟可以按的黑底按鈕分得開 */
+.egg-demo .egg-go.playing:disabled { opacity: 1; background: #f0ff62; color: #273200; }
+.egg-dot { width: 8px; height: 8px; border-radius: 50%; background: #667d0a; animation: egg-pulse 1s ease-in-out infinite; }
+@keyframes egg-pulse { 50% { transform: scale(.55); opacity: .5; } }
+@media (prefers-reduced-motion: reduce) { .egg-dot { animation: none; } }
 @media (max-width: 600px) {
   .character-welcome { padding: 20px; }
   .character-welcome .character-pair { zoom: 1.4; }

@@ -7,7 +7,7 @@ import { characterPlacement } from './character-placement.js';
 import './character.css';
 
 const html = htm.bind(h);
-const COMPANION_NAMES = { aki: '阿奇', nonnon: '諾諾', pebble: '大頭', mimo: '咪寶', fern: '小芬' };
+export const COMPANION_NAMES = { aki: '阿奇', nonnon: '諾諾', pebble: '大頭', mimo: '咪寶', fern: '小芬' };
 const taskMemories = new Map();
 export function resetCharacterMemory() { taskMemories.clear(); }
 

@@ -3,7 +3,7 @@ import { useState, useEffect, useRef, useLayoutEffect } from 'preact/hooks';
 import htm from 'htm';
 import qrcode from 'qrcode-generator';
 import './style.css';
-import { AnimatedCharacter, CharacterPair, WelcomeCharacter, ShelfCharacter, TaskCompanion, ResultCharacters, resetCharacterMemory, useShelfVisitor, ShelfVisitor } from './character-ui.js';
+import { AnimatedCharacter, CharacterPair, WelcomeCharacter, ShelfCharacter, TaskCompanion, ResultCharacters, resetCharacterMemory, useShelfVisitor, ShelfVisitor, COMPANION_NAMES } from './character-ui.js';
 import { CHARACTER_LINES, hasSubmitted, resultKind } from './character-flow.js';
 const AVATAR_KEY = 'classroom-character-demo-avatar-v1';
 function savedAvatar() {
@@ -1428,6 +1428,14 @@ function Shelf({ side }) {
   const tabs = student ? [SHELF_TABS[0]] : SHELF_TABS;
   const egg = S.shelfEgg || { mode: 'cover', play: 0 };
   const pal = useShelfVisitor({ enabled: student && !!S.s.avatar && !S.cls.live, mode: egg.mode, play: egg.play });
+  // 播放狀態寫回共用資料，導覽的「出來玩」才知道現在能不能再播（另開的視窗也同步）
+  const playing = student && pal.visit ? pal.visit.who : null;
+  useEffect(() => {
+    if (!student) return;
+    const e = S.shelfEgg || (S.shelfEgg = { mode: 'cover', play: 0 });
+    if ((e.playing || null) !== playing) { e.playing = playing; if (playing) e.played = true; refresh(); }
+  });
+  useEffect(() => () => { if (student && S.shelfEgg?.playing) { S.shelfEgg.playing = null; refresh(); } }, []);
   const visitor = (mode) => pal.visit && pal.visit.mode === mode && html`<${ShelfVisitor} key=${pal.visit.id} visit=${pal.visit} onDone=${pal.done} onGreet=${pal.greet} />`;
   return html`<div class="shelf" ref=${ref}>
     <header class="shelf-head">
@@ -3389,11 +3397,15 @@ function Guide() {
 /* 書櫃彩蛋試玩：切換兩種路線、立刻叫一位夥伴出來。只放在導覽 */
 function EggControls() {
   const egg = S.shelfEgg || (S.shelfEgg = { mode: 'cover', play: 0 });
-  const ready = S.s.screen === 'shelf' && !!S.s.avatar && !S.cls.live;
+  const onShelf = S.s.screen === 'shelf' && !!S.s.avatar;
+  // 按鈕本身就是狀態：上課中／不在書櫃／誰正在播／可以再玩一次
+  const state = S.cls.live ? 'live' : !onShelf ? 'away' : egg.playing ? 'playing' : egg.played ? 'again' : 'ready';
+  const label = { live: '上課中', away: '不在書櫃', playing: `${COMPANION_NAMES[egg.playing] || ''}播放中`, again: '再玩一次', ready: '出來玩' }[state];
   return html`<section class="egg-demo" aria-label="書櫃彩蛋">
     <h3>書櫃彩蛋</h3>
     <div class="seg" role="group" aria-label="路線">${[['cover', '封面後面'], ['edge', '面板上緣']].map(([k, l]) => html`<button aria-pressed=${egg.mode === k} onClick=${act(() => { egg.mode = k; })}>${l}</button>`)}</div>
-    <button class="mini-primary" disabled=${!ready} onClick=${act(() => { egg.play += 1; })}><${Icon} n="play" s=${12} />出來玩</button>
+    <button class=${'mini-primary egg-go ' + state} disabled=${state !== 'ready' && state !== 'again'} aria-live="polite" onClick=${act(() => { egg.play += 1; })}>
+      ${state === 'playing' ? html`<span class="egg-dot" aria-hidden="true"></span>` : html`<${Icon} n=${state === 'again' ? 'rotate-ccw' : 'play'} s=${12} />`}${label}</button>
   </section>`;
 }
 function resetAll() { timers.forEach(clearTimeout); timers = []; resetCharacterMemory(); S = fresh(S.view); ensureTeacher(); }

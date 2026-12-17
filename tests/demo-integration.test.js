@@ -20,7 +20,7 @@ function harness() {
   };
   const ui = vm.createContext({ ...base });
   const uiSource = readFileSync(new URL('../src/character-ui.js', import.meta.url), 'utf8').replace(/^import .*;\r?$/gm, '').replace(/export /g, '');
-  vm.runInContext(uiSource + '\nglobalThis.components = { AnimatedCharacter, CharacterPair, WelcomeCharacter, ShelfCharacter, TaskCompanion, ResultCharacters, resetCharacterMemory, useShelfVisitor, ShelfVisitor };', ui);
+  vm.runInContext(uiSource + '\nglobalThis.components = { AnimatedCharacter, CharacterPair, WelcomeCharacter, ShelfCharacter, TaskCompanion, ResultCharacters, resetCharacterMemory, useShelfVisitor, ShelfVisitor, COMPANION_NAMES };', ui);
   const context = vm.createContext({ ...base, ...ui.components, qrcode: () => {},
     window: { addEventListener() {} }, location: { hash: '', search: '', pathname: '/' },
     localStorage: { getItem: k => storage.get(k) ?? null, setItem: (k, v) => storage.set(k, v), removeItem: k => storage.delete(k) },
@@ -144,8 +144,19 @@ test('shelf easter egg is controlled from the demo guide only, never from the st
   assert.equal(go.props.disabled, false);
   go.props.onClick();
   assert.equal(a.S.shelfEgg.play, 1);
+  // 書櫃回報正在播：按鈕寫出誰在播、不能再按
+  a.S.shelfEgg.playing = 'nonnon'; a.S.shelfEgg.played = true;
+  assert.equal(buttons(a.Guide(), '諾諾播放中')[0].props.disabled, true);
+  a.S.shelfEgg.playing = null;
+  const again = buttons(a.Guide(), '再玩一次')[0];
+  assert.equal(again.props.disabled, false);
+  again.props.onClick();
+  assert.equal(a.S.shelfEgg.play, 2);
+  a.S.s.screen = 'pick';
+  assert.equal(buttons(a.Guide(), '不在書櫃')[0].props.disabled, true);
+  a.S.s.screen = 'shelf';
   a.startClass({ cid: '501', subj: '自然', mode: 'free' });
-  assert.equal(buttons(a.Guide(), '出來玩')[0].props.disabled, true);
+  assert.equal(buttons(a.Guide(), '上課中')[0].props.disabled, true);
 });
 
 
