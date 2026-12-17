@@ -1,0 +1,43 @@
+.character-actor { display: inline-block; flex: none; vertical-align: bottom; line-height: 0; }
+.character-actor .cmp { display: block; max-width: none; }
+.character-pair { display: flex; align-items: flex-end; justify-content: center; gap: 4px; position: relative; padding-top: 56px; }
+.character-bubble { position: absolute; bottom: 128px; left: 50%; transform: translateX(-50%); margin: 0; padding: 10px 16px; border: 2px solid #8A6400; border-radius: 18px 18px 4px 18px; background: #fffdf5; color: #31280e; font-size: 15px; line-height: 1.5; width: max-content; max-width: min(320px, 80vw); box-shadow: 0 4px 16px #30250012; }
+.character-welcome { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 32px; text-align: center; background: #f8f8ef; }
+.character-welcome p { margin: 0; }
+.character-welcome .character-pair { margin: 16px 0 10px; zoom: 1.7; }
+.character-welcome > .btn { font-size: 18px; padding: 14px 28px; }
+.character-shelf { margin-left: auto; display: flex; align-items: flex-end; gap: 6px; position: relative; min-height: 100px; padding-right: 20px; }
+.shelf .nav { align-items: flex-end; }
+.nav .character-profile-button { height: auto; display: flex; flex-direction: column; gap: 0; padding: 0 12px 4px; border-radius: 12px; font-size: 12px; }
+.character-profile-button:hover { background: #eeefe6; }
+.character-shelf-guest { position: absolute; right: 100%; bottom: 0; pointer-events: none; }
+.nav .character-shelf-guest .character-locate { display: block; height: auto; padding: 0; background: transparent; border: 0; pointer-events: auto; cursor: pointer; }
+.nav .character-shelf-guest .character-bubble { height: auto; padding: 10px 16px; text-align: left; pointer-events: auto; cursor: pointer; }
+.character-shelf-guest button:focus-visible { outline: 3px solid #667d0a; outline-offset: 4px; }
+.character-shelf-guest .character-bubble { bottom: 22px; left: auto; right: calc(100% + 14px); transform: none; width: 215px; max-width: 36vw; font-size: 13px; }
+.bk.character-live-book .bk-cover { outline: 3px solid #667d0a; outline-offset: 4px; }
+.bk.character-live-book { position: relative; }
+.character-live-label { position: absolute; top: 12px; left: 12px; pointer-events: none; border-radius: 20px; padding: 4px 12px; background: #f0ff62; color: #273200; font-size: 13px; font-weight: 600; }
+.student-character-dock { position: absolute; z-index: 45; width: 280px; height: 200px; visibility: hidden; transform-origin: top left; pointer-events: none; overflow: hidden; }
+.student-character-dock .character-pair { position: absolute; bottom: 0; width: 100%; }
+.student-character-dock .character-bubble { max-width: 250px; box-sizing: border-box; }
+.character-waiting { padding: 24px 0; text-align: center; }
+.character-waiting .sent-letter { display: grid; place-items: center; margin: 0 auto 16px; background: #f0ff62; width: 68px; height: 68px; border-radius: 50%; font-size: 32px; }
+.character-waiting p { margin: 10px 0; color: var(--text-2); }
+.character-result .character-pair { margin: 10px 0 16px; }
+.character-learning { width: 600px; max-width: calc(100% - 24px); }
+.character-learning .learning-head { display: flex; align-items: center; gap: 20px; }
+.learning-stats { display: flex; gap: 24px; padding: 16px; margin: 16px 0; border-radius: 16px; background: #f2f5e8; }
+.learning-stats b { display: block; font-size: 24px; }
+.learning-history { padding: 0; list-style: none; max-height: 220px; overflow: auto; }
+.learning-history li { padding: 12px 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; }
+@media (max-width: 600px) {
+  .character-welcome { padding: 20px; }
+  .character-welcome .character-pair { zoom: 1.4; }
+  .character-shelf { padding-right: 0; }
+  .character-shelf-guest .character-bubble { right: -30px; bottom: calc(100% + 12px); width: 180px; max-width: 45vw; }
+  .character-pair { padding-top: 48px; }
+  .character-bubble { font-size: 13px; }
+  .learning-stats { gap: 16px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) { .character-welcome *, .student-character-dock * { animation: none !important; transition: none !important; } }
