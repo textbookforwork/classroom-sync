@@ -3,7 +3,7 @@ import { useState, useEffect, useRef, useLayoutEffect } from 'preact/hooks';
 import htm from 'htm';
 import qrcode from 'qrcode-generator';
 import './style.css';
-import { AnimatedCharacter, CharacterPair, WelcomeCharacter, ShelfCharacter, TaskCompanion, ResultCharacters, resetCharacterMemory } from './character-ui.js';
+import { AnimatedCharacter, CharacterPair, WelcomeCharacter, ShelfCharacter, TaskCompanion, ResultCharacters, resetCharacterMemory, useShelfVisitor, ShelfVisitor } from './character-ui.js';
 import { CHARACTER_LINES, hasSubmitted, resultKind } from './character-flow.js';
 const AVATAR_KEY = 'classroom-character-demo-avatar-v1';
 function savedAvatar() {
@@ -277,6 +277,7 @@ function fresh(prevView) {
   const now = new Date();
   return {
     view: prevView || 'split', chapter: 10, guide: true, // 獨立角色 demo 預設進入專用導覽
+    shelfEgg: { mode: 'cover', play: 0 }, // 書櫃彩蛋：只在導覽切換，正式介面不放控制
     admin: {
       shelfTab: 'hall', tab: 'schools', madeSchool: false, madeTeacher: false, made501: false, mode: 'multi', modal: null, filter: '全部', menu: null, q: { schools: '', teachers: '', students: '' },
       pw: '12345678', deleted: [], off: {}, single: { name: '', cls: '', seat: '', acct: '', pw: '' }, // 501 示範學生被刪除、停用的記在這；單筆建立的草稿
@@ -1425,6 +1426,9 @@ function Shelf({ side }) {
     </div>
     <div class="bk-below">${student && S.cls.live && b.live && html`<span class="character-live-label">上課中 · ${S.cls.cid} ${S.cls.subj}</span>`}${admin && html`<span class="bk-status">已發布</span>`}</div></article>`;
   const tabs = student ? [SHELF_TABS[0]] : SHELF_TABS;
+  const egg = S.shelfEgg || { mode: 'cover', play: 0 };
+  const pal = useShelfVisitor({ enabled: student && !!S.s.avatar && !S.cls.live, mode: egg.mode, play: egg.play });
+  const visitor = (mode) => pal.visit && pal.visit.mode === mode && html`<${ShelfVisitor} key=${pal.visit.id} visit=${pal.visit} onDone=${pal.done} onGreet=${pal.greet} />`;
   return html`<div class="shelf" ref=${ref}>
     <header class="shelf-head">
       <div class="logo"><${Pebble} size=${48} /><div><div class="t1">數位教科書</div><div class="t2">Digital Textbook</div></div></div>
@@ -1435,9 +1439,11 @@ function Shelf({ side }) {
       ${teacher && html`<button class=${(tab === 'classes' ? 'on ' : '') + hint('t-classes')} onClick=${act(() => { S.t.shelfTab = 'classes'; S.t.classView = null; })}><${Icon} n="users" s=${20} />班級星艦</button>`}
       ${teacher && html`<button class=${(tab === 'space' ? 'on ' : '') + hint('t-space')} onClick=${act(() => goSpace())}><${Icon} n="rocket" s=${20} />${NAME}</button>`}
       ${admin && html`<button class=${(tab === 'accounts' ? 'on ' : '') + hint('a-nav')} onClick=${act(() => { S.admin.shelfTab = 'accounts'; })}><${Icon} n="shield" s=${20} />帳號管理</button>`}
-      ${side === 'student' && html`<${ShelfBuddy} onLocate=${locateClassBook} />`}
+      ${side === 'student' && html`<${ShelfBuddy} onLocate=${locateClassBook} visit=${pal.visit} />`}
+      ${visitor('edge')}
     </nav>
     <section class="shelf-panel">
+      ${visitor('cover')}
       ${tab === 'space' ? html`<${Space} />` : tab === 'accounts' ? html`<${Accounts} />` : tab === 'classes' ? (S.t.classView ? html`<${ClassPage} />` : html`<${MyClasses} />`) : html`
         ${tabs.length > 1 && html`<div class="tab-row"><div class="tabs" role="tablist" aria-label="教材種類">${tabs.map(([k, l]) => html`<button role="tab" aria-selected=${bt === k} class=${(bt === k ? 'on' : '') + (k === 'mine' ? ' ' + hint('t-minetab') : '')} onClick=${act(() => { P.bookTab = k; })}>${l}</button>`)}</div>
           ${admin && bt === 'textbook' && html`<button class="new-btn" onClick=${act(() => toast('admin', '示範不包含建立教材'))}><${Icon} n="plus" s=${16} />建立教材</button>`}</div>`}
@@ -2270,10 +2276,10 @@ function Buddy() {
   return html`<div class="buddy pop-up" key=${rx.id} role="status"><span class="say">${rx.msg}</span><${AnimatedCharacter} who=${rx.kind === 'scoring' ? 'pebble' : 'aki'} action=${rx.kind === 'scoring' ? 'nod' : rx.kind === 'encouraging' ? 'fist' : 'cheer'} size=${110} /></div>`;
 }
 function pokeShelf() { S.s.learning = true; S.flags.shelfPoked = true; }
-function ShelfBuddy({ onLocate }) {
+function ShelfBuddy({ onLocate, visit }) {
   if (!S.s.avatar) return null;
   const message = S.s.wrongBook ? `現在是${S.cls.subj}課喔！我們一起去《${TEXTBOOKS.find(b => b.live).title}》吧！` : null;
-  return html`<${ShelfCharacter} avatar=${S.s.avatar} live=${S.cls.live} classId=${S.cls.startAt} message=${message} onProfile=${act(pokeShelf)} onLocate=${onLocate} />`;
+  return html`<${ShelfCharacter} avatar=${S.s.avatar} live=${S.cls.live} classId=${S.cls.startAt} message=${message} onProfile=${act(pokeShelf)} onLocate=${onLocate} visit=${visit} />`;
 }
 function LearningProfile() {
   const close = act(() => { S.s.learning = false; });
@@ -3362,6 +3368,7 @@ function Guide() {
   </aside>`;
   return html`<aside class="guide" aria-label="流程導覽">
     <div><h2>${ch.title}</h2><p class="lede">${ch.lede}</p>${S.chapter === 10 && html`<button class="btn sec sm" onClick=${act(() => goChapter(10))}>重播角色流程</button>`}</div>
+    ${(S.chapter === 8 || S.chapter === 10) && html`<${EggControls} />`}
     <ol class="steps">${list.map((st, i) => {
       const done = st.done(); const now = i === cur;
       return html`<li class=${'step' + (done ? ' done' : '') + (now ? ' now' : '')}>
@@ -3378,6 +3385,16 @@ function Guide() {
       : html`流程都走完了。<div class="acts"><button class="ghost" onClick=${act(() => resetAll())}><${Icon} n="rotate-ccw" s=${14} />從頭再來</button></div>`}</div></div>`}
     <p class="foot">老師、學生、管理員共用同一份資料：管理員建的帳號、老師的班級設定、上課中的同步，都會即時反映在另一端。除了 12 號陳小宇，其他同學的動作是模擬的。</p>
   </aside>`;
+}
+/* 書櫃彩蛋試玩：切換兩種路線、立刻叫一位夥伴出來。只放在導覽 */
+function EggControls() {
+  const egg = S.shelfEgg || (S.shelfEgg = { mode: 'cover', play: 0 });
+  const ready = S.s.screen === 'shelf' && !!S.s.avatar && !S.cls.live;
+  return html`<section class="egg-demo" aria-label="書櫃彩蛋">
+    <h3>書櫃彩蛋</h3>
+    <div class="seg" role="group" aria-label="路線">${[['cover', '封面後面'], ['edge', '面板上緣']].map(([k, l]) => html`<button aria-pressed=${egg.mode === k} onClick=${act(() => { egg.mode = k; })}>${l}</button>`)}</div>
+    <button class="mini-primary" disabled=${!ready} onClick=${act(() => { egg.play += 1; })}><${Icon} n="play" s=${12} />出來玩</button>
+  </section>`;
 }
 function resetAll() { timers.forEach(clearTimeout); timers = []; resetCharacterMemory(); S = fresh(S.view); ensureTeacher(); }
 function goChapter(n) {

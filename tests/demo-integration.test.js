@@ -20,7 +20,7 @@ function harness() {
   };
   const ui = vm.createContext({ ...base });
   const uiSource = readFileSync(new URL('../src/character-ui.js', import.meta.url), 'utf8').replace(/^import .*;\r?$/gm, '').replace(/export /g, '');
-  vm.runInContext(uiSource + '\nglobalThis.components = { AnimatedCharacter, CharacterPair, WelcomeCharacter, ShelfCharacter, TaskCompanion, ResultCharacters, resetCharacterMemory };', ui);
+  vm.runInContext(uiSource + '\nglobalThis.components = { AnimatedCharacter, CharacterPair, WelcomeCharacter, ShelfCharacter, TaskCompanion, ResultCharacters, resetCharacterMemory, useShelfVisitor, ShelfVisitor };', ui);
   const context = vm.createContext({ ...base, ...ui.components, qrcode: () => {},
     window: { addEventListener() {} }, location: { hash: '', search: '', pathname: '/' },
     localStorage: { getItem: k => storage.get(k) ?? null, setItem: (k, v) => storage.set(k, v), removeItem: k => storage.delete(k) },
@@ -129,6 +129,23 @@ test('bookshelf keeps A-KI visible and redirects wrong-book choices to the live 
   assert.equal(a.S.s.inClass, true);
   assert.equal(a.S.s.wrongBook, false);
   assert.ok(!text(components.ShelfCharacter({ avatar: a.S.s.avatar, live: false })).includes(flow.CHARACTER_LINES.class));
+});
+
+test('shelf easter egg is controlled from the demo guide only, never from the student UI', () => {
+  const { api: a } = harness();
+  a.S.s.draft = { shape: 'pink', eye: 'happy' }; a.finishPick();
+  a.S.s.screen = 'shelf';
+  const shelf = text(a.StudentApp());
+  for (const label of ['書櫃彩蛋', '封面後面', '面板上緣', '出來玩']) assert.ok(!shelf.includes(label), label);
+  assert.equal(a.S.shelfEgg.mode, 'cover'); assert.equal(a.S.shelfEgg.play, 0);
+  buttons(a.Guide(), '面板上緣')[0].props.onClick();
+  assert.equal(a.S.shelfEgg.mode, 'edge');
+  const go = buttons(a.Guide(), '出來玩')[0];
+  assert.equal(go.props.disabled, false);
+  go.props.onClick();
+  assert.equal(a.S.shelfEgg.play, 1);
+  a.startClass({ cid: '501', subj: '自然', mode: 'free' });
+  assert.equal(buttons(a.Guide(), '出來玩')[0].props.disabled, true);
 });
 
 

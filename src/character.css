@@ -8,8 +8,16 @@
 .character-welcome > .btn { font-size: 18px; padding: 14px 28px; }
 .character-shelf { margin-left: auto; display: flex; align-items: flex-end; gap: 6px; position: relative; min-height: 100px; padding-right: 20px; }
 .shelf .nav { align-items: flex-end; }
-.nav .character-profile-button { height: auto; display: flex; flex-direction: column; gap: 0; padding: 0 12px 4px; border-radius: 12px; font-size: 12px; }
-.character-profile-button:hover { background: #eeefe6; }
+/* 自己的角色躲在白色面板後面：--peek＝框底留白＋藏進去的深度，依形狀量出來（臉下緣留 18px 在面板上緣之上）。
+   面板 z-index 1，蓋在導覽上面；margin＝導覽和面板的間距 16px＋按鈕底部留白 4px＋--peek */
+.nav .character-profile-button { height: auto; display: flex; flex-direction: column; gap: 0; padding: 0 12px 4px; margin-bottom: calc(-20px - var(--peek, 12px)); border-radius: 12px; font-size: 12px; }
+.nav .character-profile-button:hover { background: transparent; }
+.character-profile-button .character-actor { transition: transform .25s cubic-bezier(.3,1.4,.5,1); }
+.character-profile-button:hover .character-actor { transform: translateY(-8px); }
+.character-profile-button:focus-visible { outline: 3px solid #667d0a; outline-offset: -2px; }
+/* 書櫃彩蛋的夥伴：封面路線放在面板裡、排在課本前面，所以被封面蓋住；上緣路線放在導覽裡，被面板蓋住 */
+.shelf-visitor-layer { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.shelf-visitor { position: absolute; left: 0; top: 0; visibility: hidden; line-height: 0; will-change: transform; }
 .character-shelf-guest { position: absolute; right: 100%; bottom: 0; pointer-events: none; }
 .nav .character-shelf-guest .character-locate { display: block; height: auto; padding: 0; background: transparent; border: 0; pointer-events: auto; cursor: pointer; }
 .nav .character-shelf-guest .character-bubble { height: auto; padding: 10px 16px; text-align: left; pointer-events: auto; cursor: pointer; }
@@ -31,6 +39,9 @@
 .learning-stats b { display: block; font-size: 24px; }
 .learning-history { padding: 0; list-style: none; max-height: 220px; overflow: auto; }
 .learning-history li { padding: 12px 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; }
+.egg-demo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 12px 0; border-top: 1px solid var(--line-subtle); border-bottom: 1px solid var(--line-subtle); }
+.egg-demo h3 { flex-basis: 100%; margin: 0; font-size: 13px; font-weight: 600; }
+.egg-demo .mini-primary:disabled { opacity: .4; cursor: default; }
 @media (max-width: 600px) {
   .character-welcome { padding: 20px; }
   .character-welcome .character-pair { zoom: 1.4; }
