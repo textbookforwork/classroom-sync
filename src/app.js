@@ -5,7 +5,7 @@ import qrcode from 'qrcode-generator';
 import './style.css';
 window.qrcode = qrcode;
 
-const ICONS={"arrow-left":"<path d=\"m12 19-7-7 7-7\" /> <path d=\"M19 12H5\" />","blocks":"<path d=\"M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2\" /> <rect x=\"14\" y=\"2\" width=\"8\" height=\"8\" rx=\"1\" />","chevron-up": "<path d=\"m18 15-6-6-6 6\" />", "chevron-down": "<path d=\"m6 9 6 6 6-6\" />", "chevron-left": "<path d=\"m15 18-6-6 6-6\" />", "chevron-right": "<path d=\"m9 18 6-6-6-6\" />", "pencil": "<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\" /> <path d=\"m15 5 4 4\" />", "highlighter": "<path d=\"m9 11-6 6v3h9l3-3\" /> <path d=\"m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4\" />", "eraser": "<path d=\"m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21\" /> <path d=\"M22 21H7\" /> <path d=\"m5 11 9 9\" />", "trash": "<path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\" /> <path d=\"M3 6h18\" /> <path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\" />", "corner-up-left": "<path d=\"M9 14 4 9l5-5\" /> <path d=\"M20 20v-7a4 4 0 0 0-4-4H4\" />", "corner-up-right": "<path d=\"m15 14 5-5-5-5\" /> <path d=\"M4 20v-7a4 4 0 0 1 4-4h12\" />", "archive": "<rect width=\"20\" height=\"5\" x=\"2\" y=\"3\" rx=\"1\" /> <path d=\"M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8\" /> <path d=\"M10 12h4\" />", "send": "<path d=\"M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z\" /> <path d=\"m21.854 2.147-10.94 10.939\" />", "menu": "<path d=\"M4 5h16\" /> <path d=\"M4 12h16\" /> <path d=\"M4 19h16\" />", "x": "<path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" />", "arrow-up-right": "<path d=\"M7 7h10v10\" /> <path d=\"M7 17 17 7\" />", "arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7 7-7 7\" />", "book": "<path d=\"M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20\" />", "globe": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\" /> <path d=\"M2 12h20\" />", "settings": "<path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" />", "sticky-note": "<path d=\"M16 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V9Z\" /> <path d=\"M15 3v4a2 2 0 0 0 2 2h4\" />", "presentation": "<path d=\"M2 3h20\" /> <path d=\"M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3\" /> <path d=\"m7 21 5-5 5 5\" />", "sticker": "<path d=\"M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z\" /> <path d=\"M14 3v4a2 2 0 0 0 2 2h4\" /> <path d=\"M8 13h.01\" /> <path d=\"M16 13h.01\" /> <path d=\"M10 16s.8 1 2 1c1.3 0 2-1 2-1\" />", "list-checks": "<path d=\"m3 17 2 2 4-4\" /> <path d=\"m3 7 2 2 4-4\" /> <path d=\"M13 6h8\" /> <path d=\"M13 12h8\" /> <path d=\"M13 18h8\" />", "compass": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36z\" />", "orbit": "<circle cx=\"12\" cy=\"12\" r=\"3\" /> <circle cx=\"19\" cy=\"5\" r=\"2\" /> <circle cx=\"5\" cy=\"19\" r=\"2\" /> <path d=\"M10.4 21.9a10 10 0 0 0 9.941-15.416\" /> <path d=\"M13.5 2.1a10 10 0 0 0-9.841 15.416\" />", "check": "<path d=\"M20 6 9 17l-5-5\" />", "eye": "<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" />", "sparkles": "<path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\" /> <path d=\"M20 3v4\" /> <path d=\"M22 5h-4\" /> <path d=\"M4 17v2\" /> <path d=\"M5 18H3\" />", "zoom-in": "<circle cx=\"11\" cy=\"11\" r=\"8\" /> <line x1=\"21\" x2=\"16.65\" y1=\"21\" y2=\"16.65\" /> <line x1=\"11\" x2=\"11\" y1=\"8\" y2=\"14\" /> <line x1=\"8\" x2=\"14\" y1=\"11\" y2=\"11\" />", "lock": "<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" /><path d=\"M7 11V7a5 5 0 0 1 10 0v4\" />", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /><circle cx=\"9\" cy=\"7\" r=\"4\" /><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /><path d=\"M16 3.13a4 4 0 0 1 0 7.75\" />", "star": "<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\" />", "cast": "<path d=\"M2 8V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6\" /><path d=\"M2 12a9 9 0 0 1 8 8\" /><path d=\"M2 16a5 5 0 0 1 4 4\" /><line x1=\"2\" x2=\"2.01\" y1=\"20\" y2=\"20\" />", "rotate-ccw": "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" /><path d=\"M3 3v5h5\" />", "panel-right": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" /><path d=\"M15 3v18\" />", "party": "<path d=\"M5.8 11.3 2 22l10.7-3.79\" /><path d=\"M4 3h.01\" /><path d=\"M22 8h.01\" /><path d=\"M15 2h.01\" /><path d=\"M22 20h.01\" /><path d=\"m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10\" /><path d=\"m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11c-.11.7-.72 1.22-1.43 1.22H17\" /><path d=\"m11 2 .33.82c.34.86-.2 1.82-1.11 1.98C9.52 4.9 9 5.52 9 6.23V7\" /><path d=\"M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z\" />", "play": "<polygon points=\"6 3 20 12 6 21 6 3\" />"};
+const ICONS={"arrow-left":"<path d=\"m12 19-7-7 7-7\" /> <path d=\"M19 12H5\" />","blocks":"<path d=\"M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2\" /> <rect x=\"14\" y=\"2\" width=\"8\" height=\"8\" rx=\"1\" />","chevron-up": "<path d=\"m18 15-6-6-6 6\" />", "chevron-down": "<path d=\"m6 9 6 6 6-6\" />", "chevron-left": "<path d=\"m15 18-6-6 6-6\" />", "chevron-right": "<path d=\"m9 18 6-6-6-6\" />", "pencil": "<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\" /> <path d=\"m15 5 4 4\" />", "highlighter": "<path d=\"m9 11-6 6v3h9l3-3\" /> <path d=\"m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4\" />", "eraser": "<path d=\"m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21\" /> <path d=\"M22 21H7\" /> <path d=\"m5 11 9 9\" />", "trash": "<path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\" /> <path d=\"M3 6h18\" /> <path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\" />", "corner-up-left": "<path d=\"M9 14 4 9l5-5\" /> <path d=\"M20 20v-7a4 4 0 0 0-4-4H4\" />", "corner-up-right": "<path d=\"m15 14 5-5-5-5\" /> <path d=\"M4 20v-7a4 4 0 0 1 4-4h12\" />", "archive": "<rect width=\"20\" height=\"5\" x=\"2\" y=\"3\" rx=\"1\" /> <path d=\"M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8\" /> <path d=\"M10 12h4\" />", "send": "<path d=\"M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z\" /> <path d=\"m21.854 2.147-10.94 10.939\" />", "menu": "<path d=\"M4 5h16\" /> <path d=\"M4 12h16\" /> <path d=\"M4 19h16\" />", "x": "<path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" />", "arrow-up-right": "<path d=\"M7 7h10v10\" /> <path d=\"M7 17 17 7\" />", "arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7 7-7 7\" />", "book": "<path d=\"M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20\" />", "globe": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\" /> <path d=\"M2 12h20\" />", "settings": "<path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" />", "sticky-note": "<path d=\"M16 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V9Z\" /> <path d=\"M15 3v4a2 2 0 0 0 2 2h4\" />", "presentation": "<path d=\"M2 3h20\" /> <path d=\"M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3\" /> <path d=\"m7 21 5-5 5 5\" />", "sticker": "<path d=\"M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z\" /> <path d=\"M14 3v4a2 2 0 0 0 2 2h4\" /> <path d=\"M8 13h.01\" /> <path d=\"M16 13h.01\" /> <path d=\"M10 16s.8 1 2 1c1.3 0 2-1 2-1\" />", "list-checks": "<path d=\"m3 17 2 2 4-4\" /> <path d=\"m3 7 2 2 4-4\" /> <path d=\"M13 6h8\" /> <path d=\"M13 12h8\" /> <path d=\"M13 18h8\" />", "compass": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36z\" />", "orbit": "<circle cx=\"12\" cy=\"12\" r=\"3\" /> <circle cx=\"19\" cy=\"5\" r=\"2\" /> <circle cx=\"5\" cy=\"19\" r=\"2\" /> <path d=\"M10.4 21.9a10 10 0 0 0 9.941-15.416\" /> <path d=\"M13.5 2.1a10 10 0 0 0-9.841 15.416\" />", "check": "<path d=\"M20 6 9 17l-5-5\" />", "eye": "<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" />", "sparkles": "<path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\" /> <path d=\"M20 3v4\" /> <path d=\"M22 5h-4\" /> <path d=\"M4 17v2\" /> <path d=\"M5 18H3\" />", "zoom-in": "<circle cx=\"11\" cy=\"11\" r=\"8\" /> <line x1=\"21\" x2=\"16.65\" y1=\"21\" y2=\"16.65\" /> <line x1=\"11\" x2=\"11\" y1=\"8\" y2=\"14\" /> <line x1=\"8\" x2=\"14\" y1=\"11\" y2=\"11\" />", "lock": "<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" /><path d=\"M7 11V7a5 5 0 0 1 10 0v4\" />", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /><circle cx=\"9\" cy=\"7\" r=\"4\" /><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /><path d=\"M16 3.13a4 4 0 0 1 0 7.75\" />", "star": "<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\" />", "cast": "<path d=\"M2 8V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6\" /><path d=\"M2 12a9 9 0 0 1 8 8\" /><path d=\"M2 16a5 5 0 0 1 4 4\" /><line x1=\"2\" x2=\"2.01\" y1=\"20\" y2=\"20\" />", "rotate-ccw": "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" /><path d=\"M3 3v5h5\" />", "panel-right": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" /><path d=\"M15 3v18\" />", "party": "<path d=\"M5.8 11.3 2 22l10.7-3.79\" /><path d=\"M4 3h.01\" /><path d=\"M22 8h.01\" /><path d=\"M15 2h.01\" /><path d=\"M22 20h.01\" /><path d=\"m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10\" /><path d=\"m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11c-.11.7-.72 1.22-1.43 1.22H17\" /><path d=\"m11 2 .33.82c.34.86-.2 1.82-1.11 1.98C9.52 4.9 9 5.52 9 6.23V7\" /><path d=\"M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z\" />", "play": "<polygon points=\"6 3 20 12 6 21 6 3\" />", "calendar": "<path d=\"M8 2v4\" /><path d=\"M16 2v4\" /><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\" /><path d=\"M3 10h18\" />"};
 Object.assign(ICONS, {
   n123: '<path d="M3 10l2 -2v8" /><path d="M9 8h3a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-2a1 1 0 0 0 -1 1v2a1 1 0 0 0 1 1h3" /><path d="M17 8h2.5a1.5 1.5 0 0 1 1.5 1.5v1a1.5 1.5 0 0 1 -1.5 1.5h-1.5h1.5a1.5 1.5 0 0 1 1.5 1.5v1a1.5 1.5 0 0 1 -1.5 1.5h-2.5" />',
   /* 貼紙：Tabler sticker（圓形、一角翻起）；電子白板：照乙練給的樣式畫（圓角板子、下緣中間一個板擦槽） */
@@ -131,7 +131,7 @@ const SubjectCover = ({ subject }) => { const def = SHAPES[SUBJECT_SHAPE[subject
   return html`<svg width="100%" height="100%" viewBox=${`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><mask id=${id}><rect width=${W} height=${H} fill="white" /><path d=${def.d} transform=${t} fill="black" /></mask></defs><rect width=${W} height=${H} fill="#FFFFFF" /><rect width=${W} height=${H} fill=${def.dark} mask=${`url(#${id})`} /></svg>`; };
 const Icon = ({ n, s = 20 }) => html`<svg class="i" width=${s} height=${s} viewBox="0 0 24 24" aria-hidden="true" dangerouslySetInnerHTML=${{ __html: ICONS[n] || '' }}></svg>`;
 
-/* ───────── 形狀夥伴（取自 Rong 的「形狀夥伴」原型：8 種形狀 × 10 種眼睛） ───────── */
+/* ───────── 我的角色（形狀取自 Rong 的「形狀夥伴」原型：8 種形狀 × 15 種眼睛；2026-12-15 起代表學生本人，不說話） ───────── */
 const SH = {
   lime: { name: '叮咚', color: '#E9FF45', w: 165, h: 112, fx: 92, fy: 46, d: 'M10 8 C40 0 140 -4 160 6 C166 30 166 52 160 66 C148 90 132 108 112 108 C92 108 76 92 56 86 C36 80 14 62 6 44 C0 30 2 14 10 8Z' },
   purple: { name: '好奇星', color: '#7A60DE', w: 165, h: 140, fx: 86, fy: 62, d: 'M18 22 C40 6 70 -2 96 2 C124 8 156 12 162 26 C166 38 158 60 150 88 C140 106 126 118 108 124 C90 130 70 140 50 138 C36 136 24 120 14 102 C2 80 -2 40 18 22Z' },
@@ -161,10 +161,16 @@ const EYES = [
   { id: 'xx', name: '暈暈眼', desc: '轉到頭暈，眼睛都變成 ×。' },
   { id: 'side', name: '張望眼', desc: '眼珠溜到一邊，正在東張西望。' },
 ];
-/* 形狀的個性、夥伴在各個時刻說的話，取自 Rong 原型（p.6 改成這本的 p.5） */
-const PERSONA = {"amber": {"tag": "默默照亮你的陪伴者", "core": "溫暖鼓勵", "style": "默默鼓勵・溫柔陪伴", "quote": "嘿，你已經很努力了。我們再一起看看吧。"}, "purple": {"tag": "腦袋裡永遠有問號", "core": "好奇探索", "style": "主動提問・愛追問", "quote": "等等！你有沒有想過，為什麼會這樣？"}, "brown": {"tag": "什麼都可以跟我說", "core": "接納與傾聽", "style": "安靜傾聽・溫柔接住", "quote": "沒關係，我們不用急著解決全部。先看看眼前這一步。"}, "pink": {"tag": "肢體語言比話還多", "core": "情感連結", "style": "用動作表達・直接鼓勵", "quote": "先給自己一個大大的抱抱！準備好我們再繼續。"}, "cyan": {"tag": "永遠有自己的節奏", "core": "從容與專注", "style": "安靜等待・慢慢說", "quote": "不用急，我們先做好這一步就好。"}, "green": {"tag": "每天都長出一點新東西", "core": "成長與嘗試", "style": "鼓勵嘗試・陪你長大", "quote": "耶！又多學會一點點了！"}, "orange": {"tag": "想到就先試試看！", "core": "行動與突破", "style": "先試再說・直接鼓勵", "quote": "走！先試一次，遇到問題再想辦法！"}, "lime": {"tag": "靈感隨時突然冒出來", "core": "創意與聯想", "style": "聯想連結・愛舉例子", "quote": "叮咚！我想到一個有趣的連結！你看，它們是不是有點像？"}};
-const TALK = {"amber": {"meet": "很高興認識你，我是小暖。我會一直亮著陪你。", "hello": ["celebrating", "你回來啦，今天也慢慢來就好。"], "away": "Zzz… 我幫你留著燈喔", "newBook": "有新書來了，想看的時候我陪你。", "wake": ["celebrating", "你回來了！燈一直都亮著喔。"], "poke": [["idle", "嘿，你已經很努力了。"], ["reading", "上次讀到 p.5，我們再一起看看吧。"], ["encouraging", "有一點點進步，我都看到了。"], ["idle", "看書一陣子了，記得讓眼睛休息一下。"]], "brk": ["下課囉，眼睛休息一下，我在這等你～", "辛苦了，喝口溫水吧。", "今天的你，比昨天多亮了一點點。"]}, "purple": {"meet": "嗨！我是好奇星！你有沒有想過，形狀為什麼長這樣？", "hello": ["celebrating", "你回來了！今天要發現什麼新東西？"], "away": "Zzz… 夢裡還在想問題…", "newBook": "新書耶！你猜裡面藏了什麼？", "wake": ["celebrating", "等等！我剛剛夢到一個問題！"], "poke": [["thinking", "等等！你有沒有想過，為什麼窗戶大多是方的？"], ["reading", "上次的 p.5，你注意到圖片裡的形狀了嗎？"], ["thinking", "如果三角形多一個角，會變成什麼？"], ["celebrating", "我們一起去找答案吧！"]], "brk": ["下課囉！找找看教室裡有幾個圓形？", "休息一下，順便看看窗外有什麼形狀～", "下課了！想到問題記得先存起來喔。"]}, "brown": {"meet": "我是樹洞。什麼都可以跟我說，我會好好聽。", "hello": ["idle", "你回來了。今天想從哪裡開始都可以。"], "away": "Zzz…（樹葉沙沙）", "newBook": "有新書了。不急，想看再看。", "wake": ["idle", "我在這裡，一直都在。"], "poke": [["idle", "沒關係，我們不用急著解決全部。"], ["reading", "上次停在 p.5，先看看眼前這一步。"], ["encouraging", "今天心情還好嗎？不想說也沒關係。"], ["idle", "慢慢來，我陪你。"]], "brk": ["下課了，安靜休息一下吧。", "辛苦了。今天學到的，我都幫你收好了。", "下課囉，讓眼睛和心都放鬆一下。"]}, "pink": {"meet": "我是抱抱！先給你一個大大的抱抱！", "hello": ["celebrating", "你回來了！抱抱～"], "away": "Zzz… 抱著枕頭睡著了", "newBook": "新書！開心到想抱住它！", "wake": ["celebrating", "哇你回來了！先抱一下！"], "poke": [["celebrating", "嘿嘿，被你戳到了～再戳一下！"], ["encouraging", "先給自己一個大大的抱抱！"], ["celebrating", "我最喜歡陪你讀書了！"], ["idle", "準備好了嗎？我們一起加油！"]], "brk": ["下課囉！起來伸個懶腰，像我這樣～", "辛苦了！給你一個下課抱抱！", "下課了，跟同學擊個掌吧！"]}, "cyan": {"meet": "我是慢慢…不用急，我們一步一步來。", "hello": ["idle", "你回來啦…今天也照自己的步調就好。"], "away": "Zzz…（慢慢飄著）", "newBook": "有新書了…想看的時候再說。", "wake": ["idle", "嗯…你回來了…"], "poke": [["idle", "不用急，我們先做好這一步就好。"], ["reading", "上次讀到 p.5…我們慢慢接著看。"], ["idle", "看書累了就停一下，沒關係的。"], ["celebrating", "一點一點來，也會到的。"]], "brk": ["下課了…慢慢休息一下吧。", "深呼吸…吸…吐…", "下課囉，看看遠方的雲吧。"]}, "green": {"meet": "我是芽芽！我們一起每天長大一點點！", "hello": ["celebrating", "你回來了！今天要長出什麼新葉子？"], "away": "Zzz… 在曬太陽", "newBook": "新書來了，又有新的養分了！", "wake": ["celebrating", "醒來啦！又長高了一點點！"], "poke": [["celebrating", "耶！你又多學會一點點了！"], ["reading", "上次讀到 p.5，我們繼續長大吧！"], ["encouraging", "錯了也沒關係，那是養分喔。"], ["idle", "試試看！不試怎麼知道呢？"]], "brk": ["下課囉！去曬曬太陽、喝喝水吧～", "下課了！今天你長出好幾片新葉子喔。", "休息一下，葉子也需要放鬆～"]}, "orange": {"meet": "我是火花！走！先試一次再說！", "hello": ["celebrating", "你回來了！走，今天要挑戰什麼？"], "away": "Zzz… 在充電中", "newBook": "新書！衝啊，先翻開看看！", "wake": ["celebrating", "充電完畢！準備出發！"], "poke": [["celebrating", "走！先試一次，遇到問題再想辦法！"], ["reading", "p.5 還沒結束！衝衝衝！"], ["celebrating", "錯了就再來一次，沒在怕的！"], ["idle", "準備好了嗎？3、2、1！"]], "brk": ["下課囉！起來跳一跳，把電充滿！", "下課了！跑去喝水，衝第一！", "休息一下，等等繼續衝！"]}, "lime": {"meet": "叮咚！我是叮咚，腦袋裡裝滿奇怪的點子！", "hello": ["celebrating", "叮咚！你回來了，我剛好想到一個點子！"], "away": "Zzz… 燈泡關機中", "newBook": "叮咚！新書到了，好多新點子！", "wake": ["celebrating", "叮！燈泡亮了，我醒了！"], "poke": [["celebrating", "叮咚！我想到一個有趣的連結！"], ["thinking", "圓形的窗戶，是不是有點像月亮？"], ["reading", "p.5 的星軌，是不是有點像漩渦？"], ["celebrating", "你看，它們是不是有點像？"]], "brk": ["下課囉！叮咚，休息時間到～", "下課了！想想看，下課鈴聲像什麼形狀？", "叮！眼睛休息模式啟動～"]}};
-const RTALK = {"amber": {"right": "答對了，有進步喔。", "wrong": "沒關係，我們再一起看一次。", "draw": "這裡很重要，記起來。", "bonusUp": "這份努力值得被看見。", "task": "有新的任務來囉。", "submit": "交出去了，辛苦了。", "poke": "嘿，你已經很努力了。", "endStart": "下課囉，今天辛苦了。", "moods": {"happy": "你開心，我也暖暖的。", "learned": "每一點進步，我都看見了。", "okay": "還好也很好，今天就到這裡。", "hard": "覺得難沒關係，下次我們再一起看看。", "tired": "辛苦了，好好休息，我幫你留著燈。", "sad": "不開心的時候，我會一直陪著你。"}}, "purple": {"right": "答對了！那你知道為什麼嗎？", "wrong": "等等，你有注意到圖片裡的線索嗎？", "draw": "這句好像藏著答案！", "bonusUp": "哇！發生什麼好事了？", "task": "咦？有新任務！去看看是什麼吧。", "submit": "交出去了！好奇老師會怎麼說？", "poke": "你有沒有想過，為什麼書是長方形的？", "endStart": "下課囉！今天你最想知道的是什麼？", "moods": {"happy": "開心的祕密是什麼？明天告訴我！", "learned": "學到很多！那明天要問什麼新問題？", "okay": "還好嗎？說不定明天會發現好玩的事！", "hard": "難的地方，就是最值得好奇的地方！", "tired": "累了就休息，問題會等我們的。", "sad": "不開心也沒關係，想說的時候我都在。"}}, "brown": {"right": "嗯，答對了。", "wrong": "沒關係。我們先看看眼前這一步。", "draw": "好，我幫你收著。", "bonusUp": "這份肯定，先好好收下。", "task": "有新任務了。", "submit": "交出去了，辛苦了。", "poke": "我在這裡。", "endStart": "下課了。今天過得怎麼樣？", "moods": {"happy": "嗯，開心的事我幫你收好了。", "learned": "學到的，都會留在這裡。", "okay": "還好，也是一種好。", "hard": "難的地方，我們下次一起慢慢看。", "tired": "累了就好好休息，我會在。", "sad": "不開心也沒關係，什麼都可以跟我說。"}}, "pink": {"right": "答對了！來抱抱！", "wrong": "先抱抱自己！再試一次！", "draw": "畫得好！給你一個讚！", "bonusUp": "耶！加分了！", "task": "一起來看看新任務！", "submit": "交出去了！擊個掌！", "poke": "一起加油！", "endStart": "下課囉！今天辛苦了，抱抱！", "moods": {"happy": "太好了！開心到想抱住你！", "learned": "學到好多！給你一個超大抱抱！", "okay": "還好也很棒！抱一下再走！", "hard": "有點難對吧？先抱抱，下次一起加油！", "tired": "累了吧？給你一個軟軟的抱抱。", "sad": "過來，給你一個大大的抱抱。"}}, "cyan": {"right": "嗯…答對了，很好。", "wrong": "沒關係…再看一次就好。", "draw": "嗯…這裡記起來。", "bonusUp": "一步一步來，累積也很棒。", "task": "有新任務…準備好再看就好。", "submit": "交出去了…辛苦了。", "poke": "不用急，我們先做好這一步就好。", "endStart": "下課了…慢慢休息吧。", "moods": {"happy": "開心呀…慢慢享受這種感覺。", "learned": "學到很多呢…慢慢消化就好。", "okay": "還好…就是剛剛好。", "hard": "難的話…下次再慢慢來。", "tired": "累了…那就好好休息吧。", "sad": "不開心的話…我們慢慢來，不急。"}}, "green": {"right": "耶！又長出一片新葉子！", "wrong": "錯了也是養分！再試一次！", "draw": "記下來，就會長大！", "bonusUp": "開花了！你又長大了一點。", "task": "又有新的事情可以探索了。", "submit": "交出去了！種子種下去囉！", "poke": "耶！又多學會一點點了！", "endStart": "下課囉！今天你長大了一點點！", "moods": {"happy": "開心的時候，葉子都亮亮的！", "learned": "哇，今天長出好多新葉子！", "okay": "還好也在長大喔，只是慢一點。", "hard": "難的地方，就是會長最多的地方！", "tired": "累了就曬曬太陽，休息一下。", "sad": "不開心的時候，我們先慢慢澆點水。"}}, "orange": {"right": "耶！一次就中！", "wrong": "沒在怕的！再來一次！", "draw": "畫下去！衝！", "bonusUp": "耶！加分！", "task": "新任務來了！準備好就出發。", "submit": "交出去了！速度第一！", "poke": "走！先試一次！", "endStart": "下課囉！今天衝得很棒！", "moods": {"happy": "太讚了！明天繼續衝！", "learned": "學到超多！火力全開！", "okay": "還好？明天再加把火！", "hard": "有點難？那就是挑戰啊，下次再衝！", "tired": "累了就充電，明天再出發！", "sad": "不開心的時候先停一下，我等你再出發。"}}, "lime": {"right": "叮咚！答對了！還有一個有趣的連結喔！", "wrong": "叮！換個角度想想看？", "draw": "叮！這個跟上一頁有點像！", "bonusUp": "叮咚！解鎖一個彩蛋！", "task": "叮咚！新任務 ♪", "submit": "叮！送出去了！", "poke": "叮咚！我想到一個有趣的連結！", "endStart": "叮咚！下課鈴響囉！", "moods": {"happy": "叮咚！開心就像燈泡一直亮著！", "learned": "叮叮叮！腦袋裝滿新點子了！", "okay": "叮…還好，明天也許會有驚喜！", "hard": "難的東西，換個比喻就簡單了！", "tired": "叮…燈泡要關機充電了。", "sad": "不開心的時候，我幫你想個好玩的事。"}}};
+/* 下課時五隻各自的說法：ask 問心情、六種心情各回一句、tap 被點到、bye 道別；act＝這一隻有自己的招牌動作時換掉 PAL_REACT 的 */
+/* 台詞都在 設計資產/學習夥伴/台詞.json（PAL_LINES，跟角色程式一起打包進來）。改台詞改那裡，不改這裡 */
+const LN = (k) => PAL_LINES[k].台詞, LA = (k) => PAL_LINES[k].動作, F5 = ['aki', 'nonnon', 'pebble', 'mimo', 'fern'], MOOD_IDS = ['happy', 'learned', 'okay', 'hard', 'tired', 'sad'];
+const BOOK_BYE = LN('book.bye'); // 翻開課本後的道別，照個性
+const PAL_END = Object.fromEntries(F5.map((w) => [w, { ...Object.fromEntries(MOOD_IDS.map((m) => [m, LN('end.' + m)[w]])), ask: LN('end.ask')[w], tap: LN('end.tap')[w], bye: LN('end.bye')[w], act: Object.fromEntries(MOOD_IDS.map((m) => [m, LA('end.' + m)[w]])) }]));
+/* 走進來問心情時，各用自己個性的方式：阿奇、咪寶熱情打招呼，大頭點頭，小芬害羞，諾諾伸懶腰（我的角色跟著伸） */
+const TAP_ACT = LA('end.tap'); // 下課點夥伴時的動作
+const ASK_ACT = LA('end.ask');
+/* 選了心情以後兩位的動作：開心一起歡呼，不開心時夥伴靠過來 */
+const PAL_REACT = Object.fromEntries(MOOD_IDS.map((m) => [m, { act: 'idle', mood: PAL_LINES['end.' + m].表情 || undefined, me: PAL_LINES['end.' + m].我的角色 }]));
 const MOODS = [{"id": "happy", "label": "很開心", "eye": "happy"}, {"id": "learned", "label": "學到很多", "eye": "cute"}, {"id": "okay", "label": "還好", "eye": "flat"}, {"id": "hard", "label": "有點難", "eye": "squint"}, {"id": "tired", "label": "有點累", "eye": "half"}, {"id": "sad", "label": "不開心", "eye": "sad"}];
 function eyeEls(type, k, ink, bodyCol) {
   const W = '#fff', B = '#1A1A1A', R = 6.2 * k, gap = 7.4 * k, E = R * 1.18, out = [];
@@ -195,7 +201,31 @@ function eyeEls(type, k, ink, bodyCol) {
   });
   return out;
 }
-/* 一顆夥伴：box 是外框邊長，形狀依長寬比縮進去 */
+/* ───────── 學習夥伴（五隻）與我的角色的動態（2026-12-15，照 FigJam「學習角色情境」有火的流程） ─────────
+   五隻會說話；我的角色（形狀＋眼睛）代表學生本人，不說話。動作程式和素材庫共用，來源在 設計資產/學習夥伴/ */
+/* 一個會動的角色。who：五隻的名字或 'me'（seat＝哪一位學生）；act 動作、run 換了就重播、start 晚幾毫秒開始、
+   from 從左邊幾 px 外跑進來（leave 就是跑出去多遠）、then 演完接什麼、say 對話泡泡（動作演到那一刻才出現）、clock 時鐘剩多少（0–1） */
+function Actor({ who = 'me', seat = ME, size = 160, act = 'idle', mood, run = 0, start = 0, from = 0, then, say, at = 'top', clock, onEnd, fidget, cls = '', style }) {
+  const a = who === 'me' ? avatarOf(seat) : null, id = a ? Companions.me(a.shape, a.eye) : who;
+  const host = useRef(), A = useRef(), cb = useRef(); cb.current = onEnd;
+  const [talk, setTalk] = useState(false);
+  useLayoutEffect(() => {
+    const m = A.current = Companions.mount(host.current, { who: id, size, act: start ? 'idle' : act, line: false });
+    return () => { (m.dispose || m.stop).call(m); A.current = null; if (host.current) host.current.innerHTML = ''; };
+  }, [id, size]);
+  useLayoutEffect(() => {
+    let tm = 0, live = true; setTalk(false);
+    const go = () => A.current && A.current.play(act, { then, mood, from: from || undefined, oncue: () => live && setTalk(true), onend: () => live && cb.current && cb.current() });
+    if (start) tm = setTimeout(go, start); else go();
+    return () => { live = false; clearTimeout(tm); };
+  }, [act, run, id, size]);
+  useEffect(() => { if (A.current && clock != null) A.current.svg.dataset.clock = clock; });
+  useEffect(() => { if (!fidget) return; let i = 0; const t = setInterval(() => A.current && A.current.play(fidget[i++ % fidget.length]), 6500); return () => clearInterval(t); }, [id]);
+  return html`<div class=${'actor ' + cls} style=${{ width: size * 520 / 590 + 'px', height: size + 'px', ...style }}>
+    <div ref=${host} aria-hidden="true"></div>
+    ${say && html`<span class=${'act-say ' + at + (talk ? ' on' : '')} aria-live="polite">${say}</span>`}</div>`;
+}
+/* 一顆我的角色（頭像用，不會動）：box 是外框邊長，形狀依長寬比縮進去 */
 function Companion({ shape = 'pink', eye = 'big', box = 60, cls = 'bob', mood }) {
   const S = SH[shape];
   const w = box * S.w / Math.max(S.w, S.h), hgt = w * S.h / S.w;
@@ -206,15 +236,6 @@ function Companion({ shape = 'pink', eye = 'big', box = 60, cls = 'bob', mood })
   </svg>`;
 }
 const avatarOf = (seat) => (seat === ME && S.s.avatar ? S.s.avatar : { shape: ORDER[(seat * 5 + 1) % 8], eye: EYES[(seat * 3) % 10].id });
-/* 夥伴的反應：說一句話、換眼睛、換動作（照 Rong 原型的開心、安慰、寫筆記、看到新任務） */
-const REACT = { celebrating: ['happy', 'jump'], encouraging: ['calm', 'sway'], noting: ['focus', 'nod'], task: ['tiny', 'jump'], idle: [null, 'bob'] };
-const line = (k) => RTALK[(S.s.avatar || { shape: 'pink' }).shape][k];
-function say(msg, kind = 'celebrating', ms = 2800) {
-  if (!S.s.avatar) return;
-  const id = Date.now() + Math.random();
-  S.s.rx = { msg, kind: REACT[kind] ? kind : 'idle', id };
-  later(ms, () => { if (S.s.rx && S.s.rx.id === id) S.s.rx = null; });
-}
 const Kid = ({ seat, box = 34, cls = '', mood }) => { const a = avatarOf(seat); return html`<${Companion} shape=${a.shape} eye=${a.eye} box=${box} cls=${cls} mood=${mood} />`; };
 
 /* ───────── 種子資料：之前幾堂課的加分、任務 ───────── */
@@ -297,10 +318,10 @@ function fresh(prevView) {
     tbDraft: null,
     anonShare: false, // 分享時顯示座號姓名（乙練 2026-10-30）
     sessions: [
-      { id: 's4', date: '10/7（三）', time: '10:12', name: '第3課 星星的世界', scores: seedScores(4) },
-      { id: 's3', date: '10/5（一）', time: '08:05', name: '', sec: '認識四季星空', secs: ['認識四季星空', '夏季大三角'], scores: seedScores(3) },
-      { id: 's2', date: '10/3（五）', time: '13:20', name: '預習 單元一', scores: seedScores(2) },
-      { id: 's1', date: '9/30（二）', time: '10:15', name: '', sec: '夜空裡的星座', scores: seedScores(1) },
+      { id: 's4', d: '2026-10-07', date: '10/7（三）', time: '10:12', name: '第3課 星星的世界', scores: seedScores(4) },
+      { id: 's3', d: '2026-10-05', date: '10/5（一）', time: '08:05', name: '', sec: '認識四季星空', secs: ['認識四季星空', '夏季大三角'], scores: seedScores(3) },
+      { id: 's2', d: '2026-10-03', date: '10/3（五）', time: '13:20', name: '預習 單元一', scores: seedScores(2) },
+      { id: 's1', d: '2026-09-30', date: '9/30（二）', time: '10:15', name: '', sec: '夜空裡的星座', scores: seedScores(1) },
     ],
     session: null, flash: {}, cheer: null, focus: null, bonusPop: null, profile: null,
     taskLog: [
@@ -393,11 +414,11 @@ function ensureSetup() {
 
 /* ───────── 動作：上課 ───────── */
 function openBook() { S.t.screen = 'reader'; S.t.page = 0; S.flags.opened = true; S.t.classView = null; }
-function startClass({ cid, subj, mode }) {
+function startClass({ cid, subj, mode, mat }) { later(1500, warmKids); // mat＝'mine' 這堂課用老師的自編教材
   if (S.t.screen !== 'reader') openBook();
-  Object.assign(S.cls, { live: true, everLive: true, cid, subj, mode, joined: [], startAt: Date.now() });
+  Object.assign(S.cls, { live: true, everLive: true, cid, subj, mode, mat: mat || 'textbook', joined: [], startAt: Date.now() });
   S.t.modal = null; S.t.barOpen = true; S.t.pop = BAR === 'toolbox' ? 'roster' : null; S.t.scoreMode = 'plus'; // 一開課就展開上課膠囊，名單也預設打開，看得到學生一個個加入（2026-11-03 乙練）
-  S.session = { id: 'now', date: S.today, time: clock(), name: '', sec: PAGES[S.t.page].title, scores: {}, live: true, hist: [], seen: {} };
+  S.session = { id: 'now', d: isoDay(new Date()), date: S.today, time: clock(), name: '', sec: PAGES[S.t.page].title, scores: {}, live: true, hist: [], seen: {} };
   S.sessions.unshift(S.session);
   toast('teacher', `${cid} · ${subj} 開始上課`);
   present().map((s) => s.seat).filter((n) => n !== ME && n !== LATE).forEach((seat, i) => later(250 + i * 85 + Math.random() * 120, () => { if (S.cls.live && !S.cls.joined.includes(seat)) S.cls.joined.push(seat); }));
@@ -410,15 +431,39 @@ function joinStudent() {
   if (!S.cls.joined.includes(ME)) S.cls.joined.push(ME);
   toast('student', '已加入課堂', 'check');
 }
+/* 書櫃上夥伴說的那一句：新來的一隻先報名字；見過面的直接講現在可以做什麼 */
+const SHELF_BACK = LN('shelf.back');
+const SHELF_AFTER = LN('shelf.after'); // 下課回書櫃換新的一隻：不再說「歡迎來到數位教科書」
+const shelfHi = (id, met, after) => ({ id, act: met ? 'wave' : 'hello', text: met ? SHELF_BACK[id] : after ? SHELF_AFTER[id] : LN('shelf.first')[id] });
+/* 書櫃待機閒聊：還沒上課、安靜 30 秒以後才開口，之後每隔一陣子輪一句。照個性；上課一開始就停，帶路優先 */
+const SKY_ACT = new Set(['cloudy', 'rainbow', 'sunny']);
+const SHELF_CHAT = Object.fromEntries(F5.map((w) => [w, LN('shelf.chat')[w].map((x) => [x.話, x.動作])]));
+/* 學生點書：封面飛到中間放大、從書脊打開，接到課本畫面。opening.join＝老師在上課，打開就加入課堂。
+   前半段還在書櫃（其他東西淡掉），後半段底下已經是課本 */
+function flyOpen(b, el) {
+  const s = S.s; if (s.opening) return;
+  const turn = () => { if (o.join && S.cls.live) joinStudent(); else { s.screen = 'reader'; s.page = 0; } }, o = { join: S.cls.live, b };
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, cv = el && el.closest('.bk-cover'), st = cv && cv.closest('.stage');
+  s.opening = o; s.palAt = null; if (s.hi) Object.assign(s.hi, { act: 'wave', text: SHELF_BACK[s.hi.id] }); // 下次回書櫃換一句
+  if (st && !calm) { const A = st.getBoundingClientRect(), k = A.width / 1440, r = cv.getBoundingClientRect(); Object.assign(o, { x: (r.left - A.left) / k, y: (r.top - A.top) / k, k: r.width / k / 587 }); later(540, () => { if (s.opening === o) { o.go = true; turn(); } }); later(1290, () => { if (s.opening === o) s.opening = null; }); }
+  else { turn(); s.opening = null; }
+}
+function BookOpen() {
+  const o = S.s.opening; if (!o || o.x == null) return null;
+  return html`<div class=${'bk-open' + (o.go ? ' go' : '')} aria-hidden="true" style=${{ '--x': o.x + 'px', '--y': o.y + 'px', '--k': o.k }}><div class="bk-vol"><div class="bk-leaf">
+    <div class="back"></div><div class="front"><img src=${o.b.cover} alt="" /><span class="bk-scrim"></span><div class="bk-meta2"><small>${o.b.edition}</small><b>${o.b.title}</b></div></div></div></div></div>`;
+}
 function studentLogin() {
   if (S.s.screen !== 'login') return;
   if (!S.s.avatar) { S.s.screen = 'pick'; S.s.pickStep = 1; return; }
-  if (S.cls.live) joinStudent(); else S.s.screen = 'shelf';
+  leavePick();
 }
+/* 到書櫃；老師已經在上課的話，書櫃上那本課本會亮起來 */
+function leavePick() { if (S.s.pickStep === 3) S.s.hi = shelfHi(S.s.pal, true); S.s.screen = 'shelf'; S.s.palAt = null; S.s.pickStep = 1; S.s.invite = S.cls.live && !S.s.inClass; }
 function finishPick() {
+  const first = !S.s.avatar; // 第一次建立才有見面的畫面；之後換角色直接回書櫃
   S.s.avatar = { shape: S.s.draft.shape || 'pink', eye: S.s.draft.eye || 'big' };
-  if (S.cls.live) joinStudent(); else S.s.screen = 'shelf';
-  say(TALK[S.s.avatar.shape].meet, 'celebrating', 3400);
+  if (first) meet(); else leavePick();
 }
 function setMode(m) {
   if (m === 'lock' && liveT()) return; // 學生作答中不能鎖定
@@ -445,13 +490,27 @@ function endStats() {
     bonus: S.session ? S.session.scores[ME] || 0 : 0,
   };
 }
-function toEnd(stats) {
+function toEnd(stats) { // 上課前陪著的那一隻（s.pal）走進來問心情；回書櫃時才換另一隻
   const s = S.s;
-  Object.assign(s, { screen: 'end', end: { ...stats, msgI: 0 }, mood: null, todayBonus: stats.bonus, pop: null, tool: null, supp: null, rx: null });
+  Object.assign(s, { screen: 'end', end: { ...stats }, mood: null, todayBonus: stats.bonus, pop: null, tool: null, supp: null, cast: null, note: null, noteNext: null, dlgOut: false });
 }
+/* 選了心情：夥伴回一句，接著揮手道別（留在畫面上，等小朋友按「回書櫃」） */
+const END_IDLE = PAL_LINES['end.idle'].表情輪播; // 原稿裡的眨眼、臉紅、鼓臉、打瞌睡；物件＝換整個動作（ms 演多久、out 演完先接哪個動作）
+/* out＝演完這個動作要先接哪個動作才回平常（小芬睡醒起身） */
+const endIdleAt = (id, k) => { const F = END_IDLE[id] || []; return k % 2 && F.length ? F[((k - 1) / 2) % F.length] : null; };
+function pickMood(id) { const s = S.s, e = s.end; if (s.mood || !e) return; s.mood = id; e.tap = null; later(3600, () => { if (s.end === e) { e.said = true; e.tap = null; } }); const tick = () => { if (s !== S.s || s.end !== e || e.gone || s.screen !== 'end') return; e.k = (e.k || 0) + 1; refresh(); const f = endIdleAt(s.pal, e.k); later(e.k % 2 ? (f && f.ms) || 2600 : 6000, tick); }; later(3600 + 6000, tick); } // 道別後：6 秒沒事 → 換一個表情 2.6 秒 → 回平常
+/* 展示用（只在導覽區）：換一個心情重播一次。學生畫面上還是只能選一次 */
+function replayMood(id) { const s = S.s, e = s.end; if (!e) return; if (S.view !== 'student') S.view = 'split'; s.end = { ...e, said: false, bye: false, gone: false, tap: null, n: (e.n || 0) + 1 }; s.mood = null; pickMood(id); }
+function MoodTry() {
+  const s = S.s; if (s.screen !== 'end' || !s.end) return null;
+  return html`<div class="mood-try" role="group" aria-label="試試看不同心情"><b>試試看不同心情</b><div>${MOODS.map((m) => html`<button class=${s.mood === m.id ? 'on' : ''} aria-pressed=${s.mood === m.id} onClick=${act(() => replayMood(m.id))}>${m.label}</button>`)}</div><small>展示用。學生上課時只能選一次。</small></div>`;
+}
+/* 回書櫃：夥伴先揮手道別，再走出去；書櫃上換另一隻走進來 */
 function endToShelf() {
-  const s = S.s; s.screen = 'shelf'; s.end = null; S.flags.endBack = true;
-  const B = TALK[s.avatar.shape].brk; later(350, () => say(B[Math.floor(Math.random() * B.length)], 'celebrating', 3600));
+  const s = S.s, e = s.end; if (e && e.bye) return; S.flags.endBack = true;
+  const go = () => { if (s !== S.s || s.screen !== 'end' || (e && s.end !== e)) return; s.screen = 'shelf'; s.end = null; s.pal = otherPal(s.pal); s.hi = shelfHi(s.pal, false, true); };
+  if (!e || matchMedia('(prefers-reduced-motion: reduce)').matches) return go();
+  const wave = e.said ? 0 : 2200; e.bye = e.said = true; later(wave, () => { if (s.end === e) e.gone = true; }); later(wave + 850, go); // 還沒道別就先揮手 → 走出去 → 書櫃
 }
 function endClass() {
   const stats = endStats();
@@ -465,7 +524,7 @@ function endClass() {
   S.t.supp = null;
 }
 function ensureLive() {
-  ensureSetup();
+  ensureSetup(); if (!KID_SVG.size) later(300, warmKids);
   if (!S.cls.live) {
     if (S.t.screen !== 'reader') openBook();
     startClass({ cid: '501', subj: '自然', mode: 'free' });
@@ -482,7 +541,7 @@ function turn(side, d) {
 
 /* 計時器 */
 function startTimer(sec) {
-  S.timer = { total: sec, endAt: Date.now() + sec * 1000, done: false, paused: false, left: sec };
+  S.timer = { total: sec, endAt: Date.now() + sec * 1000, done: false, paused: false, left: sec, at: Date.now() };
   S.flags.timerUsed = true;
 }
 const timeLeft = () => { const T = S.timer; if (!T || T.done) return 0; return T.paused ? T.left : Math.max(0, Math.ceil((T.endAt - Date.now()) / 1000)); };
@@ -492,7 +551,7 @@ function bumpTimer(d) { const T = S.timer; if (!T || T.done) return; const now =
 function tickTimer() {
   const T = S.timer; if (!T || T.done || T.paused) return;
   if (Date.now() >= T.endAt) {
-    T.done = true; beep(); // 時間到：卡片停在「時間到」，老師按「關閉」才收掉（2026-11-04 乙練選 A）
+    T.done = true; T.doneAt = Date.now(); later(3050, () => {}); beep(); // 時間到：卡片停在「時間到」，老師按「關閉」才收掉（2026-11-04 乙練選 A）
     const k = S.task;
     if (T.taskId && k && k.id === T.taskId && k.status === 'collecting') {
       if (k.type === 'choice') closeAnswer(); else stopTask();
@@ -594,9 +653,7 @@ function bonus(seat, d, rec = true) {
   if (d < 0) S.flags.minusUsed = true;
   // 扣分時學生端不跳提示
   if (seat === ME && d > 0 && S.s.inClass) {
-    const id = Date.now(); S.bonusPop = { d, id };
-    later(2600, () => { if (S.bonusPop && S.bonusPop.id === id) S.bonusPop = null; });
-    say(line('bonusUp'), 'celebrating', 3200);
+    fiveMe(d);
   }
   return true;
 }
@@ -604,10 +661,10 @@ function classBonus(d) {
   S.t.scoreMode = d > 0 ? 'plus' : 'minus';
   const got = S.cls.joined.filter((x) => bonus(x, d, false));
   S.session.hist.push(got.map((x) => [x, d]));
-  S.bonusPop = null; // 全班加分只放大家聚集的動畫，不再跳個人提示
+  S.s.note = S.s.noteNext = null; // 全班加分只放大家聚集的動畫，不再跳個人提示
   if (d > 0) S.flags.classBonus = true;
   const id = Date.now(); S.cheer = { d, id };
-  later(3200, () => { if (S.cheer && S.cheer.id === id) S.cheer = null; });
+  later(3900, () => { if (S.cheer && S.cheer.id === id) S.cheer = null; });
 }
 function undoScore() {
   const last = S.session && S.session.hist.pop();
@@ -635,9 +692,10 @@ function sendTask(type, draft = {}) {
   // 畫在紙上的手寫題：紙直接打開（跟選擇題的作答視窗一樣），不另外跳通知
   // 派出就直接送到學生畫面：選擇／文字／聲音題打開作答視窗；手寫題直接翻到那一頁、拿起畫筆（或打開紙），不另外跳通知要學生按
   if (S.s.inClass) {
-    S.s.notice = null; S.s.paperHidden = false; S.s.peekQ = false; S.s.pop = null;
+    S.s.notice = null; S.s.paperHidden = false; S.s.peekQ = false; S.s.pop = null; S.s.sel = null; S.s.dlgOut = false; S.s.modal = null;
     if (type !== 'shot') S.s.modal = type;
     else { if (!onPaper(task) && !locked()) { S.s.page = task.page; } S.s.tool = 'pen'; }
+    cast('new', { ride: true }); // 阿奇站在視窗上，跟著一起上來
   }
   S.flags[type + 'Sent'] = true;
   const pool = present().map((s) => s.seat).filter((n) => n !== ME && !NO_SUBMIT.includes(n)).sort(() => Math.random() - 0.5);
@@ -652,7 +710,7 @@ function sendTask(type, draft = {}) {
 }
 function answerChoice(letter) {
   const t = S.task; if (!t || t.type !== 'choice' || t.status !== 'collecting') return;
-  t.answers[ME] = letter; S.s.notice = null; S.flags.choiceAnswered = true;
+  t.answers[ME] = letter; S.s.notice = null; cast('sent'); S.flags.choiceAnswered = true;
   toast('teacher', '12 陳小宇已作答');
 }
 function closeAnswer() {
@@ -660,13 +718,17 @@ function closeAnswer() {
   t.status = 'closed'; S.flags.choiceClosed = true;
   if (S.timer && S.timer.taskId === t.id && !S.timer.done) S.timer = null;
   toast('teacher', '已結束作答');
-  if (S.s.inClass && S.s.modal === 'choice') S.s.modal = null;
+  if (S.s.inClass && S.s.modal === 'choice') dropModal(); else S.s.cast = null;
 }
 function reveal(letter) {
   const t = S.task; if (!t) return;
   t.correct = letter; t.status = 'revealed'; S.flags.revealed = true; t.tab = 'dist';
   toast('teacher', `已公布答案 ${letter}`);
-  if (S.s.inClass) { S.s.modal = 'result'; S.s.notice = null; }
+  if (S.s.inClass) { // 作答視窗還開著（諾諾在陪）：視窗帶著諾諾先退下去，結果的視窗再帶著阿奇或小芬上來，同一刻只有一隻。沒作答就沒有夥伴
+    const s = S.s, open = ['choice', 'text', 'voice'].includes(s.modal) && !s.dlgOut, show = () => { if (s !== S.s || S.task !== t || !s.inClass) return; s.modal = 'result'; s.dlgOut = false; s.notice = null; const a = t.answers[ME]; cast(a ? (a === letter ? 'right' : 'wrong') : null, { ride: true }); };
+    const wow = open && s.cast && s.cast.phase === 'sent'; if (wow) { s.cast = { ...s.cast, wow: true, say: null }; refresh(); }
+    if (open) later(wow ? 950 : 0, () => { if (s !== S.s || S.task !== t) return; s.dlgOut = true; refresh(); later(320, show); }); else show();
+  }
 }
 /* 公布答案後，給目前這組（答對／答錯／沒作答）每人 +1；每組只能加一次 */
 function plusGroup(t, key, seats, d = 1) {
@@ -730,16 +792,16 @@ function plusRight() {
 function submitText(txt) {
   const t = S.task; if (!t || t.type !== 'text' || t.status !== 'collecting') return;
   const again = !!t.texts[ME];
-  t.texts[ME] = txt; S.s.notice = null; S.flags.textAnswered = true; say(line('submit'), 'celebrating', 2600);
+  t.texts[ME] = txt; S.s.notice = null; S.flags.textAnswered = true; cast('sent');
   toast('teacher', `12 陳小宇${again ? '重新' : '已'}回傳文字`);
 }
 /* 聲音題：示範不開麥克風，錄音是模擬的（只記秒數，播放用示範音檔） */
 function submitVoice(sec) {
   const t = S.task; if (!t || t.type !== 'voice' || t.status !== 'collecting') return;
   const again = !!t.voices[ME];
-  t.voices[ME] = { sec, at: Date.now(), mine: true }; S.s.notice = null; S.s.modal = null; S.flags.voiceAnswered = true;
+  t.voices[ME] = { sec, at: Date.now(), mine: true }; S.s.notice = null; dropModal(); S.flags.voiceAnswered = true;
   toast('teacher', `12 陳小宇${again ? '重新' : '已'}送出錄音`);
-  say(line('submit'), 'celebrating', 2600);
+  cast('sent');
 }
 let voiceAudio = null;
 /* 播放進度 0～1：示範錄音檔長度和題目寫的秒數不同，用比例換算，進度條和秒數才會一起走完 */
@@ -757,7 +819,7 @@ function submit() {
   // 交出去的是這一頁的整個畫面：學生原本在這頁的畫記＋這次作答畫的（畫在紙上就只有紙上那些）
   const pageInk = onPaper(t) ? [] : S.s.ink[PAGES[t.page].id];
   t.subs[ME] = { ink: JSON.parse(JSON.stringify([...pageInk, ...t.mine])), notes: prev?.notes || [], at: Date.now(), mine: true }; S.flags.shotSubmitted = true;
-  S.s.modal = null; S.s.notice = null; say(line('submit'), 'celebrating', 2600);
+  dropModal(); S.s.notice = null; cast('sent');
   toast('teacher', `12 陳小宇${prev ? '重新' : '已'}送出畫面`);
 }
 function stopTask() {
@@ -770,7 +832,7 @@ function stopTask() {
     S.s.notice = null; // 作答結束、有回饋都只顯示在上方任務列，不跳通知
   }
 }
-function endTask() { if (S.task && S.task.status !== 'stopped') S.task.status = 'stopped'; S.task = null; S.t.pop = 'task'; S.compose = null; S.drawn = null; if (S.s.modal !== 'feedback') S.s.modal = null; S.s.notice = null; }
+function endTask() { if (S.task && S.task.status !== 'stopped') S.task.status = 'stopped'; S.task = null; S.t.pop = 'task'; S.compose = null; S.drawn = null; S.s.cast = null; if (S.s.modal !== 'feedback') S.s.modal = null; S.s.notice = null; }
 function openDetail(seat) { if (!S.task) return; S.task.view = seat; S.flags.detailSeen = true; S.t.tool = null; }
 function share(seat) {
   S.shared = { seat, anon: S.anonShare }; S.flags.sharedOnce = true;
@@ -790,7 +852,7 @@ function draw(pool, side = 'teacher') {
     t += 50 + i * i * 2.2;
     const last = i === 13;
     const pick = last ? seat : (() => { let x; do { x = pool[Math.floor(Math.random() * pool.length)]; } while (pool.length > 1 && x === prev); prev = x; return x; })();
-    const id = setTimeout(() => { if (!last) return hop(pick); hop(null); S.drawn = seat; S.drawing = false; S.drawDone = true; toast(side, `抽到 ${pad(seat)} ${nameOf(seat)}`, 'dice'); refresh(); setTimeout(() => document.querySelector(`[data-seat="${seat}"]`)?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 30); }, t);
+    const id = setTimeout(() => { if (!last) return hop(pick); hop(null); S.drawn = seat; S.drawing = false; S.drawDone = true; if (seat === ME && S.s.inClass) drawnMe(); toast(side, `抽到 ${pad(seat)} ${nameOf(seat)}`, 'dice'); refresh(); setTimeout(() => document.querySelector(`[data-seat="${seat}"]`)?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 30); }, t);
     timers.push(id);
   }
   refresh();
@@ -1276,37 +1338,98 @@ function MathPop({ side }) {
     <div class="pop-b"><div class="toolgrid" style="margin-bottom:0">${tl('ruler-measure', '直尺')}${tl('angle', '量角器')}${tl('drafting-compass', '圓規')}${tl('shapes', '互動學習')}</div></div>
   </div>`;
 }
-/* 隨機抽籤：一個大大的科目形狀（這本是自然），抽的時候座號在形狀裡跳、越跳越慢；停下來顯示座號姓名，點形狀就幫他 +1（形狀跳一下、冒出 +1） */
-function LotteryPop() {
+/* 小芬鼓勵的話：一句配一個動作，照順序輪流，不會連著講同一句。老師端、學生端同一次抽籤講同一句 */
+const LOT_SAY = LN('lottery.draw').map((x) => ({ say: x.話, act: x.動作, face: x.表情, move: x.小動作 }));
+let LOT_I = -1, LOT_T = [];
+const nextLotSay = () => (LOT_I = (LOT_I + 1) % LOT_SAY.length);
+const lotStop = () => { LOT_T.forEach(clearTimeout); LOT_T = []; };
+/* 導覽「幫我做這一步」：留在原地重抽一次，固定抽到 12 號，學生端才看得到同一句 */
+function playLottery() {
+  lotStop(); goTeacherReaderLive(); if (!visible('teacher')) S.view = 'split';
+  S.t.modal = null; S.t.pop = 'lottery'; S.lot = null; S.flags.lotterySeen = true; LOT_T.push(later(700, () => rollLottery(ME)));
+}
+/* 隨機抽籤：抽的時候只有座號在跳、越跳越慢；停下來就是抽到的人 */
+function rollLottery(force) {
   const L = S.lot || (S.lot = { seat: null, rolling: false, plus: 0, fx: 0 });
   const pool = S.cls.live ? S.cls.joined.slice() : present().map((x) => x.seat);
-  const numRef = useRef(), nameRef = useRef();
-  const roll = () => {
-    if (L.rolling || !pool.length) return;
-    S.flags.lotterySeen = true;
-    const seat = pool[Math.floor(Math.random() * pool.length)];
-    L.rolling = true; L.seat = null; L.plus = 0; refresh();
-    let t = 0;
-    for (let i = 0; i < 16; i++) {
-      t += 45 + i * i * 2;
-      const last = i === 15, show = last ? seat : pool[Math.floor(Math.random() * pool.length)];
-      timers.push(setTimeout(() => {
-        if (numRef.current) numRef.current.textContent = pad(show);
-        if (last) { L.seat = seat; L.rolling = false; refresh(); }
-      }, t));
-    }
+  if (L.rolling || !pool.length) return;
+  S.flags.lotterySeen = true;
+  const seat = force || pool[Math.floor(Math.random() * pool.length)];
+  L.prev = L.seat ?? L.prev; L.prevPlus = L.plus; L.rolling = true; L.seat = null; L.plus = 0; lotStop();
+  let t = 0;
+  for (let i = 0; i < 16; i++) {
+    t += 45 + i * i * 2;
+    const last = i === 15, show = last ? seat : pool[Math.floor(Math.random() * pool.length)];
+    const id = setTimeout(() => {
+      document.querySelectorAll('.lot-num').forEach((el) => { el.firstChild.data = pad(show); });
+      if (last) { L.seat = seat; L.rolling = false; L.run = Date.now(); L.say = nextLotSay(); if (seat === ME && S.s.inClass) drawnMe(L.say); refresh(); }
+    }, t); timers.push(id); LOT_T.push(id);
+  }
+}
+/* 小芬是配角，不常駐：平常縮在面板右緣後面。抽到時探頭（edgeL）說一句鼓勵的話，約 2.5 秒後縮回去；
+   老師每按一次 +1 再探出來說一句短的稱讚，約 1.6 秒後縮回。已經探著就只換句子、小跳一下，不會縮了又探 */
+const FERN_MOVE = { nod: [0, 7, 0, 5, 0], hop2: [0, -15, 0, -10, 0], sway: [0, 4, 0], yay: [0, -13, 0, -6, 0] };
+const LOT_PRAISE = LN('lottery.praise'); let LOT_P = -1; // 照順序輪流，不會連著講同一句
+function FernPeek({ lot, say = 0, plus = 0, out, size = 170 }) {
+  const L = LOT_SAY[say], host = useRef(), X = useRef({ plus }), [on, setOn] = useState(lot.saidRun !== lot.run), [b, setB] = useState(null); // on＝探著頭；b＝對話框裡的字
+  const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const move = (k, ms) => { if (k && !calm() && host.current) host.current.animate(FERN_MOVE[k].map((y) => ({ transform: `translateY(${y}px)` })), { duration: ms, easing: 'ease-in-out' }); };
+  const hide = () => { const x = X.current; clearTimeout(x.th); clearTimeout(x.tp); x.coming = false; setB(null); setOn(false); };
+  const tell = (text, ms) => { const x = X.current; x.last = text; setOn(true); setB(text); clearTimeout(x.th); x.th = setTimeout(hide, ms); };
+  const praise = () => { const x = X.current; if (x.dead) return; x.coming = false; LOT_P = (LOT_P + 1) % LOT_PRAISE.length; x.m.mood('excited'); move('yay', 480); clearTimeout(x.tf); x.tf = setTimeout(() => !x.dead && x.m.mood('happy'), 1300); tell(LOT_PRAISE[LOT_P], 1600); };
+  useLayoutEffect(() => {
+    const x = X.current, A = Companions.actsOf('fern').edgeL; x.m = Companions.mount(host.current, { who: 'fern', size, act: 'edgeL', line: false });
+    const there = () => { // 第一次探出來的那一刻
+      if (x.there || x.dead) return; x.there = true; if (x.pend) { x.pend = false; return praise(); }
+      if (lot.saidRun === lot.run) return; lot.saidRun = lot.run; x.m.mood(L.face); move(L.move, 620); tell(L.say, 2500); // 關掉面板再打開：這一位已經鼓勵過，不重講
+    };
+    x.m.play('edgeL', { oncue: there }); x.t0 = setTimeout(there, calm() ? 250 : A.cue * 1000 + 400); // 減少動態時沒有動作可等
+    return () => { x.dead = true; ['t0', 'th', 'tf', 'tp'].forEach((k) => clearTimeout(x[k])); (x.m.dispose || x.m.stop).call(x.m); if (host.current) host.current.innerHTML = ''; };
+  }, []);
+  useLayoutEffect(() => { // 每加一分稱讚一次
+    const x = X.current; if (plus <= x.plus || out) { x.plus = plus; return; } x.plus = plus; lot.saidRun = lot.run;
+    if (!x.there) { x.pend = true; setOn(true); } // 還在探出來的路上：到了再說
+    else if (on && !x.coming) praise();
+    else if (!x.coming) { x.coming = true; setOn(true); x.tp = setTimeout(praise, calm() ? 0 : 220); } // 縮回去了：先探出來再說
+  }, [plus]);
+  useLayoutEffect(() => { if (out) { X.current.pend = false; hide(); } }, [!!out]);
+  return html`<div class=${'lot-fern' + (on ? ' on' : '')} style=${{ width: size * 520 / 590 + 'px', height: size + 'px', marginRight: 8 - size * 260 / 590 + 'px' }} aria-hidden="true"><div ref=${host}></div></div>
+    <span class=${'pal-say lot-say' + (b ? ' on' : '')} role="status">${b || X.current.last || ''}</span>`;
+}
+/* 加分後：抽到的人從大座號原本的位置冒上來歡呼；之後每加一分小跳一下；再抽一次就縮回去 */
+function LotHero({ seat, plus, out, up = 0, size = 230 }) {
+  const X = useRef({ plus: 0, t: 0 }), a = avatarOf(seat), id = Companions.me(a.shape, a.eye), host = useRef(), M = useRef();
+  useLayoutEffect(() => { const m = M.current = Companions.mount(host.current, { who: id, size, act: 'idle', line: false }); return () => { (m.dispose || m.stop).call(m); if (host.current) host.current.innerHTML = ''; }; }, [id, size]);
+  useLayoutEffect(() => {
+    const x = X.current, now = Date.now(), first = !x.plus; if (out) { clearTimeout(x.tm); return; } x.plus = plus;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; // 減少動態：站著就好，不歡呼不跳
+    if (first) { if (now - up < 1000) { x.t = now; x.tm = setTimeout(() => M.current.play('cheer', { then: 'idle' }), 420); } } // 關掉面板再打開：只站回來，不重演
+    else if (now - x.t > 700) M.current.play('pop', { then: 'idle' }); // 還在冒上來就不打斷
+  }, [plus, !!out]);
+  useEffect(() => () => clearTimeout(X.current.tm), []);
+  return html`<div class=${'lot-hero' + (out ? ' out' : '')} style=${{ width: size * 520 / 590 + 'px', height: size + 'px', marginLeft: -size * 260 / 590 + 'px' }} aria-hidden="true"><div ref=${host}></div></div>`;
+}
+/* 抽籤的小舞台：座號、學生的角色、名字都在面板中線。抽到了只有大座號和名字；
+   老師按 +1，座號縮到名字前面，原位置換成那位學生的角色。每按一次都有一個「+1」從角色頭上冒出來往上飄，連按會疊著出現 */
+function LotteryPop() {
+  const L = S.lot || (S.lot = { seat: null, rolling: false, plus: 0, fx: 0 }), got = L.seat != null && !L.rolling, ups = L.ups || [];
+  const give = () => {
+    if (!got) return; bonus(L.seat, 1); L.plus += 1; L.fx = Date.now(); if (L.plus === 1) L.up = L.fx; toast('teacher', `${pad(L.seat)} ${nameOf(L.seat)} +1`);
+    const u = { id: L.fx + Math.random(), dx: [0, -46, 20][(L.plus - 1) % 3] }; (L.ups || (L.ups = [])).push(u); later(matchMedia('(prefers-reduced-motion: reduce)').matches ? 1000 : 1200, () => { L.ups = L.ups.filter((x) => x !== u); });
   };
-  const give = (e) => { if (L.seat == null || L.rolling) return; burst(e && e.currentTarget); bonus(L.seat, 1); L.plus += 1; L.fx = Date.now(); toast('teacher', `${pad(L.seat)} ${nameOf(L.seat)} +1`); };
   return html`<div class="pop lot-pop" role="dialog" aria-label="隨機抽籤">
     <div class="pop-h"><h4>隨機抽籤</h4><button class="x-btn" aria-label="關閉" onClick=${act(() => { S.t.pop = null; })}><${Icon} n="x" /></button></div>
     <div class="pop-b">
-      <button class=${'lot-shape' + (L.rolling ? ' rolling' : '') + (L.seat != null ? ' ready' : '')} key=${'s' + L.fx} disabled=${L.seat == null || L.rolling} aria-label=${L.seat != null ? `幫 ${nameOf(L.seat)} 加 1 分` : '抽籤'} onClick=${act(give)}>
-        <${Pebble} shape="science" size=${200} dark=${true} />
-        <span class="lot-num" ref=${numRef}>${L.seat != null ? pad(L.seat) : '?'}</span>
-        ${L.seat != null && !L.rolling && html`<span class=${'lot-plus ' + (L.plus > 0 ? 'got' : 'todo')} key=${'p' + L.fx}>+${L.plus || 1}</span>`}
-      </button>
-      <div class="lot-name" ref=${nameRef}>${L.seat != null ? nameOf(L.seat) : ' '}</div>
-      <button class="btn sm lot-go" disabled=${L.rolling} onClick=${act(roll)}>${L.rolling ? html`<span class="dice-spin"><${Icon} n="dice" s=${18} /></span>` : L.seat != null ? '再抽一次' : '抽籤'}</button>
+      <div class=${'lot-stage' + (got ? ' got' + (L.plus ? ' gave' : '') : L.rolling ? ' roll' : '')}>
+        ${(got ? L.plus > 0 : L.rolling && L.prevPlus > 0) && html`<${LotHero} key=${'h' + L.run} seat=${got ? L.seat : L.prev} plus=${got ? L.plus : L.prevPlus} out=${!got} up=${L.up} />`}
+        ${(got || L.rolling && L.prev != null) && html`<${FernPeek} key=${'f' + (L.run || L.seat || L.prev)} lot=${L} say=${L.say || 0} plus=${got ? L.plus : 0} out=${!got} />`}
+        ${got && ups.map((u) => html`<b class="lot-up" key=${u.id} style=${{ '--dx': u.dx + 'px' }} aria-hidden="true">+1</b>`)}
+        <div class="lot-line" aria-live=${got ? 'polite' : 'off'}><span class="lot-id"><b class="lot-num">${L.seat != null ? pad(L.seat) : '?'}</b><span class="lot-name">${got ? nameOf(L.seat) : ''}</span></span></div>
+      </div>
+      <div class="lot-acts">
+        ${got && html`<button class="btn sm lot-give" aria-label=${`幫 ${nameOf(L.seat)} 加 1 分`} onClick=${act(give)}><span key=${'p' + L.fx} class=${L.plus ? 'bump' : ''}>${L.plus ? `已加 ${L.plus} 分` : '+1'}</span></button>`}
+        <button class="btn sm lot-go" disabled=${L.rolling} onClick=${act(() => rollLottery())}>${L.rolling ? html`<span class="dice-spin"><${Icon} n="dice" s=${18} /></span>` : L.seat != null ? '再抽一次' : '抽籤'}</button>
+      </div>
     </div></div>`;
 }
 function Toolbox({ side }) {
@@ -1367,8 +1490,8 @@ function AvatarMenu({ side }) {
     <span class="avatar">${admin ? '管' : teacher ? '方' : pad(ME)}</span>
     ${P.menu && html`<div class="menu" onClick=${(e) => e.stopPropagation()}>
       <div class="mh"><b>${name}</b>${admin ? '' : teacher ? SCHOOL : `${SCHOOL} 501`}</div>
-      ${side === 'student' && S.s.avatar && html`<div class="pal-card"><${Companion} shape=${S.s.avatar.shape} eye=${S.s.avatar.eye} box=${52} cls="" /><div><b>${SH[S.s.avatar.shape].name}</b></div></div>`}
-      ${side === 'student' && html`<button onClick=${act(() => { P.menu = false; S.s.screen = 'pick'; S.s.pickStep = 1; S.s.draft = { ...(S.s.avatar || { shape: null, eye: 'big' }) }; })}><${Icon} n="sparkles" s=${18} />換學習夥伴</button>`}
+      ${side === 'student' && S.s.avatar && html`<div class="pal-card"><${Companion} shape=${S.s.avatar.shape} eye=${S.s.avatar.eye} box=${52} cls="" /><div><b>我的角色</b></div></div>`}
+      ${side === 'student' && html`<button onClick=${act(() => { P.menu = false; S.s.screen = 'pick'; S.s.pickStep = 1; S.s.draft = { ...(S.s.avatar || { shape: null, eye: 'big' }) }; })}><${Icon} n="sparkles" s=${18} />換我的角色</button>`}
       <button onClick=${act(() => { P.menu = false; if (side === 'student') S.flags.profileSeen = true; S.profile = { side, show: false, pw: null }; })}><${Icon} n="user" s=${18} />個人資料</button>
       <button onClick=${act(() => { P.menu = false; toast(side, '示範不登出'); })}><${Icon} n="log-out" s=${18} />登出</button>
     </div>`}
@@ -1382,39 +1505,45 @@ function Shelf({ side }) {
   const bt = P.bookTab || 'textbook';
   const ref = useRef();
   // 導覽要按的那本書在畫面下方時，捲過去
-  useEffect(() => { const el = ref.current && ref.current.querySelector('.bk.hint'); if (el) el.scrollIntoView({ block: 'center' }); }, [HINT, tab, bt]);
+  useEffect(() => { if (student) return; const el = ref.current && ref.current.querySelector('.bk.hint'); if (el) el.scrollIntoView({ block: 'center' }); }, [HINT, tab, bt]);
   const subjects = [...new Set(TEXTBOOKS.map((b) => b.subject))];
-  const open = (b) => {
+  const open = (b, el) => {
     if (!b.live) return toast(side, `示範只開放《${BOOK_TITLE}》`);
     if (admin) return toast('admin', '示範不開放');
-    if (teacher) openBook(); else { S.s.screen = 'reader'; S.s.page = 0; }
+    if (teacher) openBook(); else flyOpen(b, el);
   };
-  const card = (b) => html`<article class=${'bk ' + (b.live ? hint(teacher ? 't-open' : '') : '')}>
-    <div class="bk-cover" role="button" tabindex="0" aria-label=${`閱讀「${b.title}」`} onClick=${act(() => open(b))} onKeyDown=${(e) => { if (e.key === 'Enter') { open(b); refresh(); } }}>
+  const nowOn = (b) => student && S.cls.live && (b.mine ? S.cls.mat === 'mine' : b.live && S.cls.mat !== 'mine'); // 這堂課正在用的那一本
+  /* 老師在上課（lock）：只開放「進到這堂課的課本」這條路。分頁不對（need）先點分頁，對了才點書 */
+  const goTab = S.cls.mat === 'mine' ? 'mine' : 'textbook', lock = student && S.cls.live, need = lock && bt !== goTab;
+  const lit = (k) => lock && S.s.palAt === k; // 夥伴指到了才亮
+  const card = (b) => { const go = nowOn(b) && !need, off = lock && !go; return html`<article class=${'bk ' + (go && lit('now') ? 'lit ' : '') + (off ? 'off ' : '') + (b.live ? hint(teacher ? 't-open' : go ? 's-join' : '') : '')} inert=${off}>
+    <div class="bk-cover" data-pal=${go ? 'now' : undefined} role="button" tabindex="0" aria-label=${go ? `加入課堂，${b.title}` : `閱讀「${b.title}」`} onClick=${act((e) => open(b, e.currentTarget))} onKeyDown=${(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(b, e.currentTarget); refresh(); } }}>
       ${b.cover ? html`<img src=${b.cover} alt="" draggable="false" />` : html`<${SubjectCover} subject=${b.subject} />`}<span class="bk-scrim"></span>
       <div class="bk-meta2"><small>${b.edition}</small><b>${b.title}</b></div>
       ${!student && html`<button class="bk-more" aria-label="更多" title="建立自編" onClick=${act((e) => { e.stopPropagation(); toast(side, '示範不包含建立自編'); })}><span>⋯</span></button>`}
     </div>
-    <div class="bk-below">${admin && html`<span class="bk-status">已發布</span>`}</div></article>`;
-  const tabs = student ? [SHELF_TABS[0]] : SHELF_TABS;
-  return html`<div class="shelf" ref=${ref}>
+    <div class="bk-below">${nowOn(b) && html`<span class="bk-live"><i class="live-dot"></i>上課中</span>`}${admin && html`<span class="bk-status">已發布</span>`}</div></article>`; };
+  const MINE = { id: 'mine-5b', subject: '自然科學', edition: `${TEACHER}老師的自編`, title: '星星的世界', cover: 'assets/covers/science-5b-art.jpg', live: true, mine: true }; // 學生看到的自編教材
+  const tabs = student ? [SHELF_TABS[0], SHELF_TABS[2]] : SHELF_TABS; // 學生看得到老師放上來的自編教材（2026-12-16）
+  return html`<div class=${'shelf' + (student ? ' stu' + (S.s.opening ? ' leaving' : '') + (lock ? ' locked' : '') : '')} ref=${ref}>
     <header class="shelf-head">
       <div class="logo"><${Pebble} size=${48} /><div><div class="t1">數位教科書</div><div class="t2">Digital Textbook</div></div></div>
-      <div class="head-right"><${AvatarMenu} side=${side} /></div>
+      <div class="head-right" inert=${lock}><${AvatarMenu} side=${side} /></div>
     </header>
-    <nav class="nav">
+    <nav class="nav" inert=${lock}>
       <button class=${(tab === 'hall' ? 'on ' : '') + hint('t-hall')} onClick=${act(() => { if (teacher) { S.t.shelfTab = 'hall'; S.t.classView = null; } if (admin) S.admin.shelfTab = 'hall'; })}><${Icon} n="book" s=${20} />地球大廳</button>
       ${teacher && html`<button class=${(tab === 'classes' ? 'on ' : '') + hint('t-classes')} onClick=${act(() => { S.t.shelfTab = 'classes'; S.t.classView = null; })}><${Icon} n="users" s=${20} />班級星艦</button>`}
       ${teacher && html`<button class=${(tab === 'space' ? 'on ' : '') + hint('t-space')} onClick=${act(() => goSpace())}><${Icon} n="rocket" s=${20} />${NAME}</button>`}
       ${admin && html`<button class=${(tab === 'accounts' ? 'on ' : '') + hint('a-nav')} onClick=${act(() => { S.admin.shelfTab = 'accounts'; })}><${Icon} n="shield" s=${20} />帳號管理</button>`}
-      ${side === 'student' && html`<${ShelfBuddy} />`}
     </nav>
-    <section class="shelf-panel">
+    <section class="shelf-panel" data-pal=${student ? 'ledge' : undefined}>
       ${tab === 'space' ? html`<${Space} />` : tab === 'accounts' ? html`<${Accounts} />` : tab === 'classes' ? (S.t.classView ? html`<${ClassPage} />` : html`<${MyClasses} />`) : html`
-        ${tabs.length > 1 && html`<div class="tab-row"><div class="tabs" role="tablist" aria-label="教材種類">${tabs.map(([k, l]) => html`<button role="tab" aria-selected=${bt === k} class=${(bt === k ? 'on' : '') + (k === 'mine' ? ' ' + hint('t-minetab') : '')} onClick=${act(() => { P.bookTab = k; })}>${l}</button>`)}</div>
+        ${tabs.length > 1 && html`<div class="tab-row"><div class="tabs" role="tablist" aria-label="教材種類">${tabs.map(([k, l]) => { const go = need && k === goTab, off = lock && !go && bt !== k; return html`<button role="tab" aria-selected=${bt === k} disabled=${off} data-pal=${go ? 'tab-go' : undefined} class=${(bt === k ? 'on' : '') + (go && lit('tab') ? ' lit' : '') + (off ? ' off' : '') + (k === 'mine' && teacher ? ' ' + hint('t-minetab') : '')} onClick=${act(() => { P.bookTab = k; })}>${l}</button>`; })}</div>
           ${admin && bt === 'textbook' && html`<button class="new-btn" onClick=${act(() => toast('admin', '示範不包含建立教材'))}><${Icon} n="plus" s=${16} />建立教材</button>`}</div>`}
-        ${bt === 'textbook' ? subjects.map((sj) => html`<section class="sec"><div class="sec-h"><${Pebble} shape=${sj} size=${24} dark=${true} /><h2>${sj}</h2></div>
-            <div class="bk-grid">${TEXTBOOKS.filter((b) => b.subject === sj).map(card)}</div></section>`)
+        ${student ? html`<div key=${bt}>${(bt === 'mine' ? [MINE.subject] : subjects).map((sj, i) => html`<section class="sec" style=${{ '--i': i }}><div class="sec-h"><${Pebble} shape=${sj} size=${24} dark=${true} /><h2>${sj}</h2></div>
+            <div class="bk-grid">${(bt === 'mine' ? [MINE] : TEXTBOOKS.filter((b) => b.subject === sj)).map((b) => card(b))}</div></section>`)}</div>`
+          : bt === 'textbook' ? subjects.map((sj) => html`<section class="sec"><div class="sec-h"><${Pebble} shape=${sj} size=${24} dark=${true} /><h2>${sj}</h2></div>
+            <div class="bk-grid">${TEXTBOOKS.filter((b) => b.subject === sj).map((b) => card(b))}</div></section>`)
           : bt === 'mine' && teacher ? html`<section class="sec"><div class="sec-h"><${Pebble} shape="自然科學" size=${24} dark=${true} /><h2>自然科學</h2></div>
             <div class="bk-grid"><article class=${'bk ' + hint('t-myedit')}><div class="bk-cover" role="button" tabindex="0" aria-label="編輯我的自編" onClick=${act(() => { S.t.screen = 'editor'; })}>
               <img src="assets/covers/science-5b-art.jpg" alt="" draggable="false" /><span class="bk-scrim"></span><div class="bk-meta2"><small>114 國小</small><b>自然 5下 · ${TEACHER}的自編</b></div></div>
@@ -1613,7 +1742,35 @@ function ApplyDialog() {
 /* ───────── 學習紀錄（班級頁的分頁） ───────── */
 const secLabel = (s) => (s.sec ? s.sec + ((s.secs || []).length > 1 ? ' 等' : '') : ''); // 上過好幾節：開始那一節＋「等」（2026-11-03 乙練）
 const sessName = (s) => s.name || secLabel(s) || `${s.date} ${s.time}`; // 沒取名就用開課時那一節的名稱（2026-11-03）
-const totalOf = (seat) => S.sessions.reduce((a, s) => a + (s.scores[seat] || 0), 0);
+const totalOf = (seat, list = S.sessions) => list.reduce((a, s) => a + (s.scores[seat] || 0), 0);
+/* 累計總分不分學期：預設全部累計，老師要看某段期間就用日期區間篩（2026-12-22 方案一，Ethan 問題回覆） */
+const isoDay = (dt) => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+const daysAgo = (n) => { const dt = new Date(); dt.setDate(dt.getDate() - n); return isoDay(dt); };
+const RANGES = [['all', '全部累計'], ['30', '近 30 天'], ['180', '近半年'], ['custom', '自訂']];
+const rangeOf = (rg) => { rg = rg || { k: 'all' }; if (rg.k === '30') return [daysAgo(30), isoDay(new Date())]; if (rg.k === '180') return [daysAgo(182), isoDay(new Date())]; if (rg.k === 'custom') return [rg.from || '', rg.to || '']; return ['', '']; };
+const inRange = (rg) => { const [a, b] = rangeOf(rg); return S.sessions.filter((s) => (!a || s.d >= a) && (!b || s.d <= b)); };
+const mdOf = (iso) => (iso ? `${+iso.slice(5, 7)}/${+iso.slice(8, 10)}` : '');
+/* 自訂區間月曆：原生日期選單是英文、藍色，跟平台對不上 → 自己畫（2026-12-22 乙練）
+   點第一下是開始日、第二下是結束日；儲存收在月曆裡（有上課的小點拿掉，12-22 乙練） */
+function RangeCal({ r, rg, dirty }) {
+  const hint = useHint();
+  const c = r.cal, d = r.draft || {};
+  const [y, m] = c.ym.split('-').map(Number);
+  const first = new Date(y, m - 1, 1), start = new Date(y, m - 1, 1 - first.getDay());
+  const days = Array.from({ length: 42 }, (_, i) => new Date(start.getFullYear(), start.getMonth(), start.getDate() + i));
+  const today = isoDay(new Date());
+  const shift = (n) => act(() => { c.ym = isoDay(new Date(y, m - 1 + n, 1)).slice(0, 7); });
+  const pick = (iso) => act(() => { if (!d.from || d.to) r.draft = { from: iso, to: null }; else r.draft = iso < d.from ? { from: iso, to: d.from } : { from: d.from, to: iso }; });
+  const lo = d.from, hi = d.to, close = act(() => { r.cal = null; r.draft = null; });
+  return html`<div class="cal-veil" onClick=${close}></div><div class="cal-pop" role="dialog" aria-label="選擇日期區間">
+    <div class="cal-h"><button aria-label="上個月" onClick=${shift(-1)}><${Icon} n="chevron-left" s=${18} /></button><b>${y} 年 ${m} 月</b><button aria-label="下個月" onClick=${shift(1)}><${Icon} n="chevron-right" s=${18} /></button></div>
+    <div class="cal-g">${[...'日一二三四五六'].map((w) => html`<span class="wk">${w}</span>`)}
+      ${days.map((dt) => { const iso = isoDay(dt); const cls = ['cal-d', dt.getMonth() !== m - 1 && 'out', 'w' + dt.getDay(), iso === today && 'today', lo && hi && iso > lo && iso < hi && 'in', iso === lo && 's', (iso === hi || (iso === lo && !hi)) && 'e'].filter(Boolean).join(' ');
+        return html`<button class=${cls} aria-label=${iso} onClick=${pick(iso)}><span>${dt.getDate()}</span></button>`; })}</div>
+    <div class="cal-f"><span>${lo && !hi ? '再點一下選結束日' : ''}</span><span class="spacer"></span>
+      <button class="ghost" onClick=${close}>取消</button>
+      <button class=${'btn ' + (lo && hi && dirty ? hint('t-rec-save') : '')} disabled=${!(lo && hi) || !dirty} onClick=${act(() => { Object.assign(rg, { k: 'custom', from: lo, to: hi }); r.draft = null; r.cal = null; S.flags.rangeSaved = true; toast('teacher', `已儲存 ${mdOf(rg.from)}–${mdOf(rg.to)}，下次打開會用這段期間`, 'check'); })}>儲存</button></div></div>`;
+}
 function Records() {
   const v = S.t.classView, r = v.rec; const hint = useHint();
   const back = (to) => html`<button class=${'back ' + hint('t-rec-back')} onClick=${act(() => { v.rec = to; })}><${Icon} n="chevron-left" s=${18} /></button>`;
@@ -1625,7 +1782,7 @@ function Records() {
   if (r.view === 'sessions') return html`<div>
     <div class="rec-h">${back({ view: 'index' })}<b style="font-size:18px">加分紀錄</b></div>
     <div class="rec-list">
-      <button class=${'rec-row total ' + hint('t-rec-total')} onClick=${act(() => { v.rec = { view: 'total' }; })}><span>累計總分（本學期）</span><span class="spacer"></span><${Icon} n="chevron-right" /></button>
+      <button class=${'rec-row total ' + hint('t-rec-total')} onClick=${act(() => { v.rec = { view: 'total' }; })}><span>累計總分</span><span class="spacer"></span><${Icon} n="chevron-right" /></button>
       ${S.sessions.map((s, i) => html`<div class=${'rec-row ' + (i === 0 ? hint('t-rec-session') : '')} role="button" tabindex="0" onClick=${act(() => { v.rec = { view: 'session', id: s.id, sort: 'seat' }; S.flags.sessionSeen = true; })}>
         <span class="when">${s.date} ${s.time}</span>
         ${r.edit === s.id ? html`<input class="inp nm-edit" id=${'nm-' + s.id} value=${s.name || secLabel(s)} placeholder="幫這堂課取個名字" ref=${(el) => { if (el && !el.dataset.f) { el.dataset.f = 1; el.focus(); el.select(); } }} onClick=${(e) => e.stopPropagation()} onInput=${(e) => { s.name = e.target.value; }} onKeyDown=${act((e) => { if (e.key === 'Enter' || e.key === 'Escape') r.edit = null; })} onBlur=${act(() => { if (r.edit === s.id) r.edit = null; })} />`
@@ -1652,16 +1809,31 @@ function Records() {
   }
   if (r.view === 'total') {
     const person = r.person;
-    const top = Math.max(0, ...roster().map((x) => totalOf(x.seat)));
-    const avg = Math.round(roster().reduce((a, x) => a + totalOf(x.seat), 0) / Math.max(1, roster().length) * 10) / 10;
-    const never = roster().filter((x) => !S.sessions.some((ss) => (ss.scores[x.seat] || 0) > 0)).length;
+    // 自訂區間記在「班級·科目」上，下次打開直接套用，不用每次重選（2026-12-22 乙練）
+    const rgKey = `${v.c}·${v.subj}`;
+    S.recRange = S.recRange || {};
+    if (r.range) { S.recRange[rgKey] = r.range; r.range = null; } // 導覽或截圖直接指定時也記下
+    const rg = S.recRange[rgKey] || (S.recRange[rgKey] = { k: 'all' });
+    // 自訂的日期先是草稿（畫面即時套用），按「儲存」才記住；沒儲存就離開，下次回到上次儲存的區間
+    const dr = r.draft; const view = dr ? { k: 'custom', from: dr.from, to: dr.to } : rg;
+    const dirty = !!dr && !(rg.k === 'custom' && rg.from === dr.from && rg.to === dr.to);
+    const list = inRange(view), tot = (seat) => totalOf(seat, list);
+    const top = Math.max(0, ...roster().map((x) => tot(x.seat)));
+    const span = list.length ? `${mdOf(list[list.length - 1].d)} – ${mdOf(list[0].d)}` : '';
+    const rangeBar = html`<div class="rng-bar">
+      <div class="seg" role="radiogroup" aria-label="計分期間">${RANGES.map(([k, l]) => html`<button role="radio" class=${k === 'custom' ? hint('t-rec-custom') : ''} aria-pressed=${view.k === k} onClick=${act(() => { if (k === 'custom') { r.draft = rg.from ? { from: rg.from, to: rg.to } : { from: list.length ? list[list.length - 1].d : daysAgo(30), to: isoDay(new Date()) }; r.cal = { ym: r.draft.to.slice(0, 7) }; } else { r.draft = null; r.cal = null; rg.k = k; } })}>${k === 'custom' && html`<${Icon} n="calendar" s=${14} />`}${l}</button>`)}</div>
+      ${view.k === 'custom' && html`<span class="rng-anchor">
+        <button class=${'rng-pick' + (r.cal ? ' on' : '')} onClick=${act(() => { if (r.cal) { r.cal = null; r.draft = null; } else { r.draft = { from: rg.from, to: rg.to }; r.cal = { ym: (rg.to || isoDay(new Date())).slice(0, 7) }; } })}><${Icon} n="calendar" s=${15} />${mdOf(view.from)} – ${view.to ? mdOf(view.to) : '選結束日'}<${Icon} n="chevron-down" s=${15} /></button>
+        ${r.cal && html`<${RangeCal} r=${r} rg=${rg} dirty=${dirty} />`}</span>`}
+</div>`;
     return html`<div class="rec-wrap">
-      <div class="rec-h">${back({ view: 'sessions' })}<b style="font-size:18px">累計總分（本學期）</b><span class="spacer"></span>${sortSeg}${exportBtn}</div>
-      <div class="pts2" style=${{ paddingRight: person ? '340px' : 0 }}>${sorted(totalOf).map((x) => scoreRow(x, totalOf(x.seat), top, { onClick: act(() => { r.person = r.person === x.seat ? null : x.seat; S.flags.personSeen = true; }), sel: person === x.seat, cls: x.seat === ME ? hint('t-rec-person') : '' }))}</div>
-      ${person && html`<aside class="side-panel"><div style="display:flex;align-items:center;gap:10px"><span class="av-circle" style="width:44px;height:44px"><${Kid} seat=${person} box=${34} /></span><h4>${pad(person)} ${nameOf(person)}<small>累計 ${totalOf(person)} 分</small></h4>
+      <div class="rec-h">${back({ view: 'sessions' })}<b style="font-size:18px">累計總分</b><small>${list.length ? `${span} · 共 ${list.length} 堂課` : '這段期間沒有上課紀錄'}</small><span class="spacer"></span>${sortSeg}<button class="ghost" onClick=${act(() => toast('teacher', list.length ? `已匯出 Excel（${span}）` : '這段期間沒有紀錄可匯出'))}><${Icon} n="download" s=${15} />匯出 Excel</button></div>
+      ${rangeBar}
+      <div class="rec-body"><div class="pts2" style=${{ paddingRight: person ? '340px' : 0 }}>${sorted(tot).map((x) => scoreRow(x, tot(x.seat), top, { onClick: act(() => { r.person = r.person === x.seat ? null : x.seat; S.flags.personSeen = true; }), sel: person === x.seat, cls: x.seat === ME ? hint('t-rec-person') : '' }))}</div>
+      ${person && html`<aside class="side-panel"><div style="display:flex;align-items:center;gap:10px"><span class="av-circle" style="width:44px;height:44px"><${Kid} seat=${person} box=${34} /></span><h4>${pad(person)} ${nameOf(person)}<small>累計 ${tot(person)} 分</small></h4>
           <button class="x-btn" style="margin-left:auto" aria-label="收起" onClick=${act(() => { r.person = null; })}><${Icon} n="x" /></button></div>
-        <ul>${S.sessions.map((s) => { const n = s.scores[person] || 0; return html`<li><small>${s.date}</small>${s.name || s.time}<b class=${n === 0 ? 'zero' : ''}>${fmt(n)}</b></li>`; })}</ul>
-</aside>`}
+        <ul>${list.map((s) => { const n = s.scores[person] || 0; return html`<li><small>${s.date}</small>${s.name || s.time}<b class=${n === 0 ? 'zero' : ''}>${fmt(n)}</b></li>`; })}</ul>
+</aside>`}</div>
     </div>`;
   }
   if (r.view === 'tasks') return html`<div>
@@ -1763,26 +1935,488 @@ function Login() {
     <div class="r"><div class="shapes" aria-hidden="true"></div></div>
   </div>`;
 }
-/* 學生第一次登入：先選一位形狀夥伴（個性跟著形狀走），再幫它選一雙眼睛（只改長相）——照 Rong 原型新版 */
+/* ───────── 陪著走的兩位（2026-12-16 乙練：同一隻跟著小朋友、動線要連貫、不要突然消失又從別處冒出來） ─────────
+   學生畫面最上面浮著一層 PalLayer，從建立角色到下課都是同一層、同一個角色，底下換頁時人不會不見，只會走到下一個位置。
+   誰在陪：S.s.pal（五隻之一，第一次見面時隨機抽，上課前到下課前都是牠；下課換另一隻）。
+   現在該站哪、做什麼：全部寫在 palPlan()，只看 S 決定。要改動線就改那裡，不要在別的元件裡另外放一隻。 */
+const FIVE = ['aki', 'nonnon', 'pebble', 'mimo', 'fern'];
+const NAMES5 = { aki: '阿奇', nonnon: '諾諾', pebble: '大頭', mimo: '咪寶', fern: '小芬' };
+const otherPal = (not) => { const L = FIVE.filter((x) => x !== not); return L[Math.floor(Math.random() * L.length)]; };
+const PAL_HEAD = { aki: .86, nonnon: .68, pebble: .88, mimo: .70, fern: .76, me: .56 }; // 頭頂離腳底多高（占 size 的比例），泡泡貼著頭頂放
+const PAL_K = 300, PAL_W = PAL_K * 520 / 590, PAL_F = PAL_K * 572 / 590; // 掛在畫面上的原始大小；大小變化用縮放，不重新掛
+
+/* 話寫在卡片裡：夥伴的計畫加上 sayIn: '名字'，就不出字條；卡片裡放 <PalLine at="名字" />，說到那一刻字才淡入。位置先留好，卡片不會跳 */
+function line(at, text) { S.s.line = at ? { at, text, by: 'pal' } : null; refresh(); }
+const PalLine = ({ at, cls = '' }) => { const L = S.s.line, on = L && L.at === at; return html`<span class=${'pal-line ' + cls + (on ? ' on' : '')} aria-live="polite">${on ? L.text : ''}</span>`; };
+class Walker { // 一個會走路的角色
+  constructor(stage, slot, id) {
+    this.stage = stage; this.slot = slot; this.id = id; this.pos = null; this.goal = null; this.key = ''; this.moving = false; this.going = false; this.want = null; this.n = 0;
+    this.el = document.createElement('div'); this.el.className = 'pal-w ' + slot; this.el.style.cssText = `width:${PAL_W}px;height:${PAL_K}px;transform-origin:${PAL_W / 2}px ${PAL_F}px`;
+    this.say = document.createElement('span'); this.say.className = 'pal-say'; this.say.setAttribute('aria-live', 'polite');
+    this.box = document.createElement('div'); this.box.className = 'pal-box ' + slot; this.box.append(this.el); stage.el.append(this.box, this.say); // box：躲在書櫃後面時，用它裁掉邊緣以下
+    const host = this.host = document.createElement('div'); this.el.append(host); host.style.transformOrigin = `50% ${PAL_F}px`;
+    this.m = Companions.mount(host, { who: id, size: PAL_K, act: 'idle', line: false });
+    this.hit = document.createElement('button'); this.hit.className = 'pal-hit'; this.hit.style.display = 'none'; this.el.append(this.hit);
+    this.hit.addEventListener('click', (e) => { e.stopPropagation(); const f = this.want && this.want.click; if (f) { f(); refresh(); } });
+  }
+  has(act) { return !!Companions.actsOf(this.id)[act]; }
+  put(p) { // 放到 {x, y, h}：x 中心、y 腳底、h 大小（舞台座標）
+    this.pos = { x: p.x, y: p.y, h: p.h };
+    this.el.style.transform = `translate(${(p.x - PAL_W / 2).toFixed(1)}px, ${(p.y - PAL_F).toFixed(1)}px) scale(${(p.h / PAL_K).toFixed(4)})`;
+    if (this.want && this.want.say && !this.want.sayIn && !this.moving) this.bubble(); // 走路時字條在原地淡掉，不跟著跑
+    if (this.want && this.want.cut && !this.moving) this.clip(p.y - (this.want.at.dy || 0)); // 探頭：跟著視窗走，視窗上緣以下一直藏著
+  }
+  bubble() { // 泡泡：頭頂正上方；left／right＝頭的旁邊。不超出畫面
+    const w = this.want, p = this.pos, side = w.sayAt, hd = PAL_HEAD[this.slot === 'me' ? 'me' : this.id] * p.h, W = this.say.offsetWidth || 0;
+    let x = side === 'right' ? p.x + p.h * .5 : side === 'left' ? p.x - p.h * .5 : p.x; const y = side ? p.y - hd * .72 : p.y - hd - 14;
+    if (W) { const a = side === 'right' ? 0 : side === 'left' ? W : W / 2; x = Math.max(16 + a, Math.min(1424 - W + a, x)); }
+    this.say.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+  }
+  set(want, snap) {
+    const first = !this.pos, to = this.stage.resolve(want.at), same = this.placed === want; this.want = want; if (!to) return; this.placed = want; // 要站的地方還沒畫出來，下一次再說
+    this.hit.style.display = want.click ? '' : 'none'; if (want.label) this.hit.setAttribute('aria-label', want.label);
+    if (first && want.enter === 'under' && !snap) { this.put({ x: to.x, y: to.y + to.h * .95, h: to.h }); this.clip(to.y - (want.cut ? want.at.dy || 0 : 0)); this.goal = to; this.moving = true; this.wait = setTimeout(() => this.go(), want.delay || 0); return; } // under：從卡片後面原地跳上來，站到卡片上緣
+    if (first && want.enter === 'pop' && !snap) { this.goal = to; if (!this.hid) { this.moving = true; this.hide(true); this.wait = setTimeout(() => this.peekOut(), Math.max(want.delay || 0, want.enterDelay || 0) + this.stage.hold); } return; } // pop：不從畫面外走進來，直接在要站的地方探出來
+    if (first) { if (snap || !want.enter || want.enter === 'under') this.put(to); else if (want.enter === 'peek' || want.enter === 'behind') { const y = to.y + this.duck(to.h); this.put({ x: want.enter === 'peek' ? to.x : 1440 + to.h * .5, y: want.enter === 'peek' ? to.y + to.h : y, h: to.h }); this.clip(to.y - 3); this.via = { x: to.x, y, h: to.h }; } else this.put(this.stage.resolve(typeof want.enter === 'object' ? want.enter : null) || this.edge(typeof want.enter === 'string' ? want.enter : 'left', { x: to.x, y: want.enterY ?? to.y, h: to.h })); }
+    const g = this.goal, far = same || want.ride && (g || first) ? false : !g || Math.hypot(to.x - g.x, to.y - g.y) > 40 || Math.abs(to.h - g.h) > 14, key = [want.act, want.run || 0, want.mood || '', want.say || ''].join('|');
+    if (snap) { clearTimeout(this.wait); this.n++; this.clip(); this.hide(false); this.back = false; this.side = want.at.peek || 0; this.via = null; this.goal = to; this.moving = this.going = false; this.put(to); this.key = ''; this.arrive(); }
+    else if (far && !first && (want.warp || want.enter === 'pop' && (this.hid || this.back || this.stage.hold > 0 || this.off(this.pos) || this.off(to)))) { // 要去的地方在畫面外、要先捲過去：不走過去，在原地躲起來，再從那邊探出來。只移動這一次
+      const hold = this.stage.hold, n = ++this.n, back = this.back; this.back = false; this.goal = to; this.hush(); clearTimeout(this.wait); clearTimeout(this.tm); this.moving = true; this.going = false; this.key = ''; this.m.look(null);
+      this.leaping = !back; this.sink(() => { if (n === this.n) this.wait = setTimeout(() => this.peekOut(), hold + (want.delay || 0) + (back ? want.enterDelay || 0 : 0)); }, back); return; }
+    else if (far) { // 換地方：先停下手邊的事（cue＝出發前先有反應），再走過去
+      this.hide(false); this.back = false; this.side = 0;
+      if (!first) { this.clip(want.enter === 'under' ? to.y - (want.cut ? want.at.dy || 0 : 0) : null); this.via = null; } // 蹲到一半又被叫回來：卡片後面那截照樣不露出來
+      const cue = !first && !this.going && want.cue && this.cue(want.cue), hold = this.stage.hold; this.goal = to; this.hush(); clearTimeout(this.wait); clearTimeout(this.tm); this.moving = true; this.key = '';
+      const ms = Math.max(want.delay || 0, first && want.enterDelay || 0) + (cue ? 620 : 0) + hold; if (ms) this.wait = setTimeout(() => this.go(), ms); else this.go(); return; }
+    else if (!this.moving && Math.hypot(to.x - this.pos.x, to.y - this.pos.y) > .5) { this.goal = to; this.put(to); } // 底下的東西捲動或放大一點點：跟著移，不用走
+    else this.goal = to;
+    if (!this.moving && key !== this.key) { this.key = key; this.act(); }
+  }
+  off(p) { return p.y < 8 || p.y - p.h * .75 > 900; } // 整隻在畫面外（上面或下面）
+  hide(v) { this.hid = v; this.box.style.visibility = v ? 'hidden' : ''; }
+  leap(done) { // 蹲一下 → 往上跳 → 落到邊線後面不見（邊線以下裁掉）
+    const n = this.n, a = this.pos, t0 = performance.now(), C = 110, U = 230, F = 330; this.clip(a.y + 2); this.m.play('idle');
+    const f = (t) => { if (n !== this.n) return; const u = t - t0; let y;
+      if (u < C) y = a.y + a.h * .04 * Math.sin(u / C * Math.PI);
+      else if (u < C + U) { const k = (u - C) / U; y = a.y - a.h * .26 * (1 - (1 - k) * (1 - k)); }
+      else { const k = Math.min(1, (u - C - U) / F); y = a.y - a.h * .26 + a.h * 1.36 * k * k; }
+      this.put({ x: a.x, y, h: a.h }); if (u < C + U + F) requestAnimationFrame(f); else done(); };
+    requestAnimationFrame(f);
+  }
+  glide(to, T, done) { const n = this.n, a = this.pos, t0 = performance.now(), f = (t) => { if (n !== this.n) return; const u = Math.min(1, (t - t0) / T), e = u * u * (2.2 * u - 1.2); this.put({ x: a.x + (to.x - a.x) * e, y: a.y + (to.y - a.y) * e, h: a.h }); if (u < 1) requestAnimationFrame(f); else done(); }; requestAnimationFrame(f); }
+  /* 在原地躲起來：站在一道邊緣上的蹲到邊緣後面，從書旁邊探出來的縮回去。已經躲著、或整隻在畫面外就不用演 */
+  sink(done, skip) {
+    const p = this.pos, n = this.n, end = () => { if (n !== this.n || this.hid) return; this.hide(true); done(); };
+    if (!p || this.hid) { this.hide(true); return done(); }
+    if (skip || this.off(p)) return end();
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { const b = this.box; b.style.transition = 'opacity .3s'; b.style.opacity = '0'; this.wait = setTimeout(() => { end(); b.style.transition = b.style.opacity = ''; }, 320); return; } // 減少動態：淡出
+    if (this.side) { this.m.play(this.side > 0 ? 'edgeROff' : 'edgeLOff', { onend: end }); this.wait = setTimeout(end, 520); return; }
+    if (this.leaping) { this.leaping = false; return this.leap(end); } // 書櫃上換地方：跳下去
+    this.clip(p.y + 2); this.m.play('idle'); this.glide({ x: p.x, y: p.y + p.h, h: p.h }, 340, end); // 先往上提一點點再縮下去，不是直直掉下去
+  }
+  /* 探出來：書的旁邊（at.peek）用引擎的 edgeR，一個動作演完——先露一隻眼、再整個探出來揮手，話在揮手那一刻出現；其他地方從腳下那條線後面跳上來 */
+  peekOut() {
+    const w = this.want; if (!w) return; const to = this.stage.resolve(w.at) || this.goal, n = ++this.n; if (!to) return; this.goal = to; this.hide(false); this.clip();
+    const done = () => { if (n !== this.n) return; this.clip(); this.moving = this.going = false; if (!this.want) return; this.key = ''; this.set(this.want); if (!this.moving) this.arrive(); };
+    if (w.at.peek) { this.side = w.at.peek; this.out = performance.now(); this.put(to); return done(); }
+    this.side = 0; this.put({ x: to.x, y: to.y + to.h * .95, h: to.h }); this.clip(to.y); this.going = true; this.travel(to, done);
+  }
+  cue(name) { const a = ['notice', 'startle'].find((x) => (name === x || name === 'notice') && this.has(x)); if (a) this.m.play(a, { mood: null }); return a; }
+  arrive() { const w = this.want, f = w && w.onarrive; if (w && w.cut && this.goal) this.clip(this.goal.y - (w.at.dy || 0)); if (f) f(); } // cut：停好以後，卡片上緣以下那截藏起來（探頭）
+  /* 躲在一道邊緣後面（書櫃上緣）：clip 裁掉那條線以下；duck 蹲多低，剛好露出頭和眼睛 */
+  clip(y) { this.box.style.clipPath = y == null ? '' : `inset(-200px 0 ${900 - y}px 0)`; }
+  duck(h) { return this.id === 'nonnon' ? .13 * h : (PAL_HEAD[this.slot === 'me' ? 'me' : this.id] - .44) * h; }
+  go() {
+    if (this.via) { const v = this.via, n = ++this.n; this.via = null; this.going = true; return this.travel(v, () => { if (n === this.n) this.wait = setTimeout(() => this.go(), 480); }); } // 先探出頭看一下，再跳上來
+    const n = ++this.n, done = () => { if (n !== this.n) return; this.clip(); this.moving = this.going = false; if (!this.want) return; this.key = ''; this.set(this.want); if (!this.moving) this.arrive(); };
+    const from = this.pos, to = this.goal; this.going = true;
+    if (Math.hypot(to.x - from.x, to.y - from.y) < 6 && Math.abs(to.h - from.h) < 4) { this.put(to); return done(); }
+    this.travel(to, done);
+  }
+  travel(to, done) { // 走過去：引擎的 trip 算每一格的位置。引擎沒有 trip 時用平移代替
+    const n = this.n, from = this.pos, put = (p) => { if (n === this.n) this.put(p); };
+    if (this.m.trip) return void this.m.trip({ from, to, onmove: put, onend: done });
+    const t0 = performance.now(), T = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 700, f = (t) => { if (n !== this.n) return; const u = T ? Math.min(1, (t - t0) / T) : 1, e = u * u * (3 - 2 * u), L = (a, b) => a + (b - a) * e; put({ x: L(from.x, to.x), y: L(from.y, to.y), h: L(from.h, to.h) }); if (u < 1) requestAnimationFrame(f); else done(); }; requestAnimationFrame(f);
+  }
+  act() {
+    const w = this.want; this.sat = false; this.hush(); let act = w.act || 'idle'; if (!this.has(act)) act = { pointL: 'idle', point: 'idle', pointUp: this.has('point') ? 'point' : 'idle', sit: 'wait', lie: 'nap', hello: 'wave', bye: 'wave', wake: 'cheer' }[act] || 'idle';
+    const show = () => { if (w.say && this.want && this.want.say === w.say && !this.moving) { if (w.sayIn) return line(w.sayIn, w.say); this.say.className = 'pal-say ' + (w.sayAt || 'top') + (w.sayBig ? ' big' : ''); this.say.textContent = w.say; this.bubble(); this.say.classList.add('on'); this.stage.calm = Math.max(this.stage.calm, performance.now() + 6500); if (w.sayFor) { clearTimeout(this.sf); this.sf = setTimeout(() => { if (this.want && this.want.say === w.say) this.say.classList.remove('on'); }, w.sayFor); } } }; // sayFor：說完幾毫秒自己收起來
+    clearTimeout(this.tm); const play = () => { this.m.play(act, { ...w.opt, then: w.then && this.has(w.then) ? w.then : undefined, mood: w.mood || null, oncue: show, onend: w.onend }); if (w.say) this.tm = setTimeout(show, w.sayAfter ?? 900); };
+    if (w.start) { this.m.play('idle'); this.tm = setTimeout(play, w.start); } else play();
+  }
+  hush() { this.say.classList.remove('on'); if (S.s.line && S.s.line.by === this.slot) line(); }
+  pop() { // 變身：原地壓一下、彈起來
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    this.host.animate([{ transform: 'scale(1.16, .74)' }, { transform: 'translateY(-26px) scale(.9, 1.14)', offset: .36, easing: 'ease-in' }, { transform: 'scale(1.09, .9)', offset: .66 }, { transform: 'scale(.98, 1.03)', offset: .84 }, { transform: 'none' }], { duration: 480, easing: 'ease-out' });
+  }
+  edge(dir, p) { const q = { ...p }; if (dir === 'left') q.x = -p.h * .5; else if (dir === 'right') q.x = 1440 + p.h * .5; else if (dir === 'up') q.y = -30; else q.y = 900 + p.h * 1.05; return q; } // 畫面外、離這一邊最近的位置
+  /* 離場：從畫面邊邊走出去，走完才拿掉。往哪邊＝離開前最後一次的 exit（left｜right｜up｜down｜behind 躲到書櫃後面再走），沒寫就走最近的一邊 */
+  exit(dir, act) { // act＝走之前先做的動作（例如 'bye' 揮手）
+    const p = this.pos; if (!p || dir === 'none' || this.hid || dir === 'hide' && this.off(p)) return this.dispose(); // none：跟著卡片一起消失。hide：在原地躲起來（蹲到邊緣後面、縮回書後面）
+    const d = dir || (p.x < 720 ? 'left' : 'right'), ledge = (this.goal ? this.goal.y : p.y) - (this.want && this.want.cut ? this.want.at.dy || 0 : 0), calm = matchMedia('(prefers-reduced-motion: reduce)').matches; this.want = null; this.hush(); this.hit.style.display = 'none'; clearTimeout(this.wait); clearTimeout(this.tm); this.m.look(null);
+    this.clip(); this.via = null;
+    const n = ++this.n, ok = () => n === this.n && this.stage.gone.has(this), end = () => { if (ok()) this.dispose(); }; this.moving = this.going = true; this.stage.gone.add(this);
+    const leave = () => { if (!ok()) return; if (d === 'hide') return this.sink(end); if (d === 'under') { this.clip(ledge); return this.travel({ x: this.pos.x, y: ledge + p.h * .95, h: p.h }, end); } // under：蹲回卡片後面
+      if (d !== 'behind') return this.travel(this.edge(d, { ...this.pos, y: ledge }), end);
+      const y = ledge + this.duck(p.h) + p.h * .1; this.clip(ledge - 3); this.travel({ x: p.x + 130, y, h: p.h }, () => { if (ok()) this.travel(this.edge('right', this.pos), end); }); }; // 跳到書櫃後面，露著頭頂從右邊走出去
+    const a = act && !calm && [act, 'wave'].find((x) => this.has(x)); if (a) { this.m.play(a, { mood: null }); this.wait = setTimeout(leave, 1100); } else leave();
+  }
+  dispose() { this.n++; this.want = null; this.stage.gone.delete(this); clearTimeout(this.wait); clearTimeout(this.tm); (this.m.dispose || this.m.stop).call(this.m); this.box.remove(); this.say.remove(); }
+}
+/* shBookWave：掛在書右緣、身體不動，只有眼睛看向書頁、手揮一下。直接從每一隻自己的 edgeR 取掛著等的姿勢和揮手那一段，五隻都保留原本的樣子。回傳牠整個探出來要幾秒 */
+function edgeWave(id) {
+  const A = Companions.actsOf(id), E = A.edgeR, rest = E.lp, t0 = E.cue * .87, P = Companions.pose(id, 'edgeR', rest);
+  if (!A.shBookWave) {
+    const t = {}, body = { x: 0, y: 0, rot: 0, by: 0, sq: 0, hy: 0, fy: 0, lid: 0 };
+    for (const j in E.t) t[j] = j === 'px' ? [[0, P.px], [.16, -7, 'out'], [1.4, -7]] : j === 'fx' ? [[0, P.fx], [.2, P.fx - 12, 'out'], [1.4, P.fx - 12]] : j in body || !Array.isArray(E.t[j]) ? [[0, P[j]]] : [[0, P[j]], ...E.t[j].filter((q) => q[0] > t0 && q[0] < rest).map((q) => [q[0] - t0, ...q.slice(1)]), [rest - t0, P[j], 'io']];
+    const { lp, loop, swap, ...keep } = E; A.shBookWave = { ...keep, t, dur: rest - t0, hold: true, cue: .3, still: .4, blink: [.9] }; if (E.leaf) A.shBookWave.leaf = [[0, 0]];
+    const hx = A.edgeROff.t.x; A.shBookOff = { ...A.edgeROff, dur: .32, t: { ...t, px: [[0, -7]], fx: [[0, P.fx - 12]], x: [[0, P.x], [.3, hx[hx.length - 1][1], 'in']] } }; // 收掉：直接往右緣後面縮，不先往外探
+  }
+  return rest;
+}
+class PalStage {
+  constructor(el) {
+    this.el = el; this.w = {}; this.gone = new Set(); this.hold = 0; this.L = null; this.last = 0; this.calm = performance.now() + 5200; // gone＝正在走出去的
+    this.light = document.createElement('div'); this.light.className = 'pal-light'; el.append(this.light);
+    this.tick = (now) => { if (this.plan) { this.follow(); this.lamp(now); this.quiet(now); } this.raf = requestAnimationFrame(this.tick); }; this.raf = requestAnimationFrame(this.tick);
+  }
+  /* 位置：{x, y, h} 直接給；或貼著畫面上的東西 {sel, side: left|right|top|foot, fx, dx, dy, h}（sel 通常是 [data-pal="…"]）；貼著東西但站在固定高度時另外給 y */
+  resolve(at) {
+    if (!at) return null; if (!at.sel) return at;
+    const st = this.el.closest('.stage'), n = st && st.querySelector(at.sel); if (!n) return null;
+    const S0 = st.getBoundingClientRect(), k = S0.width / 1440 || 1, r = n.getBoundingClientRect(), L = (r.left - S0.left) / k, T = (r.top - S0.top) / k, W = r.width / k, H = r.height / k;
+    const yr = at.ysel && st.querySelector(at.ysel), x = at.side === 'left' ? L : at.side === 'right' ? L + W : L + W * (at.fx ?? .5), y = yr ? (yr.getBoundingClientRect().top - S0.top) / k : at.side === 'top' ? T : T + H; // ysel：左右貼著 sel，高度站在另一個東西的上緣
+    return { x: x + (at.dx || 0), y: at.y ?? y + (at.dy || 0), h: at.h, L, T, W, H };
+  }
+  apply(plan) {
+    const snap = !!plan.snap; this.plan = plan; this.hold = snap ? 0 : this.reveal(plan.show || plan.light && plan.light.sel); if (snap) [...this.gone].forEach((w) => w.dispose()); // show＝要帶去的東西（燈還沒亮也先捲過去）
+    if (plan.clear) { [...Object.values(this.w), ...this.gone].forEach((w) => w.dispose()); this.w = {}; } // clear：畫面上的先清掉，照第一次出現重新進場
+    if (plan.only) [...this.gone].filter((w) => !w.swapped && !(plan[w.slot] && plan[w.slot].id === w.id)).forEach((w) => w.dispose()); // only：上一個畫面還沒走完的直接收掉（下課那一隻不會出現在書櫃上）
+    if (plan.book && plan.book !== this.bk) { this.bk = plan.book; this.rideBook(); }
+    for (const slot of ['pal', 'me']) {
+      const p = plan[slot]; let w = this.w[slot];
+      if (!p) { if (w) { if (snap) w.dispose(); else w.exit(w.want && w.want.exit || plan.exit); delete this.w[slot]; } continue; }
+      if (w && w.id !== p.id) { // 換人：原本那位走出去，新的自己走進來。我的角色改長相則在原地變身
+        const { pos, goal, moving } = w; if (slot === 'me' || snap) w.dispose(); else if (plan.swap && p.ride) w.dispose(); else if (w.swapped = true) w.exit(p.swapExit || w.want && w.want.exit || plan.exit, p.swapAct);
+        w = null; if (slot === 'me' && pos) { w = this.w.me = new Walker(this, slot, p.id); w.put(pos); w.goal = moving ? null : goal; if (!snap) w.pop(); }
+      }
+      if (!w) { w = [...this.gone].find((x) => x.slot === slot && x.id === p.id); if (w) { this.gone.delete(w); w.goal = null; w.going = false; w.back = true; w.clip(); w.via = null; } this.w[slot] = w || (w = new Walker(this, slot, p.id)); if (plan.swap && slot === 'pal') p.enterDelay = p.enter === 'pop' ? 440 : 900; } // 正要走出去又被叫回來：從那裡轉身，不另外生一隻
+      w.set(p, snap);
+    }
+    this.hold = 0; this.follow();
+  }
+  /* 翻開課本時，夥伴跟書是同一件東西：每一格都量書右緣現在在哪，照點下去那一刻的相對位置、大小放回去，自己不另外移動。
+     書飛起放大 → 封面翻開時看著書頁揮一下手 → 書頁鋪滿，右緣往外推，牠縮回右緣後面 */
+  rideBook() {
+    const w = this.w.pal; if (!w || !w.pos || w.hid || w.moving || !w.want || w.want.exit !== 'book') return; // 離書遠的（書櫃上緣）照一般的 hide：原地縮下去
+    const st = this.el.closest('.stage'), box = (sel) => { const n = st.querySelector(sel); if (!n) return null; const a = st.getBoundingClientRect(), k = a.width / 1440, r = n.getBoundingClientRect(); return { n, R: (r.right - a.left) / k, T: (r.top - a.top) / k, H: r.height / k }; };
+    let B = null; const book = () => { // 書現在的右緣、上緣、高。翻開以後右緣看底下那一頁露出來多少
+      const v = box('.bk-vol'), go = st.querySelector('.bk-open.go'); if (v) B = { R: go && B ? B.R : v.R, T: v.T, H: v.H };
+      const f = go || !v ? box('.pageframe') : null, sh = f && box('.pageframe .sheet'); if (sh) { const m = /inset\(\S+ ([\d.]+)px/.exec(getComputedStyle(f.n).clipPath); B = { ...B, R: Math.max(B.R, Math.min(sh.R, f.R - (m ? +m[1] : 0))) }; }
+      return B;
+    };
+    const b0 = book(); if (!b0) return; const p = w.pos, dx = (p.x - b0.R) / p.h, dy = (p.y - b0.T) / b0.H, side = w.side, t0 = performance.now(), n = ++w.n, H = () => p.h /* 翻開課本全程維持書櫃上的大小，不放大也不縮小 */, ui = this.el;
+    delete this.w.pal; this.gone.add(w); w.want = null; w.hush(); clearTimeout(w.wait); clearTimeout(w.tm); w.hit.style.display = 'none'; w.m.look(null);
+    /* 12-18 乙練：原本書頁鋪開時把牠推到畫面右緣切成半隻、停在那裡講話，再原地縮掉，很卡。
+       改成：書飛起時照舊掛在書右緣揮手 → 書一打開，牠從書後面跳到右下角的前面（整隻都在畫面內）說道別 → 小蹲、往上一跳、掉出畫面下緣 */
+    let step = 0, at = 0; const ok = () => n === w.n && !w.want && this.gone.has(w), popped = !side || t0 - w.out > edgeWave(w.id) * 1000, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const D = { nonnon: 1.25, fern: 1.1, pebble: .9, aki: .9 }[w.id] || 1; // 諾諾慢半拍、大頭阿奇俐落
+    const sayBye = () => { const q = w.pos; w.say.className = 'pal-say left'; w.say.textContent = BOOK_BYE[w.id] || BOOK_BYE.aki; w.say.style.transform = `translate(${(q.x - q.h * .32).toFixed(1)}px, ${(q.y - q.h * .62).toFixed(1)}px)`; w.say.classList.add('on'); };
+    const drop = () => { // 小蹲 → 往上跳一點 → 掉出畫面下緣（重力），話先收
+      w.hush(); const a = w.pos;
+      if (still) { w.box.style.transition = 'opacity .3s'; w.box.style.opacity = '0'; return setTimeout(() => { ui.style.zIndex = ''; w.dispose(); }, 320); }
+      const to = { x: a.x - a.h * .9, y: 900 + a.h * 1.5, h: a.h }; // 12-18 乙練：直直往下移看不出是跳 → 交給走位引擎：蹲、往前躍起、在空中、落出畫面下緣
+      w.m.look(null); w.travel(to, () => { ui.style.zIndex = ''; w.dispose(); });
+    };
+    const f = (now) => {
+      if (!ok()) { ui.style.zIndex = ''; return; } const b = book(), t = now - t0, go = st.querySelector('.bk-open.go') || t > 620;
+      if (step < 2) { const h = H(b); w.put({ x: b.R + dx * h, y: b.T + dy * b.H, h }); } // 書飛起來：黏在書右緣，跟書一起走
+      if (step === 0 && t > 200) { step = 1; if (popped) w.m.play(side ? 'shBookWave' : 'wave', { mood: 'happy' }); } // 一個動作：看書頁＋揮手
+      if (step < 2 && go) { step = 2; at = now; w.side = 0; ui.style.zIndex = '51'; w.m.play('bye', { mood: 'happy' }); } // 12-18 乙練：書打開時不跳出書，就在書頁右下縮小、說再見，再從那裡沉下去
+      if (step === 2 || step === 3) { const h = H(b), k = Math.min(1, (now - at) / 380), e = 1 - (1 - k) ** 3, q = w.pos, sb = box('.pageframe .sheet'), x = Math.min(b.R + dx * h, 1440 - h * .55, sb ? sb.R - h * .5 - 36 : 1e4), /* 整隻站在白紙範圍內、避開圓角，沉下去時整條下緣都是白灰交界 */ y = sb ? Math.min(sb.T + sb.H, 900 - h * .04) : Math.min(b.T + dy * b.H, 900 - h * .04); /* 站在白紙下緣（跟灰底的交界），沉下去時被這條線遮住 */ w.put({ x: q.x + (x - q.x) * e, y: q.y + (y - q.y) * e, h: q.h + (h - q.h) * e }); }
+      if (step === 2 && now - at > 450) { step = 3; at = now; sayBye(); }
+      if (step === 3 && now - at > 1700) { step = 4; w.hush(); if (still) return drop(); return w.sink(() => { ui.style.zIndex = ''; w.dispose(); }); }
+      if (t > 7000) { ui.style.zIndex = ''; return w.dispose(); } requestAnimationFrame(f);
+    }; f(t0);
+  }
+  /* 要點的東西在畫面外（視窗小、要捲動）時先平順捲過去，兩位晚一點出發 */
+  reveal(sel) {
+    if (sel === this.sel) return 0; this.sel = sel; const r = sel && this.resolve({ sel }); if (!r || r.T >= 0 && r.T + r.H <= 900) return 0;
+    const go = () => this.el.closest('.stage').querySelector(sel).scrollIntoView({ block: 'center', behavior: 'smooth' }), w = this.w.pal, on = w && w.pos && !w.hid && !w.off(w.pos) && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (on) { setTimeout(go, 700); return 1260; } go(); return 560; // 畫面上的夥伴先跳下去不見，再捲頁面
+  }
+  follow() { // 每一格：站在東西旁邊的跟著它移；看著對方的跟著轉眼珠
+    for (const w of Object.values(this.w)) {
+      if (w.want && w.want.at.sel && !w.moving) w.set(w.want);
+      const k = w.glance || w.want && w.want.look, o = k && this.w[k], p = o && o.pos;
+      if (p) { const S0 = this.el.getBoundingClientRect(), z = S0.width / 1440; w.m.look(S0.left + p.x * z, S0.top + (p.y - p.h * (k === 'me' ? .3 : .55)) * z); w.looked = true; } else if (w.looked) { w.m.look(null); w.looked = false; }
+    }
+  }
+  /* 燈：light＝{ sel 或 slot（照著 pal／me）, r 半徑 或 w／h 橢圓, dx, dy }。從夥伴身上亮起，跟著牠滑到要點的東西；換目標時滑過去 */
+  lamp(now) {
+    const dt = Math.min(.05, (now - this.last) / 1000 || 0), L = this.plan.light, s = this.light.style, P = this.w.pal; this.last = now;
+    const r = L && (L.slot ? (this.w[L.slot] && this.w[L.slot].pos && (({ x, y, h }) => ({ L: x, T: y - h * .28, W: 0, H: 0 }))(this.w[L.slot].pos)) : this.resolve({ sel: L.sel })), wait = P && P.moving && !P.going && !P.hid, A = this.L; // 夥伴還在抬頭：燈先不動
+    const to = r && { x: r.L + r.W / 2 + (L.dx || 0), y: r.T + r.H / 2 + (L.dy || 0), w: L.w || L.r || r.W / 2 + 34, h: L.h || L.r || r.H / 2 + 34, o: 1 };
+    if (!A) { if (!to || wait) return; const f = P && P.pos && !L.slot ? { x: P.pos.x, y: P.pos.y - P.pos.h * .4, w: 70, h: 70, o: 0 } : to; this.L = { ...f, a: 0 }; return; }
+    if (to && P && !P.going && !wait) this.hit = L.sel; if (to && P && P.going && !wait && !L.slot && this.hit !== L.sel) { const p = P.pos, d = p.h * .5; Object.assign(to, { x: p.x, y: p.y - p.h * .4, w: d, h: d, o: .25 }); } // 還在走：燈照著夥伴，走到了才滑到要點的東西、整圈亮開
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches, e = (tau) => (still ? 1 : 1 - Math.exp(-dt / tau)), was = { ...A };
+    if (to && !wait) for (const k of 'xywho') A[k] += (to[k] - A[k]) * e(to.o < 1 && k !== 'o' ? .09 : .24);
+    A.a += ((to ? 1 : 0) - A.a) * e(to ? .22 : .12); if (!to && A.a < .01) { this.L = null; s.opacity = 0; return; }
+    if (['x', 'y', 'w', 'h', 'o', 'a'].every((k) => Math.abs(A[k] - was[k]) < .004) && this.lit === L) return; this.lit = L;
+    s.setProperty('--lx', A.x.toFixed(1) + 'px'); s.setProperty('--ly', A.y.toFixed(1) + 'px'); s.setProperty('--plw', A.w.toFixed(1) + 'px'); s.setProperty('--plh', A.h.toFixed(1) + 'px'); s.setProperty('--lo', A.o.toFixed(3)); s.opacity = A.a.toFixed(3);
+  }
+  /* 安靜待著（quiet）：每隔幾秒輪流一件小事——互看一下、伸懶腰，其他時候不動 */
+  quiet(now) {
+    const { pal, me } = this.w, ok = (w) => w && w.want && w.want.quiet && !w.moving && !w.side && !w.say.classList.contains('on');
+    if (!pal || !pal.want || !pal.want.quiet || S.cls.live || pal.id !== this.q0id) { this.q0 = now; this.q0id = pal && pal.id; } // 安靜從什麼時候開始算；換了一隻或上課了重算
+    if (!this.poke) { this.poke = true; this.act0 = now; const f = () => { this.act0 = performance.now(); }; addEventListener('pointerdown', f, true); addEventListener('keydown', f, true); } // 最後一次有人動
+    if (pal && pal.id === 'nonnon' && S.s.screen === 'shelf' && !S.s.doze && ok(pal) && !S.cls.live && now - Math.max(this.q0, this.act0) > (window.DOZE_MS || 120000)) { S.s.doze = 'sleep'; refresh(); return; } // 諾諾：放著 2 分鐘沒人動就打瞌睡
+    const F = this.force; if (now < this.calm && !F) return; this.calm = now + 5200 + Math.random() * 3200; if (!ok(pal) || !ok(me)) return;
+    if ((F === 'chat' || (!F && now - this.q0 > 30000 && now > (this.chatAt || 0))) && SHELF_CHAT[pal.id]) { this.force = null; /* 導覽的「閒聊」直接叫出來，挑有小雲、彩虹、太陽的那句 */ // 閒聊：一個動作配一句，說完就停
+      const L = SHELF_CHAT[pal.id], k = this.ci = F === 'chat' && L.some((x) => SKY_ACT.has(x[1])) ? L.findIndex((x, j) => SKY_ACT.has(x[1]) && j > (this.ci ?? -1)) + 1 ? L.findIndex((x, j) => SKY_ACT.has(x[1]) && j > (this.ci ?? -1)) : L.findIndex((x) => SKY_ACT.has(x[1])) : ((this.ci ?? -1) + 1) % L.length, [text, act] = L[k], sat = pal.sat; pal.sat = false;
+      if (act === 'music' && pal.has('music')) { pal.m.play('music'); pal.sat = true; this.calm = now + 9000; } else if (act !== 'idle' && pal.has(act)) pal.m.play(act, { then: 'idle' }); else if (sat) pal.m.play('idle');
+      setTimeout(() => { if (!pal.want || !pal.want.quiet || S.cls.live) return; pal.say.className = 'pal-say left'; pal.say.textContent = text; pal.bubble(); pal.say.classList.add('on'); setTimeout(() => pal.say.textContent === text && pal.hush(), 4200); }, 500);
+      setTimeout(() => { me.glance = 'pal'; }, 700); setTimeout(() => { me.glance = null; }, 3600); this.chatAt = now + 22000 + Math.random() * 8000; return;
+    }
+    const look = (w, to, a, b) => { setTimeout(() => { w.glance = to; }, a); setTimeout(() => { w.glance = null; }, b); }, i = this.qi = F === 'idle' ? 2 : (this.qi ?? -1) + 1, who = i % 4 === 1 ? pal : i % 4 === 3 ? me : null;
+    if (F === 'idle') this.force = null; else if (pal.sat) { pal.sat = false; pal.m.play('idle'); return; } // 坐夠了，站起來（引擎會自己先演 ledgeUp）
+    if (i % 4 === 0 && pal.has('ledgeSit')) { pal.sat = true; pal.m.play('ledgeSit'); look(me, 'pal', 900, 3200); look(pal, 'me', 2600, 4600); this.calm = now + 13000; return; } // ledgeSit：坐在邊線上，腳伸到邊線下面
+    if (i % 4 === 2) { const L = ((PAL_LINES['shelf.idle'] || {}).表情輪播 || {})[pal.id] || [], x = L[Math.floor(Math.random() * L.length)]; // 等上課的空檔：隨機挑一個課堂上沒用到的小動作
+      if (x && pal.has(x.act)) { pal.m.play(x.act, { then: 'idle' }); if (x.ms) setTimeout(() => { if (pal.want && pal.want.quiet && !S.cls.live) pal.m.play((x.act === 'doze' || x.act === 'lie') && pal.has('wake') ? 'wake' : 'idle', { then: 'idle' }); }, x.ms); /* 打瞌睡：睡一下自己醒來 */ look(me, 'pal', 400, 2400); this.calm = now + 6500 + (x.ms || 0); return; } }
+    if (who && who.has('stretch')) { who.m.play('stretch', { then: 'idle' }); look(who === pal ? me : pal, who.slot, 300, 2200); } else { look(pal, 'me', 0, 1900); look(me, 'pal', 420, 2300); }
+  }
+  dispose() { cancelAnimationFrame(this.raf); [...Object.values(this.w), ...this.gone].forEach((w) => w.dispose()); this.w = {}; }
+}
+function PalLayer() {
+  const ref = useRef(), P = useRef();
+  useLayoutEffect(() => { P.current = new PalStage(ref.current); window.PAL_STAGE = P.current; return () => P.current.dispose(); }, []);
+  useLayoutEffect(() => { P.current.apply(palPlan()); S.s.snap = S.s.clear = S.s.swap = false; });
+  return html`<div class=${'pals' + (S.s.screen === 'shelf' || S.s.opening ? ' low' : '') + (S.s.note && S.s.note.peek && !S.cheer ? ' behind' : '')} ref=${ref}></div>`; // low＝書櫃上排在選單和視窗後面；翻書時一直在書後面
+}
+/* 課堂中到下課的構圖（2026-12-16 乙練：角色、它說的話、它講的那件東西是同一組）：角色站在卡片上緣，話在牠旁邊自己的對話框裡（12-17 乙練：不要包在作答視窗或卡片裡）；
+   跟著卡片一起來、一起走；卡片已經在了就從卡片後面跳上來，說完蹲回去。上課沒事時畫面上沒有角色。 */
+/* 阿奇對六種心情、五隻各自的說法在 PAL_END */
+/* 現在兩位該在哪、做什麼。回傳 { pal, me, light, exit }；
+   每一位：id 誰、at 站哪、act 動作、say 說什麼、sayAt 泡泡在哪邊、run 換了就重播、delay 晚幾毫秒出發、enter 第一次從哪邊進來 */
+function palPlan() {
+  const s = S.s, live = s.inClass && S.cls.live, out = { snap: s.snap, clear: s.clear, swap: s.swap };
+  const mk = (a) => Companions.me(a.shape, a.eye);
+  if (s.screen === 'login') return out;
+  const DR = { sel: '[data-pal="draft"]', side: 'foot', fx: .5, h: 400 };
+  if (s.screen === 'pick' && s.pickStep < 3) { // 建立角色：從選到的那一格跳出來，換形狀時在原地變身。重選角色時，夥伴在旁邊陪著
+    if (s.draft.shape) out.me = { id: mk(s.draft), at: DR, act: 'idle', enter: { sel: '.shape-opt.on .comp', side: 'foot', h: 212 }, exit: 'left' };
+    if (s.avatar) out.pal = { id: s.pal || (s.pal = otherPal()), at: { ...DR, dx: 190, h: 250 }, act: 'sit', look: 'me', enter: 'left', exit: 'left' };
+    return out;
+  }
+  if (!s.avatar) return out;
+  const me = out.me = { id: mk(s.avatar), act: 'idle' }, pal = out.pal = { id: s.pal || (s.pal = otherPal()), act: 'idle', enter: 'left' };
+  if (s.screen === 'pick') { // 第一次見面：我的角色先跳到中間，夥伴再從左邊走進來
+    Object.assign(me, { at: { x: 868, y: 660, h: 400 }, act: 'hello', start: 1400, look: 'pal', enter: DR });
+    Object.assign(pal, { at: { x: 572, y: 660, h: 420 }, enterDelay: 800, act: 'hello', say: LN('meet').replace('{名字}', NAMES[ME - 1].slice(1)), sayBig: true, look: 'me' });
+    return out;
+  }
+  if (s.screen === 'shelf' && !s.opening) { // 書櫃：兩位站在書櫃上緣。少移動——能在要點的東西旁邊探出來就探出來，要走最多一次；每次出現說一句現在要做什麼
+    const LEDGE = '[data-pal="ledge"]', ledge = (x) => ({ sel: LEDGE, side: 'top', fx: 0, dx: x, dy: 3, h: 168 }), TAB = '[data-pal="tab-go"]', NOW = '[data-pal="now"]';
+    if (!s.hi || s.hi.id !== pal.id) s.hi = shelfHi(pal.id); // 換了一隻（下課回來、重新登入）：新的那隻先報名字。這裡只認「換了沒」，不負責換
+    Object.assign(me, { at: ledge(1120), enter: 'pop', delay: 140, quiet: true, exit: 'hide', click: () => { S.flags.shelfPoked = true; S.profile = { side: 'student', show: false, pw: null }; }, label: '我的角色，打開個人資料' });
+    Object.assign(pal, { at: ledge(1010), enter: 'pop', enterDelay: 700, quiet: true, exit: 'hide' }, s.hi.text ? { act: s.hi.act, opt: { hold: false }, say: s.hi.text, sayAt: 'left', sayAfter: 500, sayFor: 4800 } : {});
+    out.only = true; if (HINT === 's-buddy') out.light = { slot: 'me', r: 96 };
+    const zz = s.doze && pal.id === 'nonnon' ? s.doze : null; if (s.doze && !zz) s.doze = null;
+    const wake = () => { if (s.doze !== 'sleep') return; s.doze = 'wake'; later(2900, () => { if (s.doze === 'wake') { s.doze = null; if (s.hi) s.hi = { id: s.hi.id }; } }); }; // 醒來後不再重打招呼
+    if (zz === 'sleep' && S.cls.live) wake(); // 老師一上課就醒來，醒完再帶路
+    if (s.doze === 'sleep') { Object.assign(pal, { act: 'doze', then: 'nap', run: 'doze', quiet: false, say: undefined, click: wake, label: '諾諾在打瞌睡，點一下叫醒牠' }); return out; }
+    if (s.doze === 'wake') { Object.assign(pal, { act: 'wake', run: 'wake', quiet: false, say: undefined }); return out; }
+    if (S.cls.live) { // 老師已經上課：原本那一隻繼續帶，不換人。只帶去「進到這堂課的課本」要按的東西——分頁不對先指分頁，對了就到那本書旁邊。其他東西這時不能按（Shelf 的 lock）
+      const goTab = S.cls.mat === 'mine' ? 'mine' : 'textbook', need = (s.bookTab || 'textbook') !== goTab, k = need ? 'tab' : 'now';
+      if (s.leadAt !== S.cls.startAt) { s.leadAt = S.cls.startAt; s.palAt = null; }
+      const lit = () => { if (S.s === s && s.palAt !== k && S.cls.live && s.screen === 'shelf' && !s.opening) { s.palAt = k; refresh(); } }; // 夥伴指到了，那個東西才亮
+      delete me.click; delete me.label; me.quiet = pal.quiet = false; me.look = 'pal'; delete pal.opt; delete pal.sayFor;
+      if (need) Object.assign(pal, { at: { sel: TAB, side: goTab === 'mine' ? 'right' : 'left', dx: goTab === 'mine' ? 78 : -78, ysel: TAB, dy: 74, h: 168 }, act: goTab === 'mine' ? 'pointL' : 'point', say: LN(goTab === 'mine' ? 'shelf.tabMine' : 'shelf.tab'), sayAt: 'left', sayAfter: 450, onarrive: lit }); // 沿著上緣走到分頁旁邊指著
+      else Object.assign(pal, { at: { sel: NOW, side: 'right', dy: 2, h: 220, peek: 1 }, warp: true, delay: goTab === 'mine' ? 160 : 0, act: 'edgeR', say: LN(goTab === 'mine' ? 'shelf.liveMine' : 'shelf.live'), sayAt: 'right', sayAfter: 2000, exit: 'book', onarrive: () => later(1150, lit) }); // 書在下面：頁面捲過去，牠從那本書後面探出頭
+      out.show = need ? TAB : NOW; if (s.palAt === k) out.light = need ? { sel: TAB, w: 92, h: 52 } : { sel: NOW };
+    }
+    return out;
+  }
+  if (s.opening && s.opening.x != null) return { exit: 'hide', book: s.opening }; // 課本打開：在書旁邊的黏著書一起走（PalStage.rideBook），在書櫃上緣的原地縮下去
+  if (s.screen === 'end') { // 下課（12-17 乙練：太複雜 → 只有原本帶領的那一隻＋我的角色）：牠走進來問心情 → 依回答回一句 → 揮手道別；按「回書櫃」才走出去
+    const e = s.end || {}, T = PAL_END[pal.id], m = s.mood, R = m && PAL_REACT[m], G = { y: 500 };
+    Object.assign(pal, { at: { x: 606, ...G, h: 262 }, enter: 'left', exit: 'left', act: ASK_ACT[pal.id] || 'wave', run: 'ask', say: T.ask, sayAt: 'left', sayBig: true }); Object.assign(me, { at: { x: 800, ...G, h: 250 }, enter: 'right', exit: 'right', delay: 140, act: pal.id === 'nonnon' ? 'stretch' : 'idle', run: 'ask', start: 500 });
+    if (m) { Object.assign(pal, { act: (T.act || {})[m] || R.act, run: m + (e.n || ''), mood: R.mood || null, say: T[m] }); Object.assign(me, { act: R.me, run: m + (e.n || ''), start: 0 }); if (m === 'sad' || m === 'tired') pal.at.x = 632; } // 累了、不開心：靠過來一點
+    if (e.said) { const k = e.k || 0, f = endIdleAt(pal.id, k), f0 = k > 1 && endIdleAt(pal.id, k - 1), A = f && f.act || f0 && f0.out; Object.assign(pal, { act: A || (k ? 'idle' : 'bye'), run: A ? A + k : k ? 'idle' : 'bye', mood: A ? null : f, say: k ? null : T.bye }); Object.assign(me, { act: 'bye', run: 'bye', start: 0 }); }
+    if (s.end && !e.gone) { // 點夥伴：說一句（PAL_END 的 tap）。連點咪寶 3 下（每下間隔 2.5 秒內）就鬧脾氣
+      Object.assign(pal, { label: `點${NAMES5[pal.id]}`, click: () => { const q = s.end, t = Date.now(), p = q.tap; const k = p && t - p.t < 2500 && p.k < 3 ? p.k + 1 : 1; q.tap = { n: (p ? p.n : 0) + 1, k, t }; } });
+      const p = e.tap; if (p) { const tease = pal.id === 'mimo' && p.k >= 3, L = pal.id === 'mimo' ? T.tap.slice(0, 2) : T.tap; const x = tease ? T.tap[2] : L[(p.n - 1) % L.length], xt = typeof x === 'string' ? x : x.話; Object.assign(pal, { act: tease ? 'sulk' : (x && x.動作) || TAP_ACT[pal.id] || 'wave', run: 'tap' + p.n, mood: null, say: xt, sayFor: 3600 }); /* 某一句可以有自己的動作 */ }
+    }
+    if (e.gone) { delete out.pal; delete out.me; } // 兩位各自走出去，再換到書櫃
+    return out;
+  }
+  /* 以下都在課本畫面：各司其職，一次一件事。沒事就不放人 */
+  const meId = me.id, c = s.cast, n = s.note; delete out.pal; delete out.me;
+  if (!live) { // 先翻開課本、老師還沒上課：沒有角色。老師開始上課：阿奇跟著「加入課堂」一起從下面上來
+    if (s.invite) out.pal = { id: pal.id, ride: true, exit: 'none', at: { sel: '[data-pal="join"]', side: 'left', dx: JOIN_DX[pal.id] || -104, dy: 4, h: 250 }, act: 'point', say: PAL_JOIN[pal.id] }; // 原本帶領的那一隻指著按鈕，不換阿奇
+    return out;
+  }
+  if (S.cheer && S.cheer.d > 0) return out; // 全班加分：只有全班的角色，我的角色也在隊伍裡（畫在 Cheer）
+  const on = (sel, dx, h) => ({ sel, side: 'top', fx: 0, dx, dy: 3, h });
+  if (n) { // 右上角的通知卡
+    const N = { ride: true, exit: 'none' }, A = (dx, h) => on('[data-pal="note"]', dx, h), H = 120;
+    if (n.kind === 'plus') { // 大頭：擊掌 → 點頭（clapNod 一個動作演完，跟我的角色同一刻碰到）
+      const act = !n.step ? { act: 'idle' } : n.nod ? { act: 'nod', run: n.id + n.nod } : { act: 'clapNod', run: n.id, say: LN('bonus') }, M = Companions.meet('pebble', H, meId, H * .94);
+      delete act.say; const B = n.peek ? (dx, h) => ({ sel: '[data-pal="note"]', side: 'top', fx: .5, dx: dx - 100, dy: h * (h < 118 ? .08 : .34), h }) /* 我的角色比較矮，露出眼睛 */ : (dx, h) => ({ sel: '[data-pal="note"]', side: 'foot', fx: 0, dx, dy: -16, h }); // C：右半邊從卡片後面探頭，身體下半截藏在卡片後 // 站進卡片左邊，腳踩在卡片底部上方
+      out.pal = { ...N, id: 'pebble', at: B(64 - M.dx, H), ...act }; out.me = { ...N, id: meId, at: B(64, H * .94), act: !n.step ? 'idle' : n.nod ? 'pop' : 'highfive', run: n.step ? n.id + (n.nod || 0) : 0, opt: n.nod ? {} : { lift: M.lift } };
+    } else { // 一張卡只站一隻：抽到你小芬（跟老師端同一句）、派題阿奇、加油咪寶、送出後諾諾
+      out.pal = { ...N, id: { drawn: 'fern', new: 'aki', cheer: 'mimo', sent: 'nonnon' }[n.kind], at: n.peek ? { sel: '[data-pal="note"]', side: 'top', fx: .5, dx: 10, dy: H * ({ aki: .36, nonnon: .1, pebble: .3, mimo: .32, fern: .3 }[{ drawn: 'fern', new: 'aki', cheer: 'mimo', sent: 'nonnon' }[n.kind]] || .3), h: H } : S.flags.noteIn ? { sel: '[data-pal="note"]', side: 'foot', fx: 0, dx: 86, dy: -14, h: H } : A(84, H), act: { drawn: LOT_SAY[n.lot || 0].act, new: 'wave', cheer: 'fist', sent: 'wait' }[n.kind], run: n.id, start: n.kind === 'sent' ? 0 : 420, say: null };
+    }
+    return out;
+  }
+  if (c && c.phase && ['choice', 'text', 'voice', 'result'].includes(s.modal)) { // 站在作答視窗上緣
+    const W = { ride: true, exit: s.dlgOut ? 'none' : 'under', enter: c.ride ? null : 'under' }, A = (dx, h) => on('.ans-dlg', dx, h), go = (id, act, o) => { out.pal = { ...W, id, cut: true, at: { ...A(CAST_DX[id] || 108, 218), dy: 218 * ({ aki: .2, nonnon: .1, pebble: .3, mimo: .32, fern: .46 }[id] || .3) } /* 每隻露出頭和眼睛就好；諾諾本來就矮 */, act, run: c.id, delay: c.ride ? 0 : 450, say: c.say, sayAt: 'right', ...o }; }; // 前一隻先蹲回去，這一隻再上來
+    if (c.phase === 'new') go('aki', 'wave', { start: 450 });
+    if (c.phase === 'cheer') go('mimo', 'fist');
+    if (c.phase === 'right') go('aki', 'right', { start: 450 });
+    if (c.phase === 'wrong') go('fern', 'fist', { start: 450 });
+    if (c.phase === 'sent') go('nonnon', 'wait', c.wow ? { mood: 'surprise', say: null } : { sayFor: 7000 }); // 只有諾諾；說完就安靜陪著
+  }
+  return out;
+}
+/* 這位學生這一題送出了沒 */
+const sentMine = (t) => !!(t && (t.answers[ME] || t.texts[ME] || (t.voices && t.voices[ME]) || t.subs[ME]));
+/* 倒數進入最後 30 秒（總長要超過 30 秒、沒有暫停、還沒結束）。一律讀 S.timer，不另外計時 */
+const last30 = () => { const T = S.timer; return !!T && !T.done && !T.paused && T.total > 30 && timeLeft() <= 30; };
+/* 最後 30 秒、有派題、還沒送出 → 咪寶來加油。計時那邊讀這一個：回傳 true 時咪寶不另外說「剩 30 秒囉」，同一刻只出一次咪寶 */
+function needCheer() { const t = S.task; return !!(S.s.inClass && S.cls.live && t && t.status === 'collecting' && !sentMine(t) && last30()); }
+/* 沒設作答時間：停在同一題滿 1 分鐘還沒送出，也算 */
+const stuck60 = () => { const t = S.task; return !!(S.s.inClass && S.cls.live && t && t.status === 'collecting' && !t.limit && !sentMine(t) && Date.now() - t.at >= 60000); };
+function tickCheer() { if (S.task && !S.task.cheered && (needCheer() || stuck60())) { S.task.cheered = true; cast('cheer'); } } // 每題只來一次
+/* 作答流程裡誰什麼時候出來（同一刻只有一隻）：new 有新題目＝阿奇；cheer 剩 30 秒或停 1 分鐘還沒送出＝咪寶；sent 送出後陪著等到老師結束作答＝諾諾；right 答對＝阿奇；wrong 答錯＝小芬。
+   有作答視窗就站在視窗上緣；沒有視窗（手寫題、視窗縮小、錄音送出後）就跟著右上角的通知卡 */
+const CAST_MS = { new: 3600, cheer: 3600, right: 4600, wrong: 4400 }, CAST_DX = { aki: 108, mimo: 120, nonnon: 118, fern: 124 };
+function cast(phase, o = {}) {
+  const s = S.s, id = Date.now() + Math.random(), win = !s.dlgOut && ['choice', 'text', 'voice', 'result'].includes(s.modal);
+  if (!phase) { s.cast = null; return; }
+  if (!win) { s.cast = null; return showNote(phase, { new: 4200, cheer: 3800, sent: 3600 }[phase]); }
+  s.cast = { phase, id, say: castSay(phase), ...o }; const ms = CAST_MS[phase];
+  if (ms) later(ms, () => { if (s.cast && s.cast.id === id) s.cast = null; });
+}
+const castOut = () => { S.s.cast = null; };
+/* 作答流程裡夥伴說的話（出來那一刻決定，演到一半不換句） */
+const NEW_SAY = LN('task.new');
+const cheerReady = (t) => !!(t && t.type === 'choice' && S.s.sel && !sentMine(t)); // 選好了還沒送出
+const castSay = (k) => { const t = S.task; return { new: (S.s.modal && NEW_SAY[t && t.type]) || NEW_SAY.其他, cheer: LN(cheerReady(t) ? 'task.cheerReady' : 'task.cheer'), sent: LN('task.sent'), right: LN('task.right'), wrong: LN('task.wrong') }[k]; };
+/* 夥伴這句話講的是哪裡，哪裡就亮起（照 .hint 的亮法，不加框）：新題目→選項或輸入的地方，加油→送出鈕 */
+const castLit = (k) => { const c = S.s.cast, t = S.task; return c && ((k === 'in' && c.phase === 'new') || (k === 'send' && c.phase === 'cheer' && cheerReady(t))) ? (k === 'in' ? ' lit' : ' hint lit') : ''; };
+/* 收起作答視窗：視窗和站在上面的角色一起往下退場，退完才真的關掉。keep＝縮小，打開時角色還在 */
+function dropModal(keep) {
+  const s = S.s, m = s.modal; if (!m || s.dlgOut) return; s.dlgOut = true;
+  later(320, () => { if (!s.dlgOut) return; s.dlgOut = false; if (s.modal === m) s.modal = null; if (keep && s.cast && s.cast.phase === 'sent') s.cast.ride = true; else s.cast = null; });
+}
+/* 右上角的通知卡：卡片帶著角色一起滑下來，演完一起滑上去。一次一張，後面的排隊 */
+const NOTE_OUT = 340;
+function showNote(kind, ms, o = {}) {
+  const s = S.s, n = { kind, ms, id: Date.now() + Math.random(), peek: true, ...o }; // 每張通知卡的夥伴都從卡片後面探頭（12-18 乙練）
+  if (s.note) { s.noteNext = n; if (!s.note.out) dropNote(); return n; }
+  const wait = s.cast || s.dlgOut ? 420 : 0; s.cast = null; later(wait, () => { if (s !== S.s || !s.inClass || (S.cheer && kind === 'plus')) return; if (s.note) { s.noteNext = n; return; } s.note = n; n.run && n.run(); later(n.ms, () => { if (s.note === n && !n.out && !(n.until > Date.now())) dropNote(); }); }); return n; // 視窗上的阿奇先蹲回去
+}
+function dropNote() {
+  const s = S.s, n = s.note; if (!n || n.out) return; n.out = true;
+  later(NOTE_OUT, () => { if (s.note !== n) return; s.note = null; const x = s.noteNext; s.noteNext = null; if (x) showNote(x.kind, x.ms, x); });
+}
+/* 個人加分：卡片帶著兩位滑下來 → 擊掌，碰到的那一刻「+1」彈一下 → 大頭點頭說一句（站位、跳多高由 Companions.meet 算，兩位同一刻開始） */
+function fiveMe(d) {
+  const s = S.s, n = s.note, q = s.noteNext, T = 3400;
+  if (n && n.kind === 'plus' && !n.out) { // 卡片還在：數字往上加、+N 再跳一下，擊掌演完以後大頭再點一次頭；從最後一次加分算起照常時間收
+    n.d += d; n.again = (n.again || 0) + 1; if (n.step && Date.now() - n.t1 > 1900) { n.nod = n.again; n.quick = true; }
+    n.until = Date.now() + T; later(T, () => { if (s.note === n && !n.out && Date.now() >= n.until - 40) dropNote(); }); return;
+  }
+  if (q && q.kind === 'plus') { q.d += d; return; } // 上一張正在收（例如「抽到你」）：併進等著出場的那一張
+  showNote('plus', 5200, { d, step: 0, peek: true, hit: Companions.actsOf('pebble').clapNod.hit, run() { later(600, () => { this.step = 1; this.t1 = Date.now(); }); } });
+}
+function drawnMe(lot = nextLotSay()) { showNote('drawn', 5000, { lot, peek: true }); }
+function NoteCard() {
+  const n = S.s.note; if (!n || S.cheer) return null;
+  const t = S.task, side = S.s.pop === 'supp' && !locked(), r = side ? (S.timer ? 470 : 356) : answeringPaper() && !S.s.paperHidden ? 190 : 40; // 讓開補充資源面板、往左讓的計時器、紙本的按鈕
+  const main = { plus: '老師幫你加分了！', drawn: '老師抽到你囉！', new: '畫好以後，按「送出畫面」', cheer: '還沒送出答案', sent: '已送出答案' }[n.kind]; // 卡片只放平台的訊息，夥伴的話在牠旁邊
+  const sub = n.kind === 'drawn' ? LOT_SAY[n.lot || 0].say : n.kind === 'plus' ? (n.step ? '我覺得你做得很好！' : '') : castSay(n.kind); // 夥伴的話放在卡片第二行
+  return html`<div class=${'note-card k-' + n.kind + (n.kind !== 'plus' && !n.peek && S.flags.noteIn ? ' inb' : '') + (n.peek ? ' peek' : '') + (n.out ? ' out' : '')} key=${n.id} data-pal="note" role="status" style=${{ right: r + 'px', '--hit': (n.quick ? 0 : n.hit || 0) + 's' }}>
+    ${n.kind === 'plus' && html`<b key=${'n' + (n.step ? n.again || 0 : 0)} class=${'nc-n' + (n.step ? ' go' : '')}>+${n.d}</b>`}<p>${main}${sub ? html`<small class="nc-sub" key=${sub}>${sub}</small>` : n.kind === 'plus' ? html`<small class="nc-sub" style="visibility:hidden">我覺得你做得很好！</small>` : ''}</p></div>`;
+}
+function meet() { const s = S.s; s.pickStep = 3; s.pal = PAL_PICK || otherPal(s.pal); later(9000, () => { if (s === S.s && s.screen === 'pick' && s.pickStep === 3) leavePick(); }); }
+/* ───────── 學習夥伴這一章：照 FigJam 有火的流程，一格一個情境，點了就跳到那一刻 ───────── */
+const SEEN = {};
+const asLive = (fn, ms = 500) => () => { ensureLive(); S.toasts = { teacher: [], student: [], admin: [] }; S.t.pop = null; if (fn) later(ms, fn); };
+const asTask = (fn, ms = 900) => asLive(() => { sendTask('choice', { n: 4, q: '北極星在哪一個星座裡？' }); S.toasts.teacher = []; castOut(); if (fn) later(ms, fn); }, 60);
+const asAnswer = (letter) => asTask(() => { S.s.sel = letter; S.task.answers[ME] = letter; closeAnswer(); S.s.cast = null; later(900, () => reveal('B')); }, 300);
+const SCENES = [
+  { g: '進入平台', k: 'create', side: 'student', t: '建立自己的角色', d: '選形狀、選眼睛，選好跳到中間見面', run: () => { const s = S.s; s.avatar = null; s.screen = 'pick'; s.pickStep = 1; s.draft = { shape: null, eye: 'big' }; later(1000, () => { s.draft.shape = 'cyan'; }); later(3200, () => { s.draft.shape = 'pink'; }); later(4400, () => { s.pickStep = 2; }); later(5400, () => { s.draft.eye = 'happy'; }); later(6900, finishPick); } },
+  { k: 'meet', side: 'student', t: '第一次見面', d: '隨機一隻從旁邊走進來打招呼', run: () => { ensureSetup(); S.s.snap = false; S.s.screen = 'pick'; meet(); } },
+  { k: 'shelf', side: 'student', t: '書櫃：老師還沒上課', d: '兩位在書櫃上緣出現，夥伴說一句現在可以做什麼；點我的角色看個人資料', run: () => { ensureSetup(); S.s.snap = false; S.s.clear = true; } },
+  { k: 'chat', side: 'student', t: '書櫃：閒聊', d: '安靜 30 秒後夥伴開口聊一句（這裡直接開始）。咪寶說到雲、彩虹會冒出小雲和小彩虹，小芬說曬太陽會升起小太陽', run: () => { ensureSetup(); S.s.snap = false; S.s.clear = true; later(3000, () => { const st = window.PAL_STAGE; if (st) st.force = 'chat'; }); } },
+  { k: 'idlemove', side: 'student', t: '書櫃：等上課的小動作', d: '沒說話時偶爾自己動一下，每次隨機挑一個；打瞌睡、趴著會自己起來', run: () => { ensureSetup(); S.s.snap = false; S.s.clear = true; later(6000, () => { const st = window.PAL_STAGE; if (st) { st.force = 'idle'; st.chatAt = performance.now() + 60000; } }); } },
+  { k: 'doze', side: 'student', t: '書櫃：諾諾打瞌睡', d: '放著 2 分鐘沒人動，諾諾會打瞌睡（這裡直接開始）；點一下叫醒牠', run: () => { ensureSetup(); S.s.snap = false; S.s.clear = true; S.s.pal = 'nonnon'; later(2200, () => { S.s.doze = 'sleep'; refresh(); }); } },
+  { k: 'live', side: 'student', t: '書櫃：老師已上課', d: '原本那一隻繼續帶：頁面捲到這堂課的課本，牠從書旁邊探出頭說「打開課本吧」。其他東西這時不能按', run: () => { ensureSetup(); S.s.hi = { id: S.s.pal || (S.s.pal = otherPal()) }; openBook(); later(1600, () => startClass({ cid: '501', subj: '自然', mode: 'free' })); } },
+  { k: 'mine', side: 'student', t: '書櫃：這堂課用自編教材', d: '先走到「自編教材」旁邊指著，分頁亮起；點了就從那本書後面探出來', run: () => { ensureSetup(); S.s.hi = { id: S.s.pal || (S.s.pal = otherPal()) }; openBook(); later(1600, () => startClass({ cid: '501', subj: '自然', mode: 'free', mat: 'mine' })); } },
+  { g: '課堂事件', k: 'lottery', side: 'teacher', t: '抽籤', d: '座號停下來，小芬從面板右邊探頭說一句鼓勵的話就縮回去；老師每按一次 +1，抽到的人跳一下、小芬再探出來稱讚，學生端跳加分卡', run: asLive(() => { S.lot = null; S.t.pop = 'lottery'; later(700, () => rollLottery(ME)); }, 60) },
+  { k: 'bonus', side: 'student', t: '個人加分', d: '大頭跟我的角色從卡片後面探頭擊掌，再點頭認可', run: asLive(() => bonus(ME, 1)) },
+  { k: 'class', side: 'student', t: '全班加分', d: '全班的角色一起歡呼', run: asLive(() => classBonus(1)) },
+  { k: 'timer', side: 'student', t: '計時', d: '平常只有計時器，咪寶在剩 30 秒、時間到各出來說一句', run: asLive(() => startTimer(34), 60) },
+  { g: '派題與作答', k: 'task', side: 'student', t: '老師派題', d: '阿奇揮手說有新題目，講完就走', run: asLive(() => sendTask('choice', { n: 4, q: '北極星在哪一個星座裡？' })) },
+  { k: 'hard', side: 'student', t: '快到時間還沒作答', d: '作答時間剩 30 秒還沒送出，咪寶來加油', run: asTask(() => { const t = S.task; t.limit = 33; startTimer(33); S.timer.taskId = t.id; }, 300) },
+  { k: 'stay', side: 'student', t: '停了 1 分鐘還沒送出', d: '沒設作答時間：示範從第 57 秒開始', run: asTask(() => { S.task.at = Date.now() - 57000; }, 300) },
+  { k: 'sent', side: 'student', t: '送出後等待', d: '諾諾坐下來，陪你慢慢等老師', run: asTask(() => { S.s.sel = 'B'; answerChoice('B'); }) },
+  { k: 'closed', side: 'student', t: '老師結束作答', d: '老師開始講解，諾諾就離開', run: asTask(() => { S.s.sel = 'B'; answerChoice('B'); later(3200, closeAnswer); }) },
+  { k: 'right', side: 'student', t: '公布答案：答對', d: '阿奇開心跳起來', run: asAnswer('B') },
+  { k: 'wrong', side: 'student', t: '公布答案：答錯', d: '小芬說沒關係，請你聽老師怎麼說', run: asAnswer('C') },
+  { g: '下課', k: 'end', side: 'student', t: '下課', d: '上課前那一隻走進來問心情、回一句、揮手道別；按「回書櫃」才換一隻。下面可以切換六種心情', run: asLive(() => { S.session.scores[ME] = 1; endClass(); }) },
+  { k: 'tap', side: 'student', t: '下課：點夥伴', d: '回完心情後點夥伴，每點一下換一句；咪寶連點 3 下會鬧脾氣', run: asLive(() => { S.session.scores[ME] = 1; endClass(); later(3800, () => pickMood('okay')); }) },
+];
+const sceneOf = (k) => SCENES.find((x) => x.k === k);
+function runScene(k) {
+  const sc = sceneOf(k), av = S.s.avatar, { view, guide } = S, last = S.s.pal;
+  timers.forEach(clearTimeout); timers = []; S = fresh(view);
+  Object.assign(S, { chapter: PALS, scene: k, sid: Date.now(), guide, view: ['split', sc.side].includes(view) ? view : 'split' });
+  S.s.avatar = av; S.s.pal = PAL_PICK || last; S.s.snap = true; SEEN[k] = 1; sc.run();
+}
+function PalGuide() {
+  const ch = CHAPTERS[PALS - 1], i = SCENES.findIndex((x) => x.k === S.scene);
+  return html`<aside class="guide" aria-label="流程導覽">
+    <div><h2>${ch.title}</h2><p class="lede">第一次見面隨機一隻，帶你到書櫃。上課沒事時畫面上沒有角色，派題、加分、抽籤、計時提醒才進來，講完就走。下課時同一隻回來問心情，回書櫃後換一隻。</p></div>
+    <${PalSwitch} />
+    <div class="scenes">${SCENES.map((x, n) => html`${x.g && html`<h3>${x.g}</h3>`}<button class=${'scn' + (S.scene === x.k ? ' on' : '')} aria-pressed=${S.scene === x.k} onClick=${act(() => runScene(x.k))}>
+      <span class="dot">${S.scene === x.k ? html`<${Icon} n="rotate-ccw" s=${13} />` : n + 1}</span><span><b>${x.t}</b><small>${x.d}</small></span></button>`)}</div>
+    <${MoodTry} />
+    <button class="mini-primary scn-next" onClick=${act(() => runScene(SCENES[(i + 1) % SCENES.length].k))}>${i + 1 < SCENES.length ? '下一個情境' : '回到第一個'}<${Icon} n="arrow-right" s=${12} /></button>
+    <p class="foot">再點一次同一格會重播。畫面都能操作，例如作答視窗的「送出」。</p>
+  </aside>`;
+}
+/* 展示用：換一隻夥伴看看。只放在導覽這一欄，學生畫面不會有。選過以後，第一次見面、重播情境都用這一隻；下課回書櫃照樣會換另一隻 */
+let PAL_PICK = null;
+function setPal(id) {
+  const s = S.s; PAL_PICK = id; if (s.pal === id) return; s.pal = id; s.swap = true;
+  if (s.screen === 'shelf' && s.hi && !s.hi.text) s.hi = { id }; // 情境一開始刻意不打招呼的，換了也不打
+}
+function PalSwitch() {
+  return html`<div class="demo-set"><h3 id="palsw">換夥伴看看</h3><div class="palsw" role="group" aria-labelledby="palsw">${FIVE.map((id) => html`<button class=${'palsw-b' + (S.s.pal === id ? ' on' : '')} aria-pressed=${S.s.pal === id} key=${id} onClick=${act(() => setPal(id))}>
+    <span class="palsw-h" aria-hidden="true"><${Actor} who=${id} size=${62} act="rest" /></span>${NAMES5[id]}</button>`)}</div></div>`;
+}
+/* 學生第一次登入：建立自己的角色——選形狀，再選一雙眼睛；建好後隨機一隻學習夥伴來打招呼（2026-12-15 照 FigJam） */
 function Pick() {
   const s = S.s, d = s.draft; const hint = useHint();
-  const shape = d.shape, P = shape && PERSONA[shape], E = EYES.find((e) => e.id === d.eye) || EYES[0];
-  return html`<div class="pick">
-    <div class="l">
+  const shape = d.shape, met = s.pickStep === 3, one = s.pickStep === 1;
+  return html`<div class=${'pick' + (met ? ' met' : '')}>
+    ${met && html`<button class=${'btn meet-go ' + hint('s-meet-go')} onClick=${act(leavePick)}>去書櫃<${Icon} n="arrow-right" s=${18} /></button>`}
+    <div class="l" inert=${met}>
       <div class="logo"><${Pebble} size=${44} /><div><div class="t1" style="font-size:20px">數位教科書</div></div></div>
-      <span class="stepno">第一次來 · ${s.pickStep} / 2</span>
-      <h1>${s.pickStep === 1 ? '選一位學習夥伴' : `幫${SH[shape || 'pink'].name}選一雙眼睛`}</h1>
-      <p>${s.pickStep === 1 ? '每個形狀天生有自己的個性。點右邊的形狀認識牠們。' : '眼睛決定它看起來的樣子，但不會改變它是誰。'}</p>
-      <div class="you">${!shape ? html`<span class="muted">點右邊的形狀，看看牠是怎樣的夥伴 →</span>`
-        : s.pickStep === 1 ? html`<${Companion} shape=${shape} eye="big" box=${140} key=${shape} cls="jump" /><div class="persona"><b>${SH[shape].name}</b><span class="tag">${P.tag}</span><small>${P.core}・${P.style}</small><q>${P.quote}</q></div>`
-        : html`<${Companion} shape=${shape} eye=${d.eye} box=${140} key=${d.eye} cls="jump" /><div class="persona"><b>${SH[shape].name} × ${E.name}</b><small>原廠個性：${P.core}</small><span class="tag">${E.desc}</span></div>`}</div>
-      <div class="acts">${s.pickStep === 1
-        ? html`<button class=${'btn ' + hint('s-shape-next')} disabled=${!shape} onClick=${act(() => { s.pickStep = 2; })}>${shape ? `和${SH[shape].name}一起出發` : '下一步：選眼睛'}<${Icon} n="arrow-right" s=${18} /></button>`
-        : html`<button class="btn sec" onClick=${act(() => { s.pickStep = 1; })}>上一步</button><button class=${'btn ' + hint('s-pick-done')} onClick=${act(finishPick)}>完成，去書櫃</button>`}</div>
+      <span class="stepno">${s.avatar ? '換我的角色' : '第一次來'} · ${s.pickStep} / 2</span>
+      <h1>${one ? '建立自己的角色' : '選一雙眼睛'}</h1>
+      <p>${one ? '先選一個形狀。' : '選好就完成了，之後在頭像選單可以再換。'}</p>
+      <div class="you" data-pal="draft"></div>
+      <div class="acts">${one
+        ? html`<button class=${'btn ' + hint('s-shape-next')} disabled=${!shape} onClick=${act(() => { s.pickStep = 2; })}>下一步：選眼睛<${Icon} n="arrow-right" s=${18} /></button>`
+        : html`<button class="btn sec" onClick=${act(() => { s.pickStep = 1; })}>上一步</button><button class=${'btn ' + hint('s-pick-done')} onClick=${act(finishPick)}>完成</button>`}</div>
     </div>
-    <div class="r">${s.pickStep === 1
-      ? html`<div class="shape-grid">${ORDER.map((k) => html`<button class=${'shape-opt' + (shape === k ? ' on' : '') + ' ' + (k === 'pink' ? hint('s-shape') : '')} onClick=${act(() => { d.shape = k; })}><${Companion} shape=${k} eye="big" box=${96} cls="" />${SH[k].name}<small>${PERSONA[k].core}</small></button>`)}</div>`
-      : html`<div class="eye-grid">${EYES.map((e) => html`<button class=${'eye-opt' + (d.eye === e.id ? ' on' : '') + ' ' + (e.id === 'happy' ? hint('s-eye') : '')} onClick=${act(() => { d.eye = e.id; })}><${Companion} shape=${shape || 'pink'} eye=${e.id} box=${70} cls="" /><b>${e.name}</b></button>`)}</div>`}</div>
+    <div class="r" inert=${met}>${one
+      ? html`<div class="shape-grid">${ORDER.map((k, i) => html`<button class=${'shape-opt' + (shape === k ? ' on' : '') + ' ' + (k === 'pink' ? hint('s-shape') : '')} aria-label=${`形狀 ${i + 1}`} aria-pressed=${shape === k} onClick=${act(() => { d.shape = k; })}><${Companion} shape=${k} eye="big" box=${108} cls="" /></button>`)}</div>`
+      : html`<div class="eye-grid">${EYES.map((e) => html`<button class=${'eye-opt' + (d.eye === e.id ? ' on' : '') + ' ' + (e.id === 'happy' ? hint('s-eye') : '')} aria-pressed=${d.eye === e.id} onClick=${act(() => { d.eye = e.id; })}><${Companion} shape=${shape || 'pink'} eye=${e.id} box=${70} cls="" /><b>${e.name}</b></button>`)}</div>`}</div>
   </div>`;
 }
 
@@ -1803,7 +2437,7 @@ function TeacherApp() {
   return html`<div class=${'reader' + (BAR !== 'top' ? ' bar-' + BAR : '') + (BAR === 'toolbox' && live && t.barOpen ? ' cb-open' : '')}>
     <${Rail} side="teacher" />
     ${BAR === 'toolbox' || BAR === 'rail' ? (live && S.t.barOpen && html`<${ClassBar} />`) : BAR !== 'top' && (live ? html`<${ClassBar} />` : html`<div class=${'class-bar ' + BAR}>${PAGER_POS === 'capsule' && html`<${HPager} /><span class="cb-sep"></span>`}<button class=${'btn ' + hint('t-start')} onClick=${act(openStart)}>開始上課</button></div>`)}
-    ${BAR !== 'top' && S.timer && t.pop !== 'timer' && html`<div class="timer-pin" title="按住拖曳" style=${t.timerPos ? { left: t.timerPos.x + 'px', top: t.timerPos.y + 'px' } : null} onPointerDown=${dragPin}><${TimerPop} pinned /></div>`}
+    ${BAR !== 'top' && S.timer && t.pop !== 'timer' && html`<div class=${'timer-pin' + (t.pop && t.pop !== 'supp' ? ' away' : '')} title="按住拖曳" style=${t.timerPos ? { left: t.timerPos.x + 'px', top: t.timerPos.y + 'px' } : null} onPointerDown=${dragPin}><${TimerPop} pinned /></div>`}
     <div class="topbar" style=${BAR !== 'top' ? { display: 'none' } : null}>
       ${live ? html`<span class="title">${S.cls.cid}</span>
         <button class=${'pill ' + hint('t-roster')} style="cursor:pointer;border:0" onClick=${act(() => { t.pop = t.pop === 'roster' ? null : 'roster'; t.scoreMode = 'plus'; S.flags.rosterSeen = true; S.flags.scoreOpened = true; })}><i class="live-dot"></i>上課中<span style="color:var(--line)">｜</span><${Icon} n="users" s=${16} /><b style="font-variant-numeric:tabular-nums">${S.cls.joined.length}</b><span style="color:var(--text-2)">/ ${present().length + ABSENT.length}</span><${Icon} n="chevron-down" s=${14} /></button>
@@ -1914,19 +2548,37 @@ function StartDialog() {
     </div>
   </div>`;
 }
-/* 全班加分：幾何形狀撒花加一句「全班加分！」，不放全班的形狀夥伴（乙練 2026-10-22：比較乾淨）
-   全班扣分：同一套，但形狀是灰的、少一點、慢慢往下沉，標籤是淡紅底「全班扣 1 分」 */
+/* 全班加分：到課的人全部出來分排跳，A-KI 在旁邊，幾何形狀撒花（2026-12-15 照 FigJam，取代只放 9 位）
+   全班扣分：不放角色，只有雨和「全班扣 1 分」 */
 const CONF_C = ['#F0FF62', '#FF854A', '#F3C11B', '#00A36E', '#FF87C7', '#03C5E9', '#7F6CDF'];
 const CONF_S = ['c', 'sq', 'tri', 'peb'];
-function Cheer() {
+/* 全班裡的一位。學生畫面上自己站在前排正中間 */
+/* 全班歡呼很卡（12-18）：30 個角色各自跑動作程式太重。只有自己的角色真的演歡呼；其他同學用畫好的靜態圖＋CSS 跳，畫一次就存起來重複用 */
+const KID_SVG = new Map();
+function kidSvg(seat, size) {
+  const a = avatarOf(seat), id = Companions.me(a.shape, a.eye), k = id + '|' + size; if (KID_SVG.has(k)) return KID_SVG.get(k);
+  const el = document.createElement('div'); el.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden'; document.body.appendChild(el);
+  const m = Companions.mount(el, { who: id, size, act: 'idle', line: false }); const h = el.innerHTML; (m.dispose || m.stop).call(m); el.remove(); KID_SVG.set(k, h); return h;
+}
+function warmKids() { const L = [...(S.cls.joined || [])], size = 84 / 300 * 590, step = (dl) => { while (L.length && (!dl || dl.timeRemaining() > 4)) kidSvg(L.shift(), size); if (L.length) (window.requestIdleCallback || setTimeout)(step); }; (window.requestIdleCallback || setTimeout)(step); } // 上課時趁空檔先畫好
+function Mate({ seat, d, side }) {
+  const stu = side === 'student', size = 84 / 300 * 590, st = (stu ? 620 : 150) + d; // 學生畫面：大家從下面跳上來，落地再歡呼；演完跳下去
+  return html`<span class=${'slot' + (stu && seat === ME ? ' mine' : '')} style=${{ ...(stu ? { '--d': d + 'ms' } : { animationDelay: d + 'ms' }), height: '148px' }}>${seat === ME
+    ? html`<${Actor} seat=${seat} size=${size} act="cheer" start=${st} />`
+    : html`<div class="actor kid-c" aria-hidden="true" style=${{ width: size * 520 / 590 + 'px', height: size + 'px', '--kd': st + 'ms' }} dangerouslySetInnerHTML=${{ __html: kidSvg(seat, size) }}></div>`}</span>`;
+}
+function Cheer({ side }) {
   const R = rng(7), minus = S.cheer && S.cheer.d < 0;
-  const crew = [ME, ...present().map((x) => x.seat).filter((x) => x !== ME)].slice(0, 9);
-  const order = [4, 3, 5, 2, 6, 1, 7, 0, 8]; // 陳小宇在正中間
-  return html`<div class=${'cheer2' + (minus ? ' minus' : '')} aria-live="polite">
+  // 分三排，後排人多、前排人少；陳小宇在最前排正中間
+  const crew = S.cls.joined.filter((x) => x !== ME), n = crew.length + 1, f = Math.max(1, Math.round(n * .28)), m = Math.max(0, Math.round((n - f) / 2)), front = crew.slice(0, f - 1);
+  front.splice(Math.floor(f / 2), 0, ME);
+  const rows = [crew.slice(f - 1 + m), crew.slice(f - 1, f - 1 + m), front].filter((x) => x.length);
+  return html`<div class=${'cheer2' + (minus ? ' minus' : '') + (side === 'student' ? ' stu' : '')} aria-live="polite">
     ${minus ? html`<div class="rain-cloud" aria-hidden="true"><svg viewBox="0 0 160 70" width="200"><path d="M40 62h86a26 26 0 0 0 0-52 34 34 0 0 0-62-4A26 26 0 0 0 40 62Z" fill="#B9BEC4" /></svg>${Array.from({ length: 12 }, (_, i) => html`<i style=${{ left: 22 + i * 13 + '%', '--d': (i % 4) * .18 + .9 + 's' }}></i>`)}</div>`
-      : Array.from({ length: 44 }, (_, i) => html`<i class=${'cf ' + CONF_S[i % 4]} style=${{ left: (R() * 100) + '%', '--c': CONF_C[i % 7], '--d': (R() * .6) + 's', '--r': (R() * 720 - 360) + 'deg', '--x': (R() * 160 - 80) + 'px', '--s': (10 + R() * 12) + 'px' }}></i>`)}
-    <div class="crew">${crew.map((seat, i) => { const a = (i / crew.length) * Math.PI * 2;
-      return html`<span class="mate" style=${{ order: order[i], '--fx': Math.cos(a) * 640 + 'px', '--fy': Math.sin(a) * 420 + 'px', '--i': i }}><${Kid} seat=${seat} box=${seat === ME ? 96 : 72} mood=${minus ? 'sad' : undefined} /></span>`; })}</div>
+      : [...Array.from({ length: 70 }, (_, i) => { const L = i % 2 === 0; return html`<i class=${'cf pop ' + CONF_S[i % 4]} style=${{ left: L ? '2%' : '98%', '--c': CONF_C[i % 7], '--d': (.3 + R() * .25) + 's', '--r': (R() * 900 - 450) + 'deg', '--vx': (L ? 1 : -1) * (120 + R() * 560) + 'px', '--vy': -(420 + R() * 420) + 'px', '--s': (9 + R() * 11) + 'px' }}></i>`; }),
+        ...Array.from({ length: 44 }, (_, i) => html`<i class=${'cf ' + CONF_S[i % 4]} style=${{ left: (R() * 100) + '%', '--c': CONF_C[i % 7], '--d': (R() * .6) + 's', '--r': (R() * 720 - 360) + 'deg', '--x': (R() * 160 - 80) + 'px', '--s': (10 + R() * 12) + 'px' }}></i>`)]}
+    ${!minus && html`<div class="crowd"><div class="rows">${rows.map((row, a) => html`<div class="row">${row.map((seat, i) => html`<${Mate} side=${side} seat=${seat} d=${a * 90 + Math.abs(i - (row.length - 1) / 2) * 34} />`)}</div>`)}</div>
+      </div>`}
     <div class="cheer-label">${minus ? '全班扣 1 分' : '全班加分！'}</div>
   </div>`;
 }
@@ -1950,12 +2602,12 @@ function taskClock(t) {
   return html`<span class="clock limit"><span class="cl-t"><${Icon} n="timer" s=${15} />剩 ${mmss(timeLeft())}</span><button class="cl-add" aria-label="時間延長 1 分鐘" onClick=${act(() => bumpTimer(60))}>＋1 分鐘</button></span>`;
 }
 /* 作答中（各題型同一款，照選擇題）：大大的已作答人數、進度條、座號點點。
-   有時限：右邊一個倒數圓環（剩 10 秒變紅、輕輕晃），下面「＋1 分鐘」；沒時限：數字下面一行小字「已過 mm:ss」 */
+   有時限：右邊一個倒數圓環（剩 30 秒變紅），下面「＋1 分鐘」；沒時限：數字下面一行小字「已過 mm:ss」 */
 function Collecting({ t, answered, tot, seats, has, onStop, stopHint }) {
   const T = S.timer, linked = T && T.taskId === t.id && !T.done, left = linked ? timeLeft() : 0;
   return html`<div class="collect">
     <!-- 倒數和作答人數合成一個圓環（2026-11-03 乙練選 B）：有時限＝外圈是剩下的時間；沒時限＝外圈是作答進度 -->
-    <div class=${'col-ring' + (linked && left <= 10 ? ' hurry' : '')}><${Ring} size=${260} frac=${linked ? left / T.total : answered / Math.max(1, tot)}>
+    <div class=${'col-ring' + (linked && last30() ? ' hurry' : '')}><${Ring} size=${260} frac=${linked ? left / T.total : answered / Math.max(1, tot)}>
       <b class="cr-n">${answered}</b><span class="cr-of">／${tot} 人已作答</span>
       ${linked ? html`<span class="cr-tm"><button aria-label="少 1 分鐘" disabled=${left <= 60} onClick=${act(() => bumpTimer(-60))}>−</button><b>${mmss(left)}</b><button aria-label="多 1 分鐘" onClick=${act(() => bumpTimer(60))}>＋</button></span>`
         : html`<span class="cr-tm el">已過 ${mmss(Math.floor((Date.now() - t.at) / 1000))}</span>`}
@@ -1986,6 +2638,102 @@ function dragPin(e) {
   const up = () => { el.classList.remove('dragging'); el.removeEventListener('pointermove', mv); el.removeEventListener('pointerup', up); };
   el.addEventListener('pointermove', mv); el.addEventListener('pointerup', up);
 }
+/* ───────── 計時（2026-12-16 重做）：倒數時只有安靜的計時器，咪寶只在剩 30 秒和時間到各出來一次 ─────────
+   學生端：計時器是放在課本頁上緣的一顆小圓鐘，不蓋課文。咪寶從課本頁後面浮上來，手搭在頁緣，
+   那句話寫在牠旁邊的字條裡；計時器、咪寶、字條站在同一條線上，一起來、一起走。老師端一樣，只是站在計時卡片的上緣。
+   動作在 動作/mimo.js 的 peek（剩 30 秒）、peekDone（時間到，學生端）、peekStay（時間到，老師端） */
+const SAY30 = LN('timer.s30'), SAY0 = LN('timer.s0');
+/* 同一時間畫面上最多一隻：別隻正在演（抽到你、加分、派題、送出）時，剩 30 秒先等牠走；等到剩 20 秒還沒空就不出來 */
+const stageBusy = () => !!(S.s.note || S.cheer || (S.s.cast && ['new', 'cheer', 'right', 'wrong', 'sent'].includes(S.s.cast.phase)));
+
+/* 從一張紙後面探出來的咪寶。分兩層：身體在紙後面（被紙邊切掉）、手在最前面，計時器夾在中間，才抓得住東西 */
+class Peeper {
+  constructor(back, front, { size, onpose }) { Object.assign(this, { back, front, size, onpose, m: null }); }
+  play(act, { onend, oncue } = {}) {
+    this.stop(); const NS = 'http://www.w3.org/2000/svg';
+    const sync = () => { if (!this.hand) return; const [a, t] = this.src; this.hand.setAttribute('transform', a.getAttribute('transform') || ''); this.hand.firstChild.setAttribute('transform', t.getAttribute('transform') || ''); this.onpose && this.onpose(this.m.svg.tmr); };
+    this.m = Companions.mount(this.back, { who: 'mimo', size: this.size, act, line: false, onpose: sync });
+    const svg = this.m.svg, f = document.createElementNS(NS, 'svg'); f.setAttribute('class', 'cmp'); f.setAttribute('viewBox', svg.getAttribute('viewBox')); f.setAttribute('overflow', 'visible'); f.style.cssText = svg.style.cssText;
+    f.innerHTML = '<g><g></g></g>'; this.src = [svg.querySelector('.all'), svg.querySelector('.torso')]; this.hand = f.firstChild; const paws = [...svg.querySelectorAll('.paw')], seam = paws[1].nextElementSibling; this.hand.firstChild.append(...paws); if (seam && seam.classList.contains('seam')) this.hand.firstChild.append(seam); // 手搬到最前面那層，動作程式照樣會動它
+    this.front.replaceChildren(f);
+    this.m.play(act, { oncue, onend: () => { onend && onend(); } });
+  }
+  stop() { if (!this.m) return; this.m.stop(); this.m = null; this.hand = null; this.back.replaceChildren(); this.front.replaceChildren(); }
+}
+
+/* 學生端的計時器 */
+const DISC = 66, PEEK_H = 160, PEEK_U = PEEK_H / 590;
+class TimerShelf {
+  constructor(el) {
+    this.el = el; const R = DISC / 2 - 4.5, C = this.C = 2 * Math.PI * R;
+    el.innerHTML = `<div class="tmr-cut"><div class="tmr-pal"></div>
+      <div class="tmr-disc" role="timer"><svg viewBox="0 0 ${DISC} ${DISC}" width="${DISC}" height="${DISC}" aria-hidden="true"><g class="tmr-ring"><circle class="bg" cx="33" cy="33" r="${R}"/><circle class="fg" cx="33" cy="33" r="${R}" stroke-dasharray="${C}" transform="rotate(-90 33 33)"/></g></svg><b></b><small>暫停</small></div></div>
+      <div class="tmr-cut hand"><div class="tmr-pal"></div></div><span class="tmr-say" aria-live="polite"></span>`;
+    const q = (s) => el.querySelector(s); this.cut = q('.tmr-cut'); this.cut2 = q('.hand'); this.disc = q('.tmr-disc'); this.fg = q('.fg'); this.num = q('b'); this.say = q('.tmr-say');
+    this.f = new Peeper(q('.tmr-pal'), q('.hand .tmr-pal'), { size: PEEK_H, onpose: (p) => this.pose(p) });
+    this.T = null; this.on = false; this.act = ''; this.show(false);
+  }
+  pose(p) { if (!p) return; this.disc.style.transform = `translate(${(p.x * PEEK_U).toFixed(2)}px, ${(p.y * PEEK_U).toFixed(2)}px) rotate(${p.r.toFixed(2)}deg)`; this.cut2.style.height = `calc(var(--ledge) + ${(p.gr * 12).toFixed(1)}px)`; }
+  show(v, now) { this.on = v; this.el.toggleAttribute('data-now', !!now); this.el.toggleAttribute('data-on', v); if (!v) this.hush(); } // now＝已經沉到頁面後面了，直接收
+  hush() { clearTimeout(this.tm); this.say.classList.remove('on'); }
+  play(act, { say, hold, end } = {}) {
+    this.hush(); this.act = act;
+    this.f.play(act, { oncue: () => { this.say.textContent = say; this.say.classList.add('on'); this.tm = setTimeout(() => this.hush(), hold); }, onend: () => { this.rest(); end && end(); } });
+  }
+  rest() { this.f.stop(); this.act = ''; this.disc.style.transform = ''; this.hush(); }
+  /* 每次重畫都會叫一次，只看 S.timer 決定要不要演 */
+  update() {
+    const fr = this.el.closest('.reader').querySelector('.pageframe'); if (fr) this.el.style.setProperty('--ledge', fr.offsetTop + 'px'); // 站在課本頁的上緣
+    const T = S.timer, P = this.T;
+    if (T && T !== P) { // 新的計時：鐘從頁面後面升上來；本來就有（換下一題）就直接重新數
+      this.T = T; this.warned = false; this.gone = T.done; if (T.done) this.show(false, true); else { this.rest(); this.show(true); }
+    } else if (this.T && !this.gone && (!T || T.done)) { // 時間到，或老師提早停掉
+      const up = this.T.done; this.gone = true;
+      if (up) { this.face(0, 1, 'late over'); this.play('peekDone', { say: SAY0, hold: 2750, end: () => this.show(false, true) }); } else { this.rest(); this.show(false); }
+    }
+    if (!T) this.T = null; if (!T || T.done) return;
+    const left = timeLeft();
+    if (left > 30) this.warned = false; // 老師加時間，之後再到 30 秒會再提醒一次
+    else if (!this.warned && !T.paused) {
+      if (T.total <= 30 || needCheer() || left < 20) this.warned = true; else if (!stageBusy()) { this.warned = true; this.play('peek', { say: SAY30, hold: 2500 }); }
+    }
+    this.face(left, left / T.total, T.paused ? 'paused' : last30() ? 'late' : '');
+  }
+  face(left, frac, st) {
+    this.disc.className = 'tmr-disc ' + st; this.fg.style.strokeDashoffset = this.C * (1 - frac);
+    const t = st === 'late over' ? '時間到' : mmss(left); if (this.num.textContent !== t) this.num.textContent = t; this.disc.setAttribute('aria-label', '老師的計時器，剩 ' + mmss(left));
+  }
+  dispose() { this.f.stop(); this.hush(); }
+}
+function TimerSpot() {
+  const ref = useRef(), P = useRef(), s = S.s;
+  useLayoutEffect(() => { P.current = new TimerShelf(ref.current); return () => P.current.dispose(); }, []);
+  useLayoutEffect(() => { P.current.update(); });
+  const side = s.pop === 'supp' && !locked(), under = !!S.shared || !!s.supp; // 補充資源面板打開：往左讓開；整個畫面在看別的東西：退到底下
+  return html`<div class=${'tmr' + (side ? ' side' : '') + (under ? ' under' : '')} ref=${ref}></div>`;
+}
+/* 老師端：咪寶從計時卡片上緣探頭，話在牠旁邊自己的字條裡，卡片大小和按鈕位置都不動。剩 30 秒講完就縮回去；時間到留著，等老師按「關閉」。
+   綁著題目的倒數不出來：那時候老師看的是作答面板 */
+function TimerMate() {
+  const T = S.timer, root = useRef(), P = useRef(), [on, setOn] = useState(''), [say, setSay] = useState(''), [at, setAt] = useState({ side: 'left', dn: 0 });
+  const want = !T || T.taskId ? '' : T.done ? 'done' : last30() && (!T.said || Date.now() - T.said < 3500) ? 'soon' : '';
+  useLayoutEffect(() => () => P.current && P.current.stop(), []);
+  useLayoutEffect(() => {
+    const q = (s) => root.current.querySelector(s), m = P.current || (P.current = new Peeper(q('.tm-pal'), q('.hand .tm-pal'), { size: 160 }));
+    if (!want) { if (on !== 'soon' || !T || T.done) { m.stop(); setOn(''); setSay(''); } return; }
+    if (want === on) return; setSay('');
+    const talk = (s) => () => setSay(s);
+    if (want === 'soon') { T.said = T.said || Date.now(); m.play('peek', { oncue: talk(SAY30), onend: () => { m.stop(); setOn((v) => (v === 'soon' ? '' : v)); } }); setTimeout(() => setSay((v) => (v === SAY30 ? '' : v)), 3000); }
+    else if (Date.now() - T.doneAt > 3000) { m.play('peekWait'); setSay(SAY0); } else m.play('peekStay', { oncue: talk(SAY0) });
+    setOn(want);
+  }, [want, T]);
+  useLayoutEffect(() => { if (!want) return; // 字條往畫面中間那邊放；老師把卡片拖到最上面時，卡片先往下讓出咪寶的位置
+    const c = root.current.closest('.timer-pop'), p = c.parentNode, r = p.getBoundingClientRect(), s = c.closest('.stage').getBoundingClientRect(), k = s.width / 1440 || 1, y = (r.top - s.top) / k;
+    setAt({ side: (r.left + r.width / 2 - s.left) / k > 720 ? 'left' : 'right', dn: Math.max(0, Math.round(74 - y)) });
+  }, [want, T, S.t.pop, S.t.timerPos]);
+  useLayoutEffect(() => { root.current.closest('.timer-pop').style.translate = on && at.dn ? `0 ${at.dn}px` : ''; }, [on, at]);
+  return html`<div class="tm-mate" ref=${root}><div class="tm-cut"><div class="tm-pal"></div></div><div class="tm-cut hand"><div class="tm-pal"></div></div><span class=${'tm-say ' + at.side + (say ? ' on' : '')} aria-live="polite">${say || (on === 'done' ? SAY0 : SAY30)}</span></div>`;
+}
 function TimerPop({ pinned }) {
   const T = S.timer; const hint = useHint(); const t = S.t;
   if (t.timerSec == null) t.timerSec = (t.timerMin || 5) * 60;
@@ -2002,7 +2750,7 @@ function TimerPop({ pinned }) {
     else if (T.paused) { T.left = n; T.total = Math.max(T.total, n); }
     else if (!T.done) { T.endAt = Date.now() + n * 1000; T.total = Math.max(T.total, n); }
     refresh(); };
-  return html`<div class=${'pop timer-pop' + (pinned ? ' pinned' : '') + (T && T.done ? ' done' : T && !T.paused && left <= 10 ? ' hurry' : '')}>
+  return html`<div class=${'pop timer-pop' + (pinned ? ' pinned' : '') + (T && T.done ? ' done' : last30() ? ' hurry' : '')}>
     ${!pinned && html`<div class="pop-h"><h4>計時器</h4><button class="x-btn" aria-label="關閉" onClick=${close}><${Icon} n="x" /></button></div>`}
     <div class="pop-b">
       ${pinned && html`<span class="tm-grip" aria-hidden="true"></span>`}
@@ -2025,6 +2773,7 @@ function TimerPop({ pinned }) {
                <button class="tm-c" aria-label="停止" onClick=${act(stopTimer)}><${Icon} n="square" s=${18} /></button>`}
       </div>`}
     </div>
+    <${TimerMate} />
   </div>`;
 }
 /* 到課與加分同一張表：打開時是座號（看誰到了），選「加分」或「扣分」後，有來的人變成各自的形狀夥伴，點誰就幫誰加減一分。
@@ -2239,53 +2988,20 @@ function SuppView({ side }) {
       <div class="pop-b">${body}</div>
     </div></div>`;
 }
-/* 閱讀畫面的形狀夥伴：上課時躲起來讓學生專心，只在被加分、答對答錯、交出作答、第一次見面時從右下角冒出來說一句話，說完再躲回去（乙練 2026-10-30） */
-function Buddy() {
-  const s = S.s, rx = s.rx;
-  if (!rx || !rx.msg) return null;
-  const [eye, cls] = REACT[rx.kind];
-  return html`<div class="buddy pop-up" key=${rx.id} aria-live="polite">
-    <span class="say">${rx.msg}</span>
-    <${Companion} shape=${s.avatar.shape} eye=${s.avatar.eye} mood=${eye} box=${84} cls=${cls} /></div>`;
-}
-/* 書櫃右下角探出頭的夥伴：點了輪流說話（提到今天被加幾分）；很久沒來會睡著，點一下叫醒；有新書會提醒 */
-function pokeShelf() {
-  const s = S.s, T = TALK[s.avatar.shape];
-  if (s.shelfMood === 'away') { s.shelfMood = 'idle'; S.flags.woke = true; return say(T.wake[1], 'celebrating', 2800); }
-  const L = T.poke.slice();
-  if (s.todayBonus > 0) L.unshift(['celebrating', `今天老師幫你加了 ${s.todayBonus} 分，好厲害！`]);
-  s.pokeI = ((s.pokeI ?? -1) + 1) % L.length;
-  S.flags.shelfPoked = true; say(L[s.pokeI][1], L[s.pokeI][0], 3200);
-}
-function ShelfBuddy() {
-  const s = S.s; const hint = useHint();
-  if (!s.avatar) return null;
-  const T = TALK[s.avatar.shape], away = s.shelfMood === 'away' && !s.rx, rx = s.rx;
-  const msg = rx ? rx.msg : away ? T.away : null;
-  const [eye, cls] = away ? ['flat', 'sleep'] : REACT[rx ? rx.kind : 'idle'];
-  return html`<button class=${'shelf-buddy' + (msg ? ' out' : '') + ' ' + hint('s-buddy')} title="點我聊聊天" onClick=${act(pokeShelf)}>
-    <span class=${'say' + (msg ? '' : ' peek')} key=${rx ? 'm' + rx.id : away ? 'zz' : 'pk'}>${msg || '點我聊聊天'}</span>
-    <${Companion} shape=${s.avatar.shape} eye=${s.avatar.eye} mood=${eye} box=${132} cls=${cls} key=${rx ? rx.id : away ? 'zz' : 'idle'} /></button>`;
-}
-/* 下課：老師按「結束上課」後學生畫面整頁換成這裡（Rong 原型）。心情只能選一次，點夥伴換一句下課的話 */
+/* 下課：老師按「結束上課」後學生畫面整頁換成這裡。上課前陪著的那一隻走回來問心情，六個心情就是回答，選了牠用自己的個性回一句（2026-12-16 乙練）。牠說的話就寫在腳下那塊地上，跟回答排在同一條中線 */
 const END_CF = Array.from({ length: 18 }, (_, i) => ({ left: (i * 37) % 100, d: (i % 6) * .35, x: ((i * 53) % 160) - 80, r: (i * 97) % 540, s: 10 + (i % 4) * 5, c: ['#F0FF62', '#FF87C7', '#03C5E9', '#00A36E', '#FF854A', '#7F6CDF', '#F3C11B'][i % 7], k: ['c', 'sq', 'tri', 'peb'][i % 4] }));
 /* 下課畫面精簡（2026-11-03）：拿掉英文小標、心情選項上的小夥伴、沒有內容時的鼓勵句，夥伴的話已經在泡泡裡 */
 function EndScreen() {
-  const s = S.s, a = s.avatar || { shape: 'pink', eye: 'happy' }, e = s.end || { marks: 0, right: 0, sent: 0, bonus: 0, msgI: 0 }; const hint = useHint();
-  const md = s.mood && MOODS.find((m) => m.id === s.mood), R = RTALK[a.shape], B = TALK[a.shape].brk;
-  const msg = e.msgI ? B[(e.msgI - 1) % B.length] : md ? R.moods[md.id] : R.endStart;
+  const s = S.s, a = s.avatar || { shape: 'pink', eye: 'happy' }, e = s.end || { marks: 0, right: 0, sent: 0, bonus: 0 }; const hint = useHint();
   const parts = [e.marks && `畫了 ${e.marks} 筆重點`, e.right && `答對 ${e.right} 題`, e.sent && `交了 ${e.sent} 次作答`].filter(Boolean);
-  const sum = (parts.length ? `今天你${parts.join('、')}。` : '') + (e.bonus > 0 ? `老師幫你加了 ${e.bonus} 分。` : ''); // 加分是老師做的，另起一句（原本會變成「今天你老師加了 1 分」）
+  const sum = (parts.length ? `今天你${parts.join('、')}。` : '') + (e.bonus > 0 ? `老師幫你加了 ${e.bonus} 分。` : ''); // 這堂課的紀錄放在「下課囉！」下面（12-18 乙練）
   return html`<div class="endscr" style=${{ '--sc': SH[a.shape].color }}>
     <div class="end-cf" aria-hidden="true">${END_CF.map((c) => html`<i class=${'cf ' + c.k} style=${{ left: c.left + '%', '--x': c.x + 'px', '--r': c.r + 'deg', '--d': c.d + 's', '--s': c.s + 'px', '--c': c.c }}></i>`)}</div>
     <div class="end-in">
       <h1>下課囉！</h1>
-      <div class="end-say" key=${msg}>${msg}</div>
-      <button class="end-pal" title="點我換一句" onClick=${act(() => { e.msgI = (e.msgI || 0) + 1; })}><${Companion} shape=${a.shape} eye=${md ? md.eye : a.eye} box=${190} cls="jump" key=${(s.mood || '') + e.msgI} /></button>
-      <p class="end-q">今天上課的心情是？</p>
-      <div class="moods" role="radiogroup" aria-label="今天上課的心情">${MOODS.map((m) => html`<button role="radio" aria-checked=${s.mood === m.id} class=${'mood' + (s.mood === m.id ? ' on' : '') + ' ' + (m.id === 'learned' ? hint('s-mood') : '')} disabled=${!!s.mood && s.mood !== m.id} onClick=${act(() => { if (!s.mood) { s.mood = m.id; e.msgI = 0; } })}>${m.label}</button>`)}</div>
-      ${sum ? html`<p class="end-sum">${sum}</p>` : ''}
-      <button class=${'btn ' + hint('s-end-shelf')} onClick=${act(endToShelf)}>回書櫃<${Icon} n="arrow-right" s=${18} /></button>
+      ${sum ? html`<p class="end-plus">${sum}</p>` : ''}
+      <div class="moods" role="radiogroup" aria-label="今天上課的心情">${MOODS.map((m, i) => html`<button role="radio" aria-checked=${s.mood === m.id} style=${{ '--i': i }} class=${'mood' + (s.mood === m.id ? ' on' : '') + ' ' + (m.id === 'learned' ? hint('s-mood') : '')} disabled=${!!s.mood && s.mood !== m.id} onClick=${act(() => pickMood(m.id))}>${m.label}</button>`)}</div>
+      <button class=${'btn ' + hint('s-end-shelf')} disabled=${!!e.bye} onClick=${act(endToShelf)}>回書櫃<${Icon} n="arrow-right" s=${18} /></button>
     </div>
   </div>`;
 }
@@ -2322,11 +3038,14 @@ function TeacherChip({ tile }) {
     <span class="tav">${lock ? html`<${Icon} n="lock" s=${14} />` : '方'}</span><span class="pgn">p.${tp}</span></button>`; // 只留頭像＋頁碼：藍底＝跟隨中、白底＝沒跟、深色鎖頭＝鎖定（2026-11-03）
 }
 function StudentApp() {
+  return html`<${StudentScreen} /><${BookOpen} /><${PalLayer} />`; // 兩位角色浮在最上面，換頁不會不見
+}
+function StudentScreen() {
   const s = S.s;
   if (s.screen === 'login') return html`<${Login} />`;
   if (s.screen === 'pick') return html`<${Pick} />`;
   if (s.screen === 'end') return html`<${EndScreen} />`;
-  if (s.screen === 'shelf') return html`<div><${Shelf} side="student" />${s.invite && html`<${Invite} />`}</div>`;
+  if (s.screen === 'shelf') return html`<div><${Shelf} side="student" /></div>`;
   const page = sPage(), pid = PAGES[page].id;
   const myInk = inkOf('student', page);
   const task = S.task;
@@ -2355,12 +3074,8 @@ function StudentApp() {
         </${Sheet}>
       </div>
     </div>
-    ${S.timer && live && html`<div class=${'timer-card' + (S.timer.done ? ' done' : !S.timer.paused && timeLeft() <= 10 ? ' hurry' : '')} role="timer" aria-label="老師的計時器">
-      <${Ring} size=${104} frac=${S.timer.done ? 1 : timeLeft() / S.timer.total} done=${S.timer.done}>
-        <b class="tm-t sm">${S.timer.done ? '時間到' : mmss(timeLeft())}</b>${S.timer.paused && html`<small>暫停中</small>`}
-      </${Ring}></div>`}
-    ${'' /* 加分提示只留右下角夥伴說話，右上角的卡片拿掉（2026-11-03 乙練） */}
-    ${s.avatar && html`<${Buddy} />`}
+    ${live && html`<${TimerSpot} />`}
+    <${NoteCard} />
     ${s.pop === 'supp' && !lock && html`<${SuppPanel} side="student" />`}
     ${s.supp && html`<${SuppView} side="student" />`}
     ${s.pop && s.pop !== 'supp' && html`<${Layer} P=${s} center=${s.pop !== 'settings' && s.pop !== 'toc'}>
@@ -2428,32 +3143,32 @@ function TaskBar() {
     return html`<span class="taskbar done">作答結束${fb ? html`<button class=${'btn xs ' + hint('s-feedback')} onClick=${act(() => { s.modal = 'feedback'; s.notice = null; S.flags.feedbackSeen = true; })}>查看回饋</button>` : ''}</span>`;
   }
   return html`<span class="taskbar">手寫題${onPaper(task) ? '' : ` p.${PAGES[task.page].nums[0]}`}
-    ${onPage ? html`<button class=${'btn xs ' + hint('s-submit')} onClick=${act(() => { s.modal = 'submit'; s.tool = null; s.notice = null; })}>${sub ? '再送一次' : '送出畫面'}</button>`
+    ${onPage ? html`<button class=${'btn xs ' + hint('s-submit') + (s.note && s.note.kind === 'new' ? ' hint lit' : '')} onClick=${act(() => { s.modal = 'submit'; s.tool = null; s.notice = null; })}>${sub ? '再送一次' : '送出畫面'}</button>`
       : html`<button class=${'btn xs ' + hint('s-goto')} onClick=${act(() => { if (following() && !locked()) setFollow(false); if (!locked()) s.page = tp; s.tool = 'pen'; s.notice = null; })}>前往作答</button>`}</span>`;
 }
-/* 上課邀請：學生畫面正中央彈窗，只有「加入課堂」一個按鈕，不能關掉（2026-11-03） */
+/* 上課邀請：已經翻開課本的學生，課本頁淡下去，下面亮起一顆大按鈕，原本帶領的那一隻站在旁邊指著它（2026-12-16 乙練：不要跳一個割裂的彈窗）。只有這一顆，不能關掉 */
+const PAL_JOIN = LN('book.join'), JOIN_DX = { aki: -104, nonnon: -128, pebble: -134, mimo: -128, fern: -128 };
 function Invite() {
-  const hint = useHint();
-  return html`<div class="scrim"><div class="dialog invite-dlg" role="dialog" aria-label="老師開始上課了">
-    <span class="ic"><${Pebble} shape=${S.cls.subj} size=${80} dark=${true} /></span>
-    <h4>老師開始上課了</h4>
-    <p>${S.cls.cid} ${S.cls.subj}　${TS}</p>
-    <button class=${'btn ' + hint('s-join')} onClick=${act(joinStudent)}>加入課堂</button></div></div>`;
+  const hint = useHint(), s = S.s;
+  const go = act(() => { if (s.joinOut) return; s.joinOut = true; later(300, () => { s.joinOut = false; joinStudent(); }); }); // 阿奇和按鈕一起退下去，再進課堂
+  return html`<div class=${'join-veil' + (s.joinOut ? ' out' : '')} role="dialog" aria-label="老師開始上課了"><div class="join-in">
+    <p><small>${S.cls.cid} ${S.cls.subj}</small><b>${TS}開始上課了</b></p>
+    <button class=${'join-btn ' + hint('s-join')} data-pal="join" onClick=${go}>加入課堂</button></div></div>`;
 }
-const dlg = (label, body, onClose, cls = '') => html`<div class="scrim" onClick=${act((e) => { if (e.target === e.currentTarget) onClose(); })}><div class=${'dialog ' + cls} role="dialog" aria-label=${label}>${body}</div></div>`;
+const dlg = (label, body, onClose, cls = '') => html`<div class=${'scrim' + (cls === 'ans-dlg' || cls === 'submit-dlg' ? ' soft' : '') + (S.s.dlgOut ? ' out' : '')} onClick=${act((e) => { if (e.target === e.currentTarget) onClose(); })}><div class=${'dialog ' + cls} role="dialog" aria-label=${label}>${body}</div></div>`;
 function ChoiceDialog() {
   const s = S.s, t = S.task; const hint = useHint();
-  const [sel, setSel] = useState(t ? t.answers[ME] || null : null);
   if (!t) return null;
-  const mine = t.answers[ME], open = t.status === 'collecting';
-  const close = () => { s.modal = null; };
+  const mine = t.answers[ME], sel = s.sel || mine || null, setSel = act((L) => { s.sel = L; if (mine && L !== mine && s.cast && s.cast.phase === 'sent') castOut(); }), open = t.status === 'collecting';
+  const close = () => dropModal(true);
   // 時間到（結束作答）之前都可以改，再按一次送出就換掉
   return dlg(typeName(t), html`
     <div class="pop-h"><h4>${typeName(t)}</h4><button class="x-btn" aria-label="縮小" onClick=${act(close)}><${Icon} n="x" /></button></div>
     <div class="pop-b">
       ${t.q && html`<div class="qline">${t.q}</div>`}
-      <div class=${'abtns' + (t.tf ? ' tf' : '')}>${optLetters(t).map((L, i) => html`<button disabled=${!open} class=${'abtn' + (sel === L ? ' on' : '') + (mine === L ? ' sent' : '') + ' ' + (L === 'B' ? hint('s-pickB') : '')} onClick=${() => setSel(L)}>${L}${t.opts[i] && html`<span>${t.opts[i]}</span>`}</button>`)}</div>
-      ${open && html`<div class="dialog-foot"><button class=${'btn sm ' + hint('s-choice-send')} disabled=${!sel || sel === mine} onClick=${act(() => answerChoice(sel))}>${mine ? '改成這個' : '送出'}</button></div>`}
+      <div role="group" aria-label="選項" class=${(sel ? 'has-sel ' : '') + 'abtns' + (t.tf ? ' tf' : '') + (sel ? '' : castLit('in'))}>${optLetters(t).map((L, i) => html`<button disabled=${!open} aria-pressed=${sel === L} class=${'abtn' + (sel === L ? ' on' : '') + (mine === L ? ' sent' : '') + ' ' + (L === 'B' ? hint('s-pickB') : '')} onClick=${() => setSel(L)}>${L}${t.opts[i] && html`<span>${t.opts[i]}</span>`}</button>`)}</div>
+      ${open && html`<div class="dialog-foot">${mine ? html`<span class="sent-note"><${Icon} n="check" s=${18} />已送出答案</span>` : ''}
+        ${(!mine || sel !== mine) && html`<button class=${'btn sm ' + hint('s-choice-send') + castLit('send')} disabled=${!sel} onClick=${act(() => answerChoice(sel))}>${mine ? '改成這個' : '送出'}</button>`}</div>`}
     </div>`, act(close), 'ans-dlg');
 }
 function TextDialog() {
@@ -2461,15 +3176,15 @@ function TextDialog() {
   const [txt, setTxt] = useState(t ? t.texts[ME] || '' : '');
   const [editing, setEditing] = useState(!(t && t.texts[ME]));
   if (!t) return null;
-  const close = () => { s.modal = null; };
+  const close = () => dropModal(true);
   return dlg('文字題', html`
     <div class="pop-h"><h4>文字題</h4><button class="x-btn" aria-label="縮小" onClick=${act(close)}><${Icon} n="x" /></button></div>
     <div class="pop-b">
       ${t.q && html`<div class="qline">${t.q}</div>`}
-      ${editing ? html`<textarea class="inp" id="text-ans" placeholder="在這裡打字回答" value=${txt} onInput=${(e) => setTxt(e.target.value)}></textarea>
+      ${editing ? html`<textarea class=${'inp' + (txt ? '' : castLit('in'))} id="text-ans" placeholder="在這裡打字回答" value=${txt} onInput=${(e) => setTxt(e.target.value)}></textarea>
         <div class="dialog-foot"><button class=${'btn sm ' + hint('s-text-send')} disabled=${!txt.trim()} onClick=${act(() => { submitText(txt.trim()); setEditing(false); })}>送出</button></div>`
         : html`<div class="text-big" style="font-size:20px;min-height:120px;padding:20px 24px">${t.texts[ME]}</div>
-          ${t.status === 'collecting' && html`<div class="dialog-foot"><button class="btn sm sec" onClick=${() => setEditing(true)}>修改</button></div>`}`}
+          ${t.status === 'collecting' && html`<div class="dialog-foot"><span class="sent-note"><${Icon} n="check" s=${18} />已送出答案</span><button class="btn sm sec" onClick=${act(() => { setEditing(true); castOut(); })}>修改</button></div>`}`}
     </div>`, act(close), 'ans-dlg');
 }
 /* 檢討時的名字膠囊（沒作答那一頁等）：點一下就 +1，右邊顯示 +N，跟選擇題同一款 */
@@ -2526,7 +3241,7 @@ function VoiceDialog() {
   const [sec, setSec] = useState(mine ? mine.sec : 0);
   useEffect(() => { if (ph !== 'rec') return; const id = setInterval(() => setSec((x) => x + 1), 1000); return () => clearInterval(id); }, [ph]);
   if (!t) return null;
-  const close = () => { s.modal = null; };
+  const close = () => dropModal(true);
   const bars = Array.from({ length: 28 }, (_, i) => 6 + ((i * 37 + sec * 13) % 26));
   return dlg('聲音題', html`
     <div class="pop-h"><h4>聲音題</h4><button class="x-btn" aria-label="縮小" onClick=${act(close)}><${Icon} n="x" /></button></div>
@@ -2535,7 +3250,7 @@ function VoiceDialog() {
       <div class=${'rec ' + ph}>
         <div class="rec-wave" aria-hidden="true">${bars.map((h, i) => html`<i style=${{ height: (ph === 'rec' ? h : ph === 'idle' ? 4 : 6 + ((i * 29) % 20)) + 'px' }}></i>`)}</div>
         <b class="rec-t">${mmss(sec)}</b>
-        ${ph === 'idle' && html`<button class=${'rec-btn ' + hint('s-rec')} aria-label="開始錄音" onClick=${() => { setSec(0); setPh('rec'); }}><${Icon} n="mic" s=${28} /></button>`}
+        ${ph === 'idle' && html`<button class=${'rec-btn ' + hint('s-rec') + castLit('in')} aria-label="開始錄音" onClick=${() => { setSec(0); setPh('rec'); }}><${Icon} n="mic" s=${28} /></button>`}
         ${ph === 'rec' && html`<button class="rec-btn on" aria-label="停止錄音" onClick=${() => setPh('done')}><${Icon} n="square" s=${24} /></button>`}
         ${(ph === 'done' || ph === 'sent') && html`<button class=${'rec-btn play' + (S.playingVoice === 'me' ? ' on' : '')} aria-label=${S.playingVoice === 'me' ? '暫停' : '播放'} onClick=${act(() => playVoice('me'))}><${Icon} n=${S.playingVoice === 'me' ? 'pause' : 'play'} s=${26} /></button>`}
       </div>
@@ -2545,22 +3260,18 @@ function VoiceDialog() {
       </div>`}
     </div>`, act(close), 'ans-dlg');
 }
-/* 學生看答題結果：夥伴開口跟學生說（第一句就是結果，接夥伴的話），下面灰底卡片放答案；
+/* 學生看答題結果：第一句就是答案，下面灰底卡片放答案；
    老師有打題目或選項文字就列出來，沒有就只排字母。正確＝綠框打勾，你選的＝灰框，不用紅色（2026-11-04 乙練） */
 function ResultDialog() {
   const s = S.s, t = S.task;
   if (!t || t.type !== 'choice' || !t.correct) return null;
   const mine = t.answers[ME], L = optLetters(t), txt = (x) => (t.opts || [])[L.indexOf(x)] || '';
   const kind = !mine ? 'none' : mine === t.correct ? 'ok' : 'bad';
-  const close = () => { s.modal = null; S.flags.resultSeen = true; };
-  const a = s.avatar || { shape: 'pink', eye: 'happy' };
-  const nm = (x) => txt(x) || ` ${x}`, say = (k) => line(k).replace(/^答對了[！!，,。]?\s*/, ''), hasText = !!(t.q || L.some((x) => txt(x)));
-  const head = { ok: '答對了！', bad: '差一點點', none: '這題你沒有作答' }[kind];
-  const body = kind === 'ok' ? `${txt(t.correct) ? `就是${txt(t.correct)}` : `答案就是 ${t.correct}`}，${say('right')}`
-    : kind === 'bad' ? `答案是${nm(t.correct)}，你選了${nm(mine)}。${say('wrong')}` : `答案是${nm(t.correct)}，下次一起試試看。`;
+  const close = () => { dropModal(); S.flags.resultSeen = true; };
+  const nm = (x) => txt(x) || ` ${x}`, hasText = !!(t.q || L.some((x) => txt(x)));
+  const head = kind === 'ok' ? `答案就是${nm(t.correct)}` : kind === 'bad' ? `答案是${nm(t.correct)}，你選了${nm(mine)}` : `這題你沒有作答，答案是${nm(t.correct)}`; // 對錯由阿奇、小芬在旁邊說
   return dlg('答題結果', html`<div class="pop-b" style="padding-top:24px">
-    <div class="rs-talk"><span class="rs-pal"><${Companion} shape=${a.shape} eye=${kind === 'ok' ? 'happy' : 'calm'} box=${84} cls=${kind === 'ok' ? 'jump' : 'sway'} /></span>
-      <div class=${'rs-bub ' + kind}><b>${head}</b>${body}</div></div>
+    <h4 class="rs-head">${head}</h4>
     <div class="rs-card">${hasText ? html`${t.q && html`<p class="rs-q">${t.q}</p>`}${L.map((x) => html`<div class=${'rs-opt' + (x === t.correct ? ' right' : x === mine ? ' mine' : '')}><i>${x}</i>${txt(x)}<small>${x === t.correct ? (x === mine ? '✓ 正確答案・你選的' : '✓ 正確答案') : x === mine ? '你選的' : ''}</small></div>`)}`
       : html`<div class="rs-letters">${L.map((x) => html`<span class=${x === t.correct ? 'right' : x === mine ? 'mine' : ''}>${x}${x === t.correct ? html`<em>✓ 正確答案</em>` : x === mine ? html`<em>你選的</em>` : ''}</span>`)}</div>`}</div>
     <div class="dialog-foot" style="justify-content:center"><button class="btn sm" onClick=${act(close)}>知道了</button></div></div>`, act(close), 'ans-dlg');
@@ -3185,16 +3896,18 @@ function StnStation() {
 const firstSub = () => (S.task && (S.task.subs[ME] ? ME : +Object.keys(S.task.subs)[0])) || null;
 const goTeacherReaderLive = () => { ensureLive(); S.t.screen = 'reader'; };
 const CHAPTERS = [
-  { n: 1, title: '帳號與班級', lede: '管理員在內部後台依序建學校、老師、學生的帳號，老師登入後自己加入任教的班級，在班級頁管理學生和學生的工具列。學生第一次登入先選一位形狀夥伴：個性跟著形狀走，眼睛只決定長相。' },
+  { n: 1, title: '帳號與班級', lede: '管理員在內部後台依序建學校、老師、學生的帳號，老師登入後自己加入任教的班級，在班級頁管理學生和學生的工具列。學生第一次登入先建立自己的角色：選形狀和眼睛。' },
   { n: 2, title: '開課與同步', lede: '老師選班級開始上課，學生進課堂就自動跟隨老師：跟頁碼，也跟老師聚焦的段落和句子，不帶老師的畫記。能不能取消跟隨、自己翻頁，看老師選自由閱讀還是鎖定螢幕。' },
-  { n: 3, title: '到課與加分', lede: '按左欄最下面的「上課中」，點「501 29/30」打開全班名單：一開始大家都是 0 分，只看到座號，看得出誰還沒登入。預設是加分模式，被加分或扣分的人才變成自己的形狀夥伴。週期是「開始上課」到「下課」。' },
+  { n: 3, title: '到課與加分', lede: '按左欄最下面的「上課中」，點「501 29/30」打開全班名單：一開始大家都是 0 分，只看到座號，看得出誰還沒登入。預設是加分模式，被加分或扣分的人才變成自己的角色。週期是「開始上課」到「下課」。' },
   { n: 4, title: '教學工具', lede: '畫筆和螢光筆可以選顏色、粗細，橡皮擦拉框清除，雷射筆畫完就淡掉。計時器同步到學生畫面。分組、白板、便利貼、貼紙收在工具箱，左欄的工具可以自己增減。' },
   { n: 5, title: '任務', lede: '題目用口頭說，老師選題型就派出。選擇題作答時只顯示幾人答完，結束作答後看分布、點出正確答案再公布，一鍵幫答對的人加分；文字題、手寫題、聲音題即時回收；手寫題可以畫在課本上，也可以畫在白紙、方格、四線格。' },
-  { n: 6, title: '下課', lede: '老師按「下課」，這堂課的加分自動存成一筆紀錄。學生畫面整頁換成下課回饋，形狀夥伴陪學生收尾。下課的畫面和夥伴說的話取自 Rong 的形狀夥伴原型。' },
+  { n: 6, title: '下課', lede: '老師按「下課」，這堂課的加分自動存成一筆紀錄。學生畫面整頁換成下課回饋，上課前陪他的那一隻走進來問今天的心情，回一句話，再揮手道別。下課的畫面取自 Rong 的形狀夥伴原型。' },
   { n: 7, title: '學習紀錄', lede: '每次上課的加分、派過的任務都留在班級頁的「學習紀錄」。老師課後回看、補題目，只看得到自己科目的紀錄。' },
-  { n: 8, title: '書櫃互動', lede: '學生的書櫃上，形狀夥伴會依情境出現、說話。取自 Rong 的形狀夥伴原型。' },
+  { n: 8, title: '書櫃互動', lede: '學生的書櫃上，自己的角色和學習夥伴站在書櫃邊緣，點自己的角色看個人資料。老師開始上課時，同一隻夥伴帶到這堂課的課本，課本亮起來，其他東西先不能按。' },
   { n: 9, title: NAME, lede: `老師在自己的自編裡掛的網站、YouTube 影片，自編共享後其他老師在「${NAME}」看得到（只收連結，上傳的圖片、聲音、影片檔不進來，避開著作權問題）：一面牆，搜尋、科目、類型找，點一張預覽、收藏。自編器上方列的「找補充」找的是同一批東西，選著一段就能直接掛進去；收藏的都在媒體庫。` },
+  { n: 10, title: '學習夥伴', lede: '照白板「學習角色情境」有火的流程，一格一個情境，點了就直接跳到那一刻。' },
 ];
+const PALS = 10; // 學習夥伴那一章
 /* 「幫我做這一步」一次只往前走一個畫面：到帳號管理 → 切分頁 → 打開新增視窗 → 建立，讓看的人看得到每一步 */
 function adminStep(tab, modal, finish) {
   const A = S.admin;
@@ -3218,7 +3931,7 @@ const STEPS = {
       joinClass('501', '自然'); } },
     { side: 'teacher', hint: 't-classcard', text: '點開 501 班級卡：學生依座號排列，「⋯」可以改學生資料、移出班級', done: () => !!S.flags.classSeen, run: () => { ensureTeacher(); openClass('501', '自然'); later(900, () => { if (S.t.classView) S.t.classView.menu = 3; }); later(2600, () => { if (S.t.classView) S.t.classView.menu = null; S.flags.classSeen = true; }); } },
     { side: 'teacher', hint: () => (S.t.classView && S.t.classView.tab === 'toolbar' ? (S.tbDraft && S.tbDraft.includes('sticky') ? 't-toolsave' : 't-slot') : 't-tooltab'), text: '到「學生工具列」：預覽的左欄就是學生看到的樣子。按最後一格的＋加入便利貼，拖曳可以換順序、按 × 拿掉，存起來；點左下的同步鈕看跟隨老師／自己翻頁兩種樣子', done: () => !!S.flags.toolbarSaved, run: () => { ensureTeacher(); openClass('501', '自然', 'toolbar'); S.tbDraft = S.tbDraft || [...S.toolbar['501·自然']]; later(700, () => { S.tbOpen = true; }); later(1700, () => { S.tbOpen = false; if (!S.tbDraft.includes('sticky')) S.tbDraft.push('sticky'); }); later(2700, () => { const i = S.tbDraft.indexOf('sticky'); S.tbDraft.splice(i, 1); S.tbDraft.splice(Math.max(0, i - 2), 0, 'sticky'); }); later(3700, () => { S.toolbar['501·自然'] = [...S.tbDraft]; S.flags.toolbarSaved = true; toast('teacher', '已儲存'); }); } },
-    { side: 'student', hint: () => (S.s.screen === 'login' ? 's-login' : S.s.pickStep === 1 ? (S.s.draft.shape ? 's-shape-next' : 's-shape') : S.s.draft.eye === 'happy' ? 's-pick-done' : 's-eye'), text: '學生第一次登入，先選一位形狀夥伴（每個形狀有自己的個性和口頭禪），再幫它選一雙眼睛', done: () => !!S.s.avatar, run: () => { if (S.s.screen === 'login') studentLogin(); S.s.pickStep = 1; later(800, () => { S.s.draft = { shape: 'pink', eye: 'big' }; }); later(1800, () => { S.s.pickStep = 2; }); later(2800, () => { S.s.draft.eye = 'happy'; }); later(3800, () => finishPick()); } },
+    { side: 'student', hint: () => (S.s.screen === 'login' ? 's-login' : S.s.pickStep === 1 ? (S.s.draft.shape ? 's-shape-next' : 's-shape') : S.s.draft.eye === 'happy' ? 's-pick-done' : 's-eye'), text: '學生第一次登入，先建立自己的角色：選一個形狀，再選一雙眼睛。完成後隨機一隻學習夥伴來打招呼', done: () => !!S.s.avatar, run: () => { if (S.s.screen === 'login') studentLogin(); S.s.pickStep = 1; later(800, () => { S.s.draft = { shape: 'pink', eye: 'big' }; }); later(1800, () => { S.s.pickStep = 2; }); later(2800, () => { S.s.draft.eye = 'happy'; }); later(3800, () => finishPick()); } },
     { side: 'admin', hint: null, text: '學生名單也可以用 Excel 一次匯入：「新增學生」切到「Excel 匯入」，下載範本照欄位填好再上傳', done: () => !!S.flags.excelSeen, run: () => { S.view = 'admin'; adminStep('students', { student: true }, () => { S.admin.mode = 'excel'; S.flags.excelSeen = true; }); } },
     { side: 'admin', hint: null, text: '老師換班、多教一班時，管理員在「教師」那一列按「⋯ → 編輯資料」改任教班級，老師的班級星艦會跟著變', done: () => !!S.flags.editTeacherSeen, run: () => { S.view = 'admin'; const A = S.admin; if (A.shelfTab !== 'accounts') { A.shelfTab = 'accounts'; return; } if (A.tab !== 'teachers') { A.tab = 'teachers'; return; } const t = A.teachers.find((x) => x.me) || A.teachers[0]; A.modal = { editTeacher: t, d: { name: t.name, email: t.email, school: t.school, classes: teacherClasses(t), pw: null } }; S.flags.editTeacherSeen = true; } },
     { side: 'teacher', hint: null, text: '老師在 501 班級頁按「帳號小卡」，印出每位學生的帳號、密碼和 QR code，剪開發給學生', done: () => !!S.flags.cardsSeen, run: () => { if (S.view === 'admin') S.view = 'split'; ensureTeacher(); openClass('501', '自然'); S.t.modal = { cards: '501' }; S.flags.cardsSeen = true; } },
@@ -3226,7 +3939,7 @@ const STEPS = {
   2: [
     { side: 'teacher', hint: () => (S.t.shelfTab === 'hall' ? 't-open' : null), text: `老師回「地球大廳」，打開《${BOOK_TITLE}》`, done: () => S.t.screen === 'reader' || S.cls.everLive, run: () => { S.t.shelfTab = 'hall'; S.t.classView = null; openBook(); } },
     { side: 'teacher', hint: () => (S.t.modal ? 't-start-go' : 't-start'), text: '按「開始上課」，選 501 · 自然和同步模式，從這一頁開始', done: () => S.cls.everLive, run: () => { if (S.t.screen !== 'reader') openBook(); S.t.modal = 'start'; S.t.draft = { ci: Math.max(0, S.t.classes.findIndex((x) => x.c === '501')), mode: 'free' }; later(1500, () => { S.t.modal = null; startClass({ cid: '501', subj: '自然', mode: 'free' }); }); } },
-    { side: 'student', hint: () => (S.s.screen === 'login' ? 's-login' : 's-join'), text: '學生收到「老師開始上課了」，按加入就自動跟隨老師的頁面', done: () => S.s.inClass, run: () => { if (S.s.screen === 'login') studentLogin(); if (S.s.screen === 'pick') finishPick(); if (!S.s.inClass) { S.s.invite = true; later(1500, () => joinStudent()); } } },
+    { side: 'student', hint: () => (S.s.screen === 'login' ? 's-login' : 's-join'), text: '學生還在書櫃時，頁面會捲到這堂課的課本，夥伴從書旁邊探出頭說「打開課本吧」、課本亮起來，點課本加入（已經翻開課本的，畫面下方會亮起「加入課堂」）；加入後自動跟隨老師的頁面', done: () => S.s.inClass, run: () => { if (S.s.screen === 'login') studentLogin(); if (S.s.screen === 'pick') { finishPick(); leavePick(); } if (!S.s.inClass) { S.s.invite = true; later(1500, () => joinStudent()); } } },
     { side: 'teacher', hint: 't-mode', text: '按左欄最下面的「上課中」再按「鎖定」：學生跟著老師翻頁，不能畫記；再按一次回到自由閱讀', done: () => S.cls.modeChanged, run: () => { goTeacherReaderLive(); setMode('lock'); later(2200, () => setMode('free')); } },
     { side: 'teacher', hint: () => (S.t.supp ? null : S.t.pop === 'supp' ? 't-supp-orion' : 't-supp'), text: '鎖定螢幕時，老師從左欄「補充資源」打開「把星星連起來：獵戶座」，學生畫面跟著打開同一張；老師關掉，學生的也一起關掉', done: () => !!S.flags.suppSynced, run: () => { goTeacherReaderLive(); if (S.cls.mode !== 'lock') setMode('lock'); S.t.page = 0; S.t.pop = 'supp'; later(900, () => openSupp('teacher', suppById('orion'))); later(3400, () => { closeSupp('teacher'); S.t.pop = null; }); } },
     { side: 'teacher', hint: 't-focus', text: '老師點課文的一段，那一段留著、其他調暗，學生畫面同步聚焦同一段；再點一下段裡的一句，只留那一句', done: () => !!S.flags.focusSent, run: () => { goTeacherReaderLive(); S.t.tool = null; S.focus = { page: S.t.page, blk: 'p1', sn: null, mark: false }; S.flags.focusSent = true; later(1400, () => { S.focus = { ...S.focus, sn: 1 }; }); later(2800, () => { S.focus = { ...S.focus, mark: true }; }); } },
@@ -3243,17 +3956,17 @@ const STEPS = {
   ],
   3: [
     { side: 'teacher', hint: 't-roster', text: '按左欄最下面的「上課中」，點「501 29/30」打開全班名單：一開始大家都是 0 分，只看到座號，看得出誰還沒登入', done: () => !!S.flags.rosterSeen, run: () => { S.t.pop = 'roster'; S.flags.rosterSeen = true; S.flags.scoreOpened = true; S.t.scoreMode = 'plus'; } },
-    { side: 'teacher', hint: () => (S.t.pop !== 'roster' ? 't-roster' : 't-me'), text: '預設就是加分模式，點誰就幫誰 +1，加過分的會變成自己的形狀夥伴。點 12 號陳小宇，學生端會跳提示', done: () => !!S.flags.meScored, run: () => { goTeacherReaderLive(); S.t.pop = 'roster'; S.t.scoreMode = 'plus'; bonus(ME, 1); [3, 8, 21].forEach((x) => bonus(x, 1)); } },
-    { side: 'student', hint: null, text: '學生被加分時，形狀夥伴從右下角冒出來開心地說一句話，說完又躲回去', done: () => !!S.flags.buddyBonus, run: () => { if (!S.flags.meScored) { goTeacherReaderLive(); bonus(ME, 1); } S.flags.buddyBonus = true; } },
-    { side: 'teacher', hint: 't-class', text: '大家都很投入，按「全班 +1」', done: () => !!S.flags.classBonus, run: () => { goTeacherReaderLive(); S.t.pop = 'roster'; S.t.scoreMode = 'plus'; classBonus(1); } },
-    { side: 'teacher', hint: 't-minus', text: '切到「扣分」再點形狀夥伴就是扣一分，「全班 −1」一次扣全班；點錯了按「上一步」', done: () => !!S.flags.minusUsed, run: () => { goTeacherReaderLive(); S.t.pop = 'roster'; S.t.scoreMode = 'minus'; later(900, () => bonus(5, -1)); later(2200, () => undoScore()); later(3000, () => { S.t.scoreMode = 'plus'; }); } },
-    { side: 'teacher', hint: null, text: '工具箱的「隨機抽籤」：從已加入的學生抽一位發表，抽到的可以直接 +1', done: () => !!S.flags.lotterySeen, run: () => { goTeacherReaderLive(); S.t.pop = 'lottery'; const pool = S.cls.joined.length ? S.cls.joined : [ME]; S.lot = { seat: pool[Math.floor(Math.random() * pool.length)], rolling: false, plus: 0, fx: 0 }; S.flags.lotterySeen = true; } },
+    { side: 'teacher', hint: () => (S.t.pop !== 'roster' ? 't-roster' : 't-me'), text: '預設就是加分模式，點誰就幫誰 +1，加過分的會變成自己的角色。點 12 號陳小宇，學生端會跳提示', done: () => !!S.flags.meScored, run: () => { goTeacherReaderLive(); S.t.pop = 'roster'; S.t.scoreMode = 'plus'; bonus(ME, 1); [3, 8, 21].forEach((x) => bonus(x, 1)); } },
+    { side: 'student', hint: null, text: '學生被加分時，右上角出現「+1 老師幫你加分了！」，大頭跟他的角色擊掌、點頭認可，演完就收', done: () => !!S.flags.buddyBonus, run: () => { if (!S.flags.meScored) { goTeacherReaderLive(); bonus(ME, 1); } S.flags.buddyBonus = true; } },
+    { side: 'teacher', hint: 't-class', text: '大家都很投入，按「全班 +1」：到課的人全部出來一起歡呼', done: () => !!S.flags.classBonus, run: () => { goTeacherReaderLive(); S.t.pop = 'roster'; S.t.scoreMode = 'plus'; classBonus(1); } },
+    { side: 'teacher', hint: 't-minus', text: '切到「扣分」再點一位學生就是扣一分，「全班 −1」一次扣全班；點錯了按「上一步」', done: () => !!S.flags.minusUsed, run: () => { goTeacherReaderLive(); S.t.pop = 'roster'; S.t.scoreMode = 'minus'; later(900, () => bonus(5, -1)); later(2200, () => undoScore()); later(3000, () => { S.t.scoreMode = 'plus'; }); } },
+    { side: 'teacher', hint: null, text: '工具箱的「隨機抽籤」：從已加入的學生抽一位發表。抽到後小芬從右邊探頭說一句鼓勵的話就縮回去，老師和那位學生看到同一句；每按一次 +1，他的角色跳一下、小芬再探出來稱讚，學生端跳「+1 老師幫你加分了！」，連按會併成同一張卡', done: () => !!S.flags.lotterySeen, run: () => playLottery() },
   ],
   4: [
     { side: 'teacher', hint: 't-pen', text: '點左欄「畫筆」，旁邊跳出顏色和粗細，挑一個顏色在課本上畫', done: () => !!S.flags.penSet, run: () => { goTeacherReaderLive(); S.t.pop = null; S.t.tool = 'pen'; S.t.inkPop = true; S.t.brush.pen.c = PEN_C[1]; S.t.brush.pen.w = 6; S.t.ink[PAGES[S.t.page].id].push({ c: PEN_C[1], w: 6, pts: [[120, 300], [180, 296], [260, 302], [330, 298]] }); S.flags.penSet = true; } },
     { side: 'teacher', hint: 't-eraser', text: '換「橡皮擦」拉一個框，框到的筆跡一次清掉', done: () => !!S.flags.boxErased, run: () => { goTeacherReaderLive(); const ink = S.t.ink[PAGES[S.t.page].id]; if (!ink.length) ink.push({ c: PEN_C[1], w: 6, pts: [[140, 300], [220, 296], [300, 304]] }); S.t.tool = 'eraser'; S.t.inkPop = false; later(1200, () => { eraseRect(ink, [100, 260, 360, 340]); S.flags.boxErased = true; }); } },
     { side: 'teacher', hint: () => (S.t.pop === 'toolbox' ? 't-tb-laser' : 't-box'), text: '工具箱裡的「雷射筆」畫完一下子就淡掉，適合邊講邊指', done: () => !!S.flags.laserUsed, run: () => { goTeacherReaderLive(); S.t.pop = null; S.t.tool = 'laser'; S.t.inkPop = true; S.flags.laserUsed = true; } },
-    { side: 'teacher', hint: () => (S.t.pop === 'timer' ? 't-timer-go' : S.t.pop === 'toolbox' ? 't-tb-timer' : 't-box'), text: '「工具箱」裡的「計時器」倒數，學生畫面同步顯示，時間到 3 秒後消失', done: () => !!S.flags.timerUsed, run: () => { goTeacherReaderLive(); startTimer(8); } },
+    { side: 'teacher', hint: () => (S.t.pop === 'timer' ? 't-timer-go' : S.t.pop === 'toolbox' ? 't-tb-timer' : 't-box'), text: '「工具箱」裡的「計時器」倒數，學生畫面同步顯示；剩 30 秒、時間到，咪寶各出來說一句，說完學生端自己收起', done: () => !!S.flags.timerUsed, run: () => { goTeacherReaderLive(); startTimer(8); } },
     { side: 'teacher', hint: () => (S.t.pop === 'toolbox' ? 't-tb-group' : S.t.pop === 'group' ? null : 't-box'), text: '工具箱的「分組」：總人數自動帶已加入的人數，填組別數就能分', done: () => !!S.flags.grouped, run: () => { goTeacherReaderLive(); S.t.tool = null; S.t.inkPop = false; S.t.pop = 'group'; S.t.grp = { total: String(S.cls.joined.length), by: 'groups', n: '5', busy: false, res: null }; makeGroups(S.t.grp); } },
     { side: 'teacher', hint: () => (S.t.pop === 'toolbox' ? 't-tb-board' : 't-box'), text: '「白板」浮在課本上，左下角可以換方格或英文四線格', done: () => !!S.flags.boardUsed, run: () => { goTeacherReaderLive(); S.t.pop = null; openBoard(S.t); S.t.board.bg = 'en'; } },
     { side: 'teacher', hint: () => (S.t.pop === 'toolbox' ? 't-tb-note' : 't-box'), text: '「便利貼」直接打字、可以拖著走；「貼紙」選好點一下頁面就貼上', done: () => !!S.flags.noteUsed, run: () => { goTeacherReaderLive(); if (S.t.board) S.t.board.open = false; addNote(S.t, S.t.page); const ns = S.t.notes[PAGES[S.t.page].id]; ns[ns.length - 1].text = '下課前提醒大家看北斗七星'; S.t.editNote = null; S.t.stickers[PAGES[S.t.page].id].push({ id: uid(), x: 720, y: 120, e: 'star' }); } },
@@ -3262,16 +3975,16 @@ const STEPS = {
   ],
   5: [
     { side: 'teacher', hint: () => (S.t.pop !== 'task' ? 't-task' : !S.compose ? 't-type-choice' : 't-send'), text: '口頭出題「北極星在哪一個星座裡？」，點「派任務 → 選擇題 → 派出」', done: () => !!S.flags.choiceSent, run: () => { goTeacherReaderLive(); sendTask('choice', { n: 4 }); } },
-    { side: 'student', hint: () => (S.s.modal === 'choice' ? 's-pickB' : 's-choice-open'), text: '學生跳出 A–D 大按鈕，選一個送出；送出後不能改', done: () => !!S.flags.choiceAnswered || !!S.flags.revealed, run: () => { if (!S.task || S.task.type !== 'choice') { goTeacherReaderLive(); sendTask('choice', { n: 4 }); } S.s.modal = 'choice'; later(1600, () => answerChoice('B')); } },
+    { side: 'student', hint: () => (S.s.modal === 'choice' ? 's-pickB' : 's-choice-open'), text: '學生跳出 A–D 大按鈕，阿奇揮手說有新題目。選一個按「送出」就送出；作答時間剩 30 秒還沒送出（沒設時間就是停了 1 分鐘），咪寶會來加油；送出後諾諾陪著等老師。老師結束作答前都能改', done: () => !!S.flags.choiceAnswered || !!S.flags.revealed, run: () => { if (!S.task || S.task.type !== 'choice') { goTeacherReaderLive(); sendTask('choice', { n: 4 }); } S.s.modal = 'choice'; later(1600, () => answerChoice('B')); } },
     { side: 'teacher', hint: 't-close', text: '作答中只看到幾人答完。大家都答了，按「結束作答」', done: () => !!S.flags.choiceClosed || !!S.flags.revealed, run: () => { if (S.task && S.task.type === 'choice') { S.t.pop = 'task'; closeAnswer(); } } },
     { side: 'teacher', hint: 't-correct', text: '點選正確選項 B：直接公布答案，每個選項的人數長出來', done: () => !!S.flags.revealed, run: () => { if (S.task && S.task.type === 'choice') { S.t.pop = 'task'; closeAnswer(); reveal('B'); } } },
     { side: 'teacher', hint: 't-plusright', text: '名單分答對、答錯、沒作答。在「答對」這組按「答對 +1」一鍵加分；旁邊的「抽籤」可以請一位發表', done: () => !!S.flags.plusRight, run: () => { if (S.task && S.task.type === 'choice') { S.t.pop = 'task'; plusRight(); } } },
-    { side: 'student', hint: null, text: '學生收到答對或答錯，夥伴跟著反應：答對開心、答錯安慰；答對的人同時收到加分', done: () => !!S.flags.resultSeen, run: () => { S.s.modal = null; S.flags.resultSeen = true; } },
+    { side: 'student', hint: null, text: '學生收到答對或答錯；答對是阿奇跳起來問你怎麼想到的，答錯是小芬說沒關係、聽老師怎麼說；答對的人同時收到加分', done: () => !!S.flags.resultSeen, run: () => { S.s.modal = null; S.flags.resultSeen = true; } },
     { side: 'teacher', hint: () => (S.task ? 't-next-task' : !S.compose ? 't-type-text' : 't-send'), text: '按「再派一題」，改派文字題', done: () => !!S.flags.textSent, run: () => { goTeacherReaderLive(); sendTask('text', {}); } },
     { side: 'student', hint: 's-text-send', text: '學生在跳出的視窗打字回答、送出', done: () => !!S.flags.textAnswered, run: () => { if (!S.task || S.task.type !== 'text') { goTeacherReaderLive(); sendTask('text', {}); } submitText('先找到北斗七星，把勺口兩顆星連起來，往外延長五倍就是北極星。'); S.s.modal = null; } },
     { side: 'teacher', hint: () => (S.t.pop !== 'task' ? 't-task' : liveT() ? 't-stop-text' : 't-textcard'), text: '按「結束作答」，回收面板列出每個人寫的字。點一張卡放大，可以投影、加分', done: () => !!S.flags.textViewed, run: () => { if (S.task && S.task.type === 'text') { S.t.pop = 'task'; if (liveT()) stopTask(); later(1400, () => { S.task.view = ME; S.flags.textViewed = true; }); } } },
     { side: 'teacher', hint: () => (S.task && S.task.type !== 'shot' ? toNext() : !S.compose ? 't-type-shot' : 't-send'), text: '再派手寫題：「畫在」選課本這一頁（也可以選白紙、方格、四線格）', done: () => !!S.flags.shotSent, run: () => { goTeacherReaderLive(); sendTask('shot', {}); } },
-    { side: 'student', hint: () => (S.s.modal === 'submit' ? 's-confirm' : 's-submit'), text: '學生直接在課本上作答（畫在另一層），按「送出畫面」，夥伴說一句「交出去了」', done: () => !!S.flags.shotSubmitted, run: () => { if (!S.task || S.task.type !== 'shot') { goTeacherReaderLive(); sendTask('shot', {}); } if (!S.task.mine.length) autoAnswer(); submit(); } },
+    { side: 'student', hint: () => (S.s.modal === 'submit' ? 's-confirm' : 's-submit'), text: '學生直接在課本上作答（畫在另一層），按「送出畫面」，諾諾出來陪他等老師講解', done: () => !!S.flags.shotSubmitted, run: () => { if (!S.task || S.task.type !== 'shot') { goTeacherReaderLive(); sendTask('shot', {}); } if (!S.task.mine.length) autoAnswer(); submit(); } },
     { side: 'teacher', hint: () => (S.t.pop !== 'task' ? 't-task' : 't-stop'), text: '按「結束作答」：學生端不能再送出', done: () => !!S.flags.shotStopped, run: () => { if (S.task) { S.task.view = null; S.shared = null; S.t.pop = 'task'; stopTask(); } } },
     { side: 'teacher', hint: () => (S.t.pop !== 'task' ? 't-task' : S.task && S.task.view ? 't-share' : 't-detail'), text: '點一份作品放到整個畫面：直接用筆批註（旁邊有橡皮擦、清除），批註送回學生；按 +1 加分，「分享畫面」給全班看（顯示座號姓名）', done: () => !!S.flags.sharedOnce, run: () => { if (liveT()) stopTask(); const f = firstSub(); if (f) { S.t.pop = 'task'; openDetail(f); const sub = S.task.subs[f]; if (!sub.notes.length) sub.notes.push({ c: COLORS.note, w: 4, pts: [[600, 60], [700, 40], [790, 70]] }); share(f); } } },
     { side: 'teacher', hint: () => (S.task && S.task.type !== 'voice' ? toNext() : !S.compose ? 't-type-voice' : 't-send'), text: '再派聲音題：學生錄音回答，例如念一段課文、用英文回答', done: () => !!S.flags.voiceSent, run: () => { goTeacherReaderLive(); sendTask('voice', {}); } },
@@ -3279,22 +3992,22 @@ const STEPS = {
     { side: 'teacher', hint: () => (S.t.pop !== 'task' ? 't-task' : liveT() ? 't-stop-voice' : 't-voice-play'), text: '按「結束作答」，回收面板一格一位，點播放鍵聽；可以抽籤、幫有作答的全部 +1，或點某一格的 +1 單獨加分', done: () => !!S.flags.voicePlayed, run: () => { if (S.task && S.task.type === 'voice') { S.t.pop = 'task'; if (liveT()) stopTask(); later(1400, () => { playVoice('v' + S.task.id + ME); S.flags.voicePlayed = true; }); } } },
   ],
   6: [
-    { side: 'teacher', hint: 't-end', text: '按「下課」：這堂課的加分自動存成一筆紀錄；學生畫面整頁換成「下課囉！」，夥伴說一句下課的話，點夥伴換下一句', done: () => !!S.flags.ended, run: () => { if (!S.cls.live) { ensureLive(); bonus(ME, 1); } endClass(); later(2200, () => { if (S.s.end) S.s.end.msgI = (S.s.end.msgI || 0) + 1; }); } },
-    { side: 'student', hint: 's-mood', text: '學生選今天上課的心情（很開心、學到很多、還好、有點難、有點累、不開心），夥伴回一句話；只能選一次', done: () => !!S.s.mood, run: () => { if (S.s.screen !== 'end') { if (S.cls.live) endClass(); else toEnd(endStats()); } S.s.mood = 'learned'; if (S.s.end) S.s.end.msgI = 0; } },
-    { side: 'student', hint: 's-end-shelf', text: '下面整理今天做了什麼（畫了幾筆重點、答對幾題、老師加了幾分），按「回書櫃」離開，夥伴在書櫃說一句下課的話', done: () => !!S.flags.endBack, run: () => { if (S.s.screen !== 'end') toEnd(endStats()); endToShelf(); } },
+    { side: 'teacher', hint: 't-end', text: '按「下課」：這堂課的加分自動存成一筆紀錄；學生畫面整頁換成「下課囉！」，上課前陪他的那一隻走進來問心情', done: () => !!S.flags.ended, run: () => { if (!S.cls.live) { ensureLive(); bonus(ME, 1); } endClass(); } },
+    { side: 'student', hint: 's-mood', text: '學生選今天上課的心情（很開心、學到很多、還好、有點難、有點累、不開心），那一隻會照牠的個性回一句話，再揮手道別；只能選一次', done: () => !!S.s.mood, run: () => { if (S.s.screen !== 'end') { if (S.cls.live) endClass(); else toEnd(endStats()); } pickMood('learned'); } },
+    { side: 'student', hint: 's-end-shelf', text: '下面整理今天做了什麼（畫了幾筆重點、答對幾題、老師加了幾分），按「回書櫃」離開', done: () => !!S.flags.endBack, run: () => { if (S.s.screen !== 'end') toEnd(endStats()); endToShelf(); } },
   ],
   7: [
     { side: 'teacher', hint: () => (S.t.screen !== 'shelf' ? null : S.t.shelfTab !== 'classes' ? 't-classes' : !S.t.classView ? 't-classcard' : 't-records'), text: '回書櫃 →「班級星艦」→ 501 →「學習紀錄」', done: () => !!(S.t.classView && S.t.classView.tab === 'records'), run: () => { if (S.cls.live) endClass(); openClass('501', '自然', 'records'); } },
     { side: 'teacher', hint: () => (S.t.classView && S.t.classView.rec.view === 'index' ? 't-rec-score' : 't-rec-session'), text: '加分紀錄：每次上課一筆，可以取名。點進去看全班那一堂各加幾分', done: () => !!S.flags.sessionSeen, run: () => { openClass('501', '自然', 'records'); S.t.classView.rec = { view: 'session', id: S.sessions[0].id, sort: 'seat' }; S.flags.sessionSeen = true; } },
     { side: 'teacher', hint: () => (S.t.classView && S.t.classView.rec.view === 'total' ? 't-rec-person' : S.t.classView && S.t.classView.rec.view !== 'index' ? 't-rec-back' : 't-rec-total'), text: '累計總分：點一位學生，右邊滑出他每次上課的紀錄', done: () => !!S.flags.personSeen, run: () => { openClass('501', '自然', 'records'); S.t.classView.rec = { view: 'total' }; later(1300, () => { S.t.classView.rec = { view: 'total', person: ME }; S.flags.personSeen = true; }); } },
+    { side: 'teacher', hint: () => (S.t.classView && S.t.classView.rec.view === 'total' ? (S.t.classView.rec.cal ? (S.t.classView.rec.draft && S.t.classView.rec.draft.to ? 't-rec-save' : null) : 't-rec-custom') : S.t.classView && S.t.classView.rec.view !== 'index' && S.t.classView.rec.view !== 'sessions' ? 't-rec-back' : 't-rec-total'), text: '只看一段期間：按「自訂」，在月曆點開始日、再點結束日，按「儲存」。下次打開這個班，會直接用這段期間算分', done: () => !!S.flags.rangeSaved, run: () => { openClass('501', '自然', 'records'); S.t.classView.rec = { view: 'total', draft: { from: '2026-09-30', to: '2026-10-05' }, cal: { ym: '2026-10' } }; later(1600, () => { const v = S.t.classView; if (!v) return; S.recRange = S.recRange || {}; S.recRange['501·自然'] = { k: 'custom', from: '2026-09-30', to: '2026-10-05' }; v.rec.draft = null; v.rec.cal = null; S.flags.rangeSaved = true; toast('teacher', '已儲存 9/30–10/5，下次打開會用這段期間', 'check'); }); } },
     { side: 'teacher', hint: () => (S.t.classView && S.t.classView.rec.view === 'tasks' ? 't-rec-taskrow' : S.t.classView && S.t.classView.rec.view !== 'index' ? 't-rec-back' : 't-rec-task'), text: '任務紀錄：點一題看結果，課後補上題目', done: () => !!S.flags.taskRecSeen, run: () => { openClass('501', '自然', 'records'); S.t.classView.rec = { view: 'tasks' }; later(1300, () => { S.t.classView.rec = { view: 'task', id: S.taskLog[0].id }; S.flags.taskRecSeen = true; }); } },
     { side: 'teacher', hint: null, text: '加分紀錄每一堂可以取名：沒取名時自動帶上課的那一節；按鉛筆改名，右上角「匯出 Excel」可以下載分數', done: () => !!S.flags.renameSeen, run: () => { openClass('501', '自然', 'records'); S.t.classView.rec = { view: 'sessions', edit: S.sessions[0].id }; S.flags.renameSeen = true; } },
   ],
   8: [
-    { side: 'student', hint: 's-buddy', text: '學生的書櫃右側，夥伴躲在書櫃後面探出頭，點一下才整個跳出來。點它輪流說話，會提到今天老師加了幾分', done: () => !!S.flags.shelfPoked, run: () => { S.s.screen = 'shelf'; pokeShelf(); } },
-    { side: 'student', hint: null, text: '書櫃上有新書時，夥伴開心地提示', done: () => !!S.flags.newBook, run: () => { S.s.screen = 'shelf'; S.s.shelfMood = 'new'; S.flags.newBook = true; say(TALK[S.s.avatar.shape].newBook, 'celebrating', 3600); } },
-    { side: 'student', hint: () => (S.s.shelfMood === 'away' ? 's-buddy' : null), text: '很久沒登入時，夥伴在書櫃睡著了，點一下叫醒它', done: () => !!S.flags.woke, run: () => { S.s.screen = 'shelf'; if (S.s.shelfMood !== 'away') { S.s.shelfMood = 'away'; S.s.rx = null; } else pokeShelf(); } },
-    { side: 'student', hint: 's-avatar', text: '右上角座號頭像的選單看自己的學習夥伴；按「換學習夥伴」可以重選', done: () => !!S.flags.palSeen, run: () => { S.s.screen = 'shelf'; S.s.menu = true; S.flags.palSeen = true; } },
+    { side: 'student', hint: 's-buddy', text: '我的角色和學習夥伴站在書櫃邊緣。點我的角色打開個人資料', done: () => !!S.flags.shelfPoked, run: () => { S.s.screen = 'shelf'; S.profile = { side: 'student', show: false, pw: null }; S.flags.shelfPoked = true; } },
+    { side: 'student', hint: null, text: '老師開始上課時，阿奇從我的角色旁邊冒出來說要上課了，這堂課的課本亮起「上課中」，點課本就加入', done: () => !!S.flags.shelfLit, run: () => { S.profile = null; openBook(); startClass({ cid: '501', subj: '自然', mode: 'free' }); S.s.screen = 'shelf'; S.flags.shelfLit = true; later(6000, () => { if (S.chapter === 8 && S.cls.live && !S.s.inClass) endClass(); }); } },
+    { side: 'student', hint: 's-avatar', text: '右上角座號頭像的選單看得到自己的角色；按「換我的角色」可以重選', done: () => !!S.flags.palSeen, run: () => { S.profile = null; S.s.screen = 'shelf'; S.s.menu = true; S.flags.palSeen = true; } },
     { side: 'student', hint: null, text: '頭像選單的「個人資料」看自己的帳號和密碼（學生不能改密碼，忘了請老師重設）', done: () => !!S.flags.profileSeen, run: () => { S.s.screen = 'shelf'; S.s.menu = false; S.profile = { side: 'student', show: false, pw: null }; S.flags.profileSeen = true; } },
   ],
   9: [
@@ -3310,11 +4023,13 @@ const STEPS = {
     { side: 'teacher', hint: 'addblk', text: '按「加進這一段」：掛上去、段落右上角出現角標，同時也進了媒體庫的收藏', done: () => !!S.flags.stnAdded, run: () => { S.t.screen = 'editor'; if (!S.stn.ed.sel) S.stn.ed.sel = 'p3'; const r = blockRes(S.stn.ed.sel).find((x) => !isAdded(x.id)); if (r) addToBlock(r, S.stn.ed.sel); S.stn.modal = null; } },
     { side: 'teacher', hint: () => (!S.stn.ed.lib ? (S.stn.ed.ins == null ? 'gap' : 'lib') : 'libfav'), text: '另一條路：兩段之間的「＋」→ 插入面板 →「媒體庫」。收藏排最上面，點一下就插進課文', done: () => !!S.flags.stnInserted, run: () => { S.t.screen = 'editor'; S.stn.modal = null; const ed = S.stn.ed; if (!ed.lib) { if (ed.ins == null) { ed.sel = null; ed.supp = false; ed.station = false; ed.ins = 3; return; } ed.lib = true; ed.libTab = 'web'; ed.station = false; ed.supp = false; ed.add = false; return; } const r = RES.find((x) => isSaved(x.id) && x.k === 'web'); if (r) insertHere(r); } },
   ],
+  10: SCENES.map((x) => ({ side: x.side, hint: null, text: x.t, done: () => !!SEEN[x.k], run: () => runScene(x.k) })),
 };
 const WHO = { teacher: '老師', student: '學生', admin: '管理員' };
 function currentStep() { return STEPS[S.chapter].findIndex((st) => !st.done()); }
 const visible = (side) => S.view === side || (S.view === 'split' && side !== 'admin');
 function Guide() {
+  if (S.chapter === PALS) return html`<${PalGuide} />`;
   const list = STEPS[S.chapter], ch = CHAPTERS[S.chapter - 1];
   const cur = currentStep();
   const next = CHAPTERS[S.chapter] && html`<div class="acts"><button class="mini-primary" onClick=${act(() => goChapter(S.chapter + 1))}>接著看「${CHAPTERS[S.chapter].title}」<${Icon} n="arrow-right" s=${12} /></button></div>`;
@@ -3337,6 +4052,7 @@ function Guide() {
           </div>`}
         </div></li>`;
     })}</ol>
+    <${MoodTry} />
     ${cur === -1 && html`<div class="step now" style="grid-template-columns:1fr"><div>${next
       ? html`這段走完了。${next}`
       : html`流程都走完了。<div class="acts"><button class="ghost" onClick=${act(() => resetAll())}><${Icon} n="rotate-ccw" s=${14} />從頭再來</button></div>`}</div></div>`}
@@ -3345,6 +4061,9 @@ function Guide() {
 }
 function resetAll() { timers.forEach(clearTimeout); timers = []; S = fresh(S.view); }
 function goChapter(n) {
+  if (n === PALS) return runScene(S.scene || 'create');
+  if (S.scene) { timers.forEach(clearTimeout); timers = []; Object.assign(S.s, { dlgOut: false, joinOut: false, note: null, noteNext: null, opening: null }); S.cheer = null; S.lot = null; } // 情境演到一半就換章：後面排好的動作不再跑，不然畫面會被拉回書櫃
+  S.scene = null; S.s.cast = null;
   S.chapter = n; S.t.modal = null; S.profile = null; S.admin.modal = null; // 換章收掉上一章開著的視窗
   // 換章時收掉上一章打開的補充資源，不要蓋住下一章的畫面
   S.t.supp = null; S.s.supp = null; if (S.t.pop === 'supp') S.t.pop = null; if (S.s.pop === 'supp') S.s.pop = null;
@@ -3375,9 +4094,9 @@ function Device({ side }) {
       ${side === 'student' && S.s.inClass && S.cls.live && html`<span class="tag">${locked() ? '被鎖定' : following() ? '跟隨老師' : '自己翻頁'}</span>`}</div>
     <div class="dev-fit" ref=${ref}>
       <div class="dev" style=${{ width: 1440 * sc + 'px', height: 900 * sc + 'px' }}>
-        <div class="stage" style=${{ transform: `scale(${sc})`, width: ROLE ? w + 'px' : '1440px', height: ROLE ? hgt + 'px' : '900px' }} onClick=${() => { const P = side === 'admin' ? S.admin : side === 'teacher' ? S.t : S.s; if (P.menu || S.t.cardMenu != null || S.admin.rowMenu) { P.menu = false; S.t.cardMenu = null; S.admin.rowMenu = null; refresh(); } }}>
+        <div class="stage" style=${{ transform: `scale(${sc})`, width: ROLE ? w + 'px' : '1440px', height: ROLE ? hgt + 'px' : '900px' }} key=${S.sid} onClick=${() => { const P = side === 'admin' ? S.admin : side === 'teacher' ? S.t : S.s; if (P.menu || S.t.cardMenu != null || S.admin.rowMenu) { P.menu = false; S.t.cardMenu = null; S.admin.rowMenu = null; refresh(); } }}>
           ${side === 'teacher' ? html`<${TeacherApp} />` : side === 'student' ? html`<${StudentApp} />` : html`<${AdminApp} />`}
-          ${S.cheer && (side === 'teacher' || (side === 'student' && S.s.inClass)) && html`<${Cheer} key=${S.cheer.id} />`}
+          ${S.cheer && (side === 'teacher' || (side === 'student' && S.s.inClass)) && html`<${Cheer} key=${S.cheer.id} side=${side} />`}
           <div class="toasts" aria-live="polite">${toasts.map((t) => html`<div class="toast" key=${t.id}>${t.icon && html`<span class=${'t-ic' + (t.icon === 'check' ? ' ok' : '')}><${Icon} n=${t.icon} s=${15} /></span>`}${t.text}</div>`)}</div>
         </div>
       </div>
@@ -3410,7 +4129,7 @@ function App() {
   const ci = currentStep();
   const st = ci >= 0 ? STEPS[S.chapter][ci] : null;
   HINT = st ? viaBox(typeof st.hint === 'function' ? st.hint() : st.hint) : null;
-  useEffect(() => { const id = setInterval(() => { tickTimer(); if (S.timer || (S.task && S.task.status === 'collecting')) refresh(); }, 500); return () => clearInterval(id); }, []);
+  useEffect(() => { const id = setInterval(() => { tickTimer(); tickCheer(); if (S.timer || (S.task && S.task.status === 'collecting')) refresh(); }, 500); return () => clearInterval(id); }, []);
   const views = S.view === 'split' ? ['teacher', 'student'] : [S.view];
   const devRef = useRef();
   const [stack, setStack] = useState(false);
@@ -3441,6 +4160,19 @@ function App() {
     </div>
   </div>`;
 }
+S.view = 'student'; runScene('create'); // 學習夥伴這一輪看動線用：一打開就在第 10 章。定案後這行拿掉，就回到從管理員開始
+/* 對話框剛好包住字（12-18 乙練：不要有多餘的白條）：長句先在句號、驚嘆號、問號後面換行；換行以後把框縮到最長那一行 */
+const SAY_SEL = '.pal-say, .act-say, .tm-say, .tmr-say, .end-say';
+const sayBreak = (t) => { if (t.includes('\n') || t.length < 14) return t; const re = /[。！？]|～+(?=[^～])/g; let m; while ((m = re.exec(t))) { const i = m.index + m[0].length; if (i >= 4 && t.length - i >= 4) return t.slice(0, i) + '\n' + t.slice(i); } return t; };
+function fitSay(el) {
+  if (!el.isConnected) return; const tn = el.childNodes.length === 1 && el.firstChild.nodeType === 3 ? el.firstChild : null;
+  if (tn) { const b = sayBreak(tn.data); if (b !== tn.data) tn.data = b; }
+  el.style.width = ''; const R = el.getBoundingClientRect(); if (!R.width) return; const rg = document.createRange(); rg.selectNodeContents(el); const rs = [...rg.getClientRects()].filter((r) => r.width > 0); if (rs.length < 2) return;
+  const k = el.offsetWidth / R.width, cs = getComputedStyle(el), pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + (cs.boxSizing === 'border-box' ? parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth) : 0);
+  const w = (Math.max(...rs.map((r) => r.right)) - Math.min(...rs.map((r) => r.left))) * k; el.style.width = Math.ceil(w + (cs.boxSizing === 'border-box' ? pad : 0) + 1) + 'px';
+}
+new MutationObserver((ms) => { const set = new Set(); for (const m of ms) { let n = m.target; if (n.nodeType === 3) n = n.parentElement; if (n && n.matches && n.matches(SAY_SEL)) set.add(n); m.addedNodes && m.addedNodes.forEach((a) => { if (a.nodeType !== 1) return; if (a.matches(SAY_SEL)) set.add(a); a.querySelectorAll(SAY_SEL).forEach((x) => set.add(x)); }); } set.forEach(fitSay); })
+  .observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['class'] });
 render(html`<${App} />`, document.getElementById('app'));
 // Agentation：網址加 ?feedback 才出現（本機開發一律出現），點畫面寫意見、複製給 Claude
 if (import.meta.env.DEV || new URLSearchParams(location.search).has('feedback')) {

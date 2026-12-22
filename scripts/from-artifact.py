@@ -87,9 +87,13 @@ function App() {
   const [, force] = useState(0);
   refresh = () => force((x) => x + 1);
   useEffect(() => { if (!chan) return; if (REMOTE) { REMOTE = false; return; } post({ type: 'state', S }); });""", 1)
+# demo 的 Device 有兩種寫法（2026-12 起 Artifact 版是單行 setSc），先統一成下面要找的那種
+js = js.replace("    const fit = () => setSc(Math.max(0.15, Math.min(el.clientWidth / 1440, (el.clientHeight || 99999) / 900)));",
+                "    const fit = () => { const w = el.clientWidth, hgt = el.clientHeight || 99999; setSc(Math.max(0.15, Math.min(w / 1440, hgt / 900))); };")
 js = rep(js, "    const fit = () => { const w = el.clientWidth, hgt = el.clientHeight || 99999; setSc(Math.max(0.15, Math.min(w / 1440, hgt / 900))); };",
              "    const fit = () => { const w = el.clientWidth, hgt = el.clientHeight || 99999; setSc(ROLE ? 1 : Math.max(0.15, Math.min(w / 1440, hgt / 900))); if (ROLE) { STAGE.w = w; STAGE.h = hgt; setW(w); setHgt(hgt); } };", 1)
 js = rep(js, "  const [sc, setSc] = useState(0.5);\n  useLayoutEffect(() => {\n    const el = ref.current;\n    const fit", "  const [sc, setSc] = useState(0.5);\n  const [hgt, setHgt] = useState(900);\n  const [w, setW] = useState(1440);\n  useLayoutEffect(() => {\n    const el = ref.current;\n    const fit", 1)
+js = js.replace('        <div class="stage" key=${S.sid} style=${{ transform: `scale(${sc})` }}', '        <div class="stage" style=${{ transform: `scale(${sc})` }} key=${S.sid}')  # 2026-12 Artifact 版多了 key
 js = rep(js, "        <div class=\"stage\" style=${{ transform: `scale(${sc})` }}",
              "        <div class=\"stage\" style=${{ transform: `scale(${sc})`, width: ROLE ? w + 'px' : '1440px', height: ROLE ? hgt + 'px' : '900px' }}", 1)
 js = rep(js, "const fitW = (page, rs) => Math.min(1320, 806 * pr(page, rs));", "const fitW = (page, rs) => Math.min(STAGE.w - 120, (STAGE.h - 94) * pr(page, rs));", 1)
